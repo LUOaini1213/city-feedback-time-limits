@@ -1,0 +1,8 @@
+topic,counted,no_published_limit,too_early_to_judge,judged,in_time,late_closed,late_still_open,share_in_time,share_without_limit
+All topics,242308,142822,118,99368,87976,11180,212,88.5,58.9
+Road condition,99397,54834,35,44528,39362,5148,18,88.4,55.2
+Traffic signals,49149,49149,0,0,0,0,0,,100.0
+Street lights,34903,34903,0,0,0,0,0,,100.0
+Sidewalks and curbs,34774,0,80,34694,31750,2865,79,91.5,0.0
+Others,21798,3936,0,17862,14844,2903,115,83.1,18.1
+Bus shelters,2287,0,3,2284,2020,264,0,88.4,0.0

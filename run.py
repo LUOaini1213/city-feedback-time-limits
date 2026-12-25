@@ -1,11 +1,14 @@
-"""Load the raw files, run the SQL files in order, write the results.
+"""Load the raw files, run the SQL files in order, check the totals, write the results.
 
-    python run.py            all steps, needs data/raw (see scripts/fetch.py)
+    python run.py        needs data/raw (see scripts/fetch.py)
+
+Nothing in results/ or in tableau/city_feedback.csv is written by hand.
 """
 from __future__ import annotations
 
 import csv
 import json
+import sys
 from pathlib import Path
 
 import duckdb
@@ -15,6 +18,7 @@ RAW = ROOT / "data" / "raw"
 REFERENCE = ROOT / "reference"
 SQL = ROOT / "sql"
 RESULTS = ROOT / "results"
+TABLEAU = ROOT / "tableau"
 
 RAW_FILES = {
     "raw_cases": "cases_*.csv",
@@ -34,10 +38,10 @@ REFERENCE_FILES = {
 def load(con: duckdb.DuckDBPyConnection, folder: Path, files: dict[str, str]) -> None:
     """Every column arrives as text. The SQL files do the typing."""
     for table, pattern in files.items():
-        path = (folder / pattern).as_posix()
         con.execute(
-            f"CREATE OR REPLACE TABLE {table} AS SELECT * FROM read_csv(?, header=true, all_varchar=true, quote='\"', escape='\"', delim=',')",
-            [path],
+            f"CREATE OR REPLACE TABLE {table} AS SELECT * FROM read_csv(?, header=true, all_varchar=true, "
+            "delim=',', quote='\"', escape='\"')",
+            [(folder / pattern).as_posix()],
         )
 
 
@@ -45,3 +49,88 @@ def run_sql(con: duckdb.DuckDBPyConnection, upto: str = "99") -> None:
     for file in sorted(SQL.glob("*.sql")):
         if file.name[:2] <= upto:
             con.execute(file.read_text(encoding="utf-8"))
+
+
+# Each check is a query that must return no rows.
+CHECKS = {
+    "the same group appears twice in the raw cases":
+        "SELECT * EXCLUDE (n) FROM raw_cases GROUP BY ALL HAVING count(*) > 1",
+    "unknown word in the clock column":
+        "SELECT DISTINCT clock FROM raw_cases WHERE clock NOT IN ('normal', 'same second', 'before')",
+    "a problem name is missing in reference/topics.csv":
+        "SELECT problem FROM cases WHERE topic IS NULL UNION SELECT problem FROM survey WHERE topic IS NULL "
+        "UNION SELECT note FROM notes WHERE topic IS NULL",
+    "a reason is missing in reference/reasons.csv":
+        "SELECT answer FROM survey WHERE unhappy AND reason IS NULL",
+    "unknown survey answer":
+        "SELECT answer FROM survey WHERE answer IS NULL OR answer NOT IN "
+        "('Strongly Disagree', 'Disagree', 'Neutral', 'Agree', 'Strongly Agree')",
+    "a time limit is not a number of days":
+        "SELECT problem FROM limits WHERE limit_days IS NULL",
+    "two different limits for the same labels":
+        "SELECT problem FROM limits WHERE different_limits > 1",
+    "a look-alike label points to a limit that does not exist":
+        "SELECT la.problem FROM raw_look_alikes la LEFT JOIN limits l ON l.problem = label(la.limit_problem) "
+        "AND l.detail = label(la.limit_detail) AND l.extra = label(la.limit_extra) WHERE l.problem IS NULL",
+    "a year in the data has no public holidays in reference/holidays.csv":
+        "SELECT DISTINCT year(d) FROM (SELECT opened AS d FROM cases UNION ALL SELECT closed FROM cases WHERE state = 'timed') "
+        "WHERE year(d) NOT IN (SELECT year(CAST(day AS DATE)) FROM raw_holidays)",
+    "requests were lost or doubled on the way":
+        "SELECT 1 WHERE (SELECT sum(CAST(n AS BIGINT)) FROM raw_cases) IS DISTINCT FROM (SELECT sum(n) FROM judged) "
+        "OR (SELECT sum(requests) FROM out_waiting_by_topic WHERE topic <> 'All topics') "
+        "   IS DISTINCT FROM (SELECT requests FROM out_waiting_by_topic WHERE topic = 'All topics') "
+        "OR (SELECT sum(total) FROM dashboard WHERE part = '1 Waiting') IS DISTINCT FROM (SELECT sum(n) FROM cases)",
+    "the closing notes and the cases do not have the same totals":
+        "SELECT * FROM (SELECT topic, state, sum(n) FROM cases GROUP BY ALL) EXCEPT "
+        "SELECT * FROM (SELECT topic, state, sum(n) FROM notes GROUP BY ALL)",
+}
+
+
+def failed_checks(con: duckdb.DuckDBPyConnection) -> list[str]:
+    return [name for name, query in CHECKS.items() if con.execute(query).fetchone() is not None]
+
+
+def build(con: duckdb.DuckDBPyConnection) -> None:
+    """Everything after loading: SQL, then checks."""
+    run_sql(con)
+    failed = failed_checks(con)
+    if failed:
+        raise ValueError("checks failed: " + "; ".join(failed))
+
+
+def write_table(con: duckdb.DuckDBPyConnection, table: str, path: Path) -> None:
+    result = con.execute(f"SELECT * FROM {table}")
+    with open(path, "w", newline="", encoding="utf-8") as f:
+        w = csv.writer(f, lineterminator="\n")
+        w.writerow([d[0] for d in result.description])
+        w.writerows([["" if v is None else v for v in row] for row in result.fetchall()])
+
+
+def write_results(con: duckdb.DuckDBPyConnection, results: Path = RESULTS, tableau: Path = TABLEAU) -> None:
+    results.mkdir(exist_ok=True)
+    tables = con.execute("SELECT table_name FROM duckdb_tables() WHERE table_name LIKE 'out\\_%' ESCAPE '\\' ORDER BY 1")
+    for (table,) in tables.fetchall():
+        write_table(con, table, results / f"{table[4:]}.csv")
+    numbers = {k: int(v) if float(v).is_integer() else v for k, v in con.execute("FROM summary").fetchall()}
+    last_day = con.execute("SELECT last_day FROM as_of").fetchone()[0]
+    numbers["last_closing_day"] = last_day.isoformat()
+    (results / "summary.json").write_text(json.dumps(numbers, indent=2) + "\n", encoding="utf-8", newline="\n")
+    write_table(con, "dashboard", tableau / "city_feedback.csv")
+
+
+def main() -> int:
+    if not list(RAW.glob("cases_*.csv")):
+        print("data/raw is empty. Run: python scripts/fetch.py", file=sys.stderr)
+        return 1
+    con = duckdb.connect()
+    con.execute("SET threads = 2")
+    load(con, RAW, RAW_FILES)
+    load(con, REFERENCE, REFERENCE_FILES)
+    build(con)
+    write_results(con)
+    print(f"all {len(CHECKS)} checks passed; results written")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

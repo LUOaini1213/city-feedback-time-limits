@@ -1,0 +1,44 @@
+topic,reason,unhappy,share_of_unhappy
+All topics,"Not fixed, please reopen",1470,48.0
+All topics,Not fixed,655,21.4
+All topics,Other,480,15.7
+All topics,Updates unclear or wrong,292,9.5
+All topics,Too few updates,51,1.7
+All topics,"Fixed, but too slow",39,1.3
+All topics,Wrongly told the report was incomplete,39,1.3
+All topics,"Fixed, but poor work",34,1.1
+All topics,No reason given,5,0.2
+Bus shelters,"Not fixed, please reopen",17,34.0
+Bus shelters,Other,12,24.0
+Bus shelters,Not fixed,10,20.0
+Bus shelters,Updates unclear or wrong,5,10.0
+Bus shelters,Wrongly told the report was incomplete,3,6.0
+Bus shelters,Too few updates,2,4.0
+Bus shelters,"Fixed, but too slow",1,2.0
+Others,"Not fixed, please reopen",284,45.7
+Others,Not fixed,151,24.3
+Others,Other,96,15.4
+Others,Updates unclear or wrong,59,9.5
+Others,"Fixed, but too slow",10,1.6
+Others,"Fixed, but poor work",9,1.4
+Others,Too few updates,6,1.0
+Others,Wrongly told the report was incomplete,6,1.0
+Others,No reason given,1,0.2
+Road condition,"Not fixed, please reopen",764,53.5
+Road condition,Not fixed,315,22.1
+Road condition,Other,182,12.8
+Road condition,Updates unclear or wrong,101,7.1
+Road condition,Too few updates,20,1.4
+Road condition,"Fixed, but poor work",18,1.3
+Road condition,"Fixed, but too slow",16,1.1
+Road condition,Wrongly told the report was incomplete,10,0.7
+Road condition,No reason given,1,0.1
+Sidewalks and curbs,"Not fixed, please reopen",405,41.9
+Sidewalks and curbs,Other,190,19.7
+Sidewalks and curbs,Not fixed,179,18.5
+Sidewalks and curbs,Updates unclear or wrong,127,13.1
+Sidewalks and curbs,Too few updates,23,2.4
+Sidewalks and curbs,Wrongly told the report was incomplete,20,2.1
+Sidewalks and curbs,"Fixed, but too slow",12,1.2
+Sidewalks and curbs,"Fixed, but poor work",7,0.7
+Sidewalks and curbs,No reason given,3,0.3

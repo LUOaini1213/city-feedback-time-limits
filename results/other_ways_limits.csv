@@ -1,0 +1,22 @@
+rule,topic,judged,share_in_time
+1 main rule,All topics,99368,88.5
+1 main rule,Bus shelters,2284,88.4
+1 main rule,Others,17862,83.1
+1 main rule,Road condition,44528,88.4
+1 main rule,Sidewalks and curbs,34694,91.5
+1 main rule,Street lights,,
+1 main rule,Traffic signals,,
+2 limits in working days,All topics,99368,92.6
+2 limits in working days,Bus shelters,2284,97.0
+2 limits in working days,Others,17862,87.2
+2 limits in working days,Road condition,44528,92.6
+2 limits in working days,Sidewalks and curbs,34694,95.1
+2 limits in working days,Street lights,,
+2 limits in working days,Traffic signals,,
+3 also match look-alike labels,All topics,102451,87.9
+3 also match look-alike labels,Bus shelters,2284,88.4
+3 also match look-alike labels,Others,20945,80.7
+3 also match look-alike labels,Road condition,44528,88.4
+3 also match look-alike labels,Sidewalks and curbs,34694,91.5
+3 also match look-alike labels,Street lights,,
+3 also match look-alike labels,Traffic signals,,

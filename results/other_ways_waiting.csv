@@ -1,0 +1,43 @@
+rule,topic,share_within_5,share_within_14
+1 main rule,All topics,67.4,86.6
+1 main rule,Bus shelters,64.8,95.6
+1 main rule,Others,65.2,85.3
+1 main rule,Road condition,75.3,86.7
+1 main rule,Sidewalks and curbs,45.1,83.4
+1 main rule,Street lights,31.3,76.3
+1 main rule,Traffic signals,94.0,96.0
+2 leave out requests without a closing date,All topics,70.3,90.2
+2 leave out requests without a closing date,Bus shelters,64.8,95.6
+2 leave out requests without a closing date,Others,65.7,85.9
+2 leave out requests without a closing date,Road condition,81.3,93.6
+2 leave out requests without a closing date,Sidewalks and curbs,45.2,83.7
+2 leave out requests without a closing date,Street lights,33.3,81.2
+2 leave out requests without a closing date,Traffic signals,94.4,96.3
+3 count public holidays as working days,All topics,66.1,86.2
+3 count public holidays as working days,Bus shelters,64.2,95.4
+3 count public holidays as working days,Others,63.6,84.8
+3 count public holidays as working days,Road condition,74.8,86.6
+3 count public holidays as working days,Sidewalks and curbs,43.0,82.1
+3 count public holidays as working days,Street lights,27.0,75.7
+3 count public holidays as working days,Traffic signals,93.9,95.9
+4 count the opening day as day 1,All topics,62.5,85.8
+4 count the opening day as day 1,Bus shelters,57.9,95.3
+4 count the opening day as day 1,Others,58.4,84.6
+4 count the opening day as day 1,Road condition,71.1,86.2
+4 count the opening day as day 1,Sidewalks and curbs,36.9,81.2
+4 count the opening day as day 1,Street lights,22.8,75.3
+4 count the opening day as day 1,Traffic signals,93.4,95.9
+5 add same-second closings as day 0,All topics,70.1,87.7
+5 add same-second closings as day 0,Bus shelters,64.8,95.6
+5 add same-second closings as day 0,Others,65.2,85.3
+5 add same-second closings as day 0,Road condition,78.7,88.5
+5 add same-second closings as day 0,Sidewalks and curbs,45.1,83.4
+5 add same-second closings as day 0,Street lights,32.3,76.6
+5 add same-second closings as day 0,Traffic signals,94.7,96.4
+6 status must also say Closed,All topics,67.0,86.1
+6 status must also say Closed,Bus shelters,64.8,95.6
+6 status must also say Closed,Others,65.2,85.3
+6 status must also say Closed,Road condition,75.3,86.7
+6 status must also say Closed,Sidewalks and curbs,45.1,83.4
+6 status must also say Closed,Street lights,31.3,76.3
+6 status must also say Closed,Traffic signals,91.8,93.7

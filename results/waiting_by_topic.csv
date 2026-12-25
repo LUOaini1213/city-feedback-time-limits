@@ -1,0 +1,8 @@
+topic,requests,closed_same_second,closed_before_opened,counted,timed,no_closing_date,within_5,within_14,share_within_5,share_within_14,share_no_closing_date,half_closed_in_days,nine_in_ten_closed_in_days,share_of_requests
+All topics,264573,21736,529,242308,232472,9836,163401,209780,67.4,86.6,4.1,3,32,100.0
+Road condition,114999,15592,10,99397,92100,7297,74884,86199,75.3,86.7,7.3,2,32,43.5
+Traffic signals,54812,5653,10,49149,48960,189,46224,47161,94.0,96.0,0.4,0,3,20.7
+Street lights,35903,491,509,34903,32809,2094,10925,26631,31.3,76.3,6.0,10,127,13.6
+Sidewalks and curbs,34774,0,0,34774,34668,106,15673,29017,45.1,83.4,0.3,9,28,13.1
+Others,21798,0,0,21798,21648,150,14213,18586,65.2,85.3,0.7,5,42,8.2
+Bus shelters,2287,0,0,2287,2287,0,1482,2186,64.8,95.6,0.0,4,14,0.9

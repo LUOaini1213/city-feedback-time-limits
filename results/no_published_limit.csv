@@ -1,0 +1,57 @@
+problem,detail,reason,counted
+Street Condition,Pothole,detail not in the table,54437
+Street Light Condition,Street Light Out,problem not in the table,27331
+Traffic Signal Condition,Controller,problem not in the table,25451
+Traffic Signal Condition,Veh Signal Lamp,problem not in the table,4796
+Traffic Signal Condition,Pedestrian Signal,problem not in the table,4782
+Outdoor Dining,Sidewalk Zone Blocked,detail not in the table,1816
+Traffic Signal Condition,APS,problem not in the table,1718
+Traffic Signal Condition,Vehicle Signal,problem not in the table,1545
+Traffic Signal Condition,Veh Signal Head,problem not in the table,1524
+Street Light Condition,Multiple Street Lights Out,problem not in the table,924
+Traffic Signal Condition,Post,problem not in the table,924
+Traffic Signal Condition,LED Pedestrian Unit,problem not in the table,828
+Traffic Signal Condition,Veh Sgnl Mult Lamps,problem not in the table,817
+Traffic Signal Condition,Ped Lamp,problem not in the table,728
+Outdoor Dining,Restaurant Status,detail not in the table,699
+Street Light Condition,Lamppost Knocked Down,problem not in the table,635
+Traffic Signal Condition,Ped Multiple Lamps,problem not in the table,574
+Traffic Signal Condition,Bike Signal,problem not in the table,550
+Traffic Signal Condition,Cable,problem not in the table,544
+Street Light Condition,Street Light Dayburning,problem not in the table,522
+Street Light Condition,Traffic Signal Light,problem not in the table,494
+Street Light Condition,Lamppost Damaged,problem not in the table,490
+Street Light Condition,Street Light Cycling,problem not in the table,480
+Street Light Condition,Lamppost Wire Exposed,problem not in the table,479
+Traffic Signal Condition,Base Door,problem not in the table,477
+Street Light Condition,Fixture/Luminaire Hanging,problem not in the table,475
+Traffic Signal Condition,Underground,problem not in the table,457
+Street Light Condition,Street Light Lamp Dim,problem not in the table,433
+Traffic Signal Condition,Veh Signal Visor,problem not in the table,432
+Bike Rack,Abandoned Bike,problem not in the table,401
+Outdoor Dining,Site Setup Condition,detail not in the table,378
+Street Light Condition,Lamppost Missing,problem not in the table,358
+Street Light Condition,Lamppost Leaning,problem not in the table,337
+Traffic Signal Condition,Wireless,problem not in the table,318
+Street Light Condition,Street Light Lamp Missing,problem not in the table,313
+Street Light Condition,Lamppost Base Door/Cover Open,problem not in the table,311
+Traffic Signal Condition,Veh Signal Lens,problem not in the table,294
+Traffic Signal Condition,Time Switch,problem not in the table,273
+Street Condition,Wear & Tear,detail not in the table,272
+Traffic Signal Condition,Support Bracket,problem not in the table,261
+Traffic Signal Condition,Street Light Feed,problem not in the table,243
+Bike Rack,Damaged/Bent/Loose/Leaning,problem not in the table,221
+Traffic Signal Condition,Controller Cabinet,problem not in the table,192
+Street Light Condition,Fixture/Luminaire Damaged,problem not in the table,175
+Street Light Condition,Fixture/Luminaire Out Of Position,problem not in the table,163
+Traffic Signal Condition,Ped Flasher,problem not in the table,162
+Outdoor Dining,Street Zone Blocked,detail not in the table,140
+Street Light Condition,New Con Ed Service Request,problem not in the table,139
+Street Light Condition,Lamppost Base Door/Cover Missing,problem not in the table,131
+Traffic Signal Condition,Door Lock,problem not in the table,126
+Street Light Condition,Flood Light Lamp Out,problem not in the table,119
+Street Light Condition,Fixture/Luminaire Missing,problem not in the table,115
+Street Condition,Depression Maintenance,detail not in the table,114
+Bench,Damaged/Bent/Loose/Leaning,problem not in the table,108
+Street Light Condition,Lamppost Base Door/Cover Damaged,problem not in the table,106
+Traffic Signal Condition,Ver Mesage Sign RTPI,problem not in the table,106

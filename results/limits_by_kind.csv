@@ -1,0 +1,84 @@
+topic,problem,detail,extra,limit_days,judged,in_time,late_closed,late_still_open,late,share_in_time,share_in_time_if_working_days
+Road condition,Street Condition,Plate Condition - Noisy,N/A,3,2680,1399,1281,0,1281,52.2,61.1
+Road condition,Street Condition,Cave-in,N/A,10,14586,13653,933,0,933,93.6,97.2
+Road condition,Street Condition,Failed Street Repair,N/A,10,4248,3764,482,2,484,88.6,93.4
+Others,Street Sign - Missing,"No Parking, Standing, Stopping",N/A,14,1154,705,418,31,449,61.1,64.3
+Sidewalks and curbs,Sidewalk Condition,Sidewalk Collapsed,N/A,3,718,273,444,1,445,38.0,48.3
+Road condition,Highway Condition,Pothole - Highway,N/A,10,3613,3171,442,0,442,87.8,95.6
+Others,Street Sign - Damaged,Other/Unknown,N/A,14,1697,1291,380,26,406,76.1,78.6
+Road condition,Street Condition,Line/Marking - Faded,N/A,30,676,281,395,0,395,41.6,54.4
+Road condition,Street Condition,Line/Marking - After Repaving,N/A,30,671,349,321,1,322,52.0,61.3
+Sidewalks and curbs,Curb Condition,Curb Defect-Metal Protruding,N/A,14,600,280,317,3,320,46.7,57.2
+Sidewalks and curbs,Curb Condition,Broken Curb,1-3 Residential Units,30,2015,1733,281,1,282,86.0,91.9
+Road condition,Highway Condition,Graffiti - Highway,N/A,14,423,148,275,0,275,35.0,44.4
+Road condition,Street Condition,Blocked - Construction,N/A,10,4374,4101,273,0,273,93.8,97.2
+Sidewalks and curbs,Sidewalk Condition,Blocked - Construction,N/A,10,3404,3151,253,0,253,92.6,95.4
+Sidewalks and curbs,Sidewalk Condition,Broken Sidewalk,1-3 Residential Units,30,4521,4272,247,2,249,94.5,97.8
+Others,Street Sign - Damaged,"No Parking, Standing, Stopping",N/A,14,1022,779,232,11,243,76.2,78.6
+Others,Street Sign - Missing,Other/Unknown,N/A,14,787,547,229,11,240,69.5,73.4
+Road condition,Street Condition,Defective Hardware,N/A,10,6279,6041,232,6,238,96.2,98.4
+Sidewalks and curbs,Sidewalk Condition,Broken Sidewalk,4 + Residential Units/Commercial,30,3675,3449,223,3,226,93.9,97.3
+Others,Street Sign - Missing,Street Cleaning - ASP,N/A,14,320,148,159,13,172,46.3,49.7
+Sidewalks and curbs,Curb Condition,Broken Curb,4 + Residential Units/Commercial,30,2219,2052,166,1,167,92.5,96.8
+Road condition,Street Condition,Plate Condition - Shifted,N/A,10,661,499,162,0,162,75.5,77.8
+Sidewalks and curbs,Sidewalk Condition,Broken Sidewalk,City-Owned,30,2002,1850,140,12,152,92.4,94.9
+Others,Street Sign - Damaged,Stop,N/A,7,898,772,124,2,126,86.0,93.5
+Sidewalks and curbs,Sidewalk Condition,Sidewalk Violation,Sidewalk Violation Inquiry,30,2291,2170,121,0,121,94.7,98.4
+Sidewalks and curbs,Sidewalk Condition,Newspaper Box Complaint,N/A,60,157,39,81,37,118,24.8,38.9
+Others,Street Sign - Dangling,"No Parking, Standing, Stopping",N/A,14,801,703,93,5,98,87.8,91.9
+Sidewalks and curbs,Sidewalk Condition,Sidewalk Violation,Sidewalk Re-inspection Request,30,1623,1531,92,0,92,94.3,98.8
+Bus shelters,Bus Stop Shelter Complaint,Broken Glass,N/A,10,387,297,90,0,90,76.7,91.0
+Others,Street Sign - Damaged,Street Cleaning - ASP,N/A,14,352,264,86,2,88,75.0,77.8
+Others,Street Sign - Dangling,Stop,N/A,7,677,589,88,0,88,87.0,97.6
+Bus shelters,Bus Stop Shelter Complaint,Dirty/Graffiti,N/A,10,397,313,84,0,84,78.8,93.5
+Sidewalks and curbs,Curb Condition,Broken Curb,City-Owned,30,862,778,83,1,84,90.3,96.4
+Others,Street Sign - Dangling,Other/Unknown,N/A,14,859,777,82,0,82,90.5,93.6
+Sidewalks and curbs,Sidewalk Condition,Defective Hardware,N/A,10,601,524,76,1,77,87.2,93.3
+Bus shelters,Bus Stop Shelter Complaint,Snow Removal Requested,N/A,10,814,744,70,0,70,91.4,99.6
+Road condition,Highway Condition,Cave-in,N/A,10,490,424,63,3,66,86.5,93.9
+Others,Street Sign - Missing,Stop,N/A,7,541,478,62,1,63,88.4,92.6
+Others,Street Sign - Dangling,St Name - Attached to Pole,N/A,14,530,470,57,3,60,88.7,94.2
+Sidewalks and curbs,Sidewalk Condition,Broken Sidewalk,Overpass/Traffic Median,30,191,139,42,10,52,72.8,79.1
+Road condition,Highway Condition,Painted Line/Marking,N/A,30,130,84,46,0,46,64.6,65.4
+Others,Street Sign - Damaged,St Name - Attached to Pole,N/A,14,426,380,46,0,46,89.2,92.7
+Sidewalks and curbs,Curb Condition,Defacement,Other,60,1174,1133,40,1,41,96.5,99.1
+Road condition,Street Condition,"Rough, Pitted or Cracked Roads",N/A,90,3999,3961,35,3,38,99.0,99.3
+Sidewalks and curbs,Curb Condition,Defacement,N/A,60,758,723,35,0,35,95.4,99.6
+Others,Street Sign - Damaged,Construction,N/A,45,101,67,31,3,34,66.3,70.3
+Others,Broken Parking Meter,Out of Order,N/A,20,952,919,33,0,33,96.5,99.3
+Others,Ferry Inquiry,Lost and Found,N/A,7,368,336,32,0,32,91.3,98.9
+Road condition,Street Condition,Dumpster - Construction Waste,N/A,10,664,635,29,0,29,95.6,98.5
+Sidewalks and curbs,Curb Condition,Defacement,Curb Cut,60,361,334,27,0,27,92.5,98.6
+Sidewalks and curbs,Sidewalk Condition,Pedestrian Ramp Defective,N/A,45,787,761,26,0,26,96.7,98.3
+Others,Street Sign - Damaged,One Way,N/A,11,307,282,25,0,25,91.9,96.1
+Others,Street Sign - Damaged,Bus Stop,N/A,14,377,353,24,0,24,93.6,95.5
+Others,Street Sign - Dangling,Street Cleaning - ASP,N/A,14,312,288,24,0,24,92.3,95.5
+Sidewalks and curbs,Curb Condition,Broken Curb,Other,30,221,199,22,0,22,90.0,96.4
+Sidewalks and curbs,Sidewalk Condition,Sidewalk Grating - Defective,N/A,10,248,226,22,0,22,91.1,94.8
+Road condition,Street Condition,Crash Cushion Defect,N/A,14,151,130,21,0,21,86.1,89.4
+Others,Broken Parking Meter,Coin or Card Did Not Register,Payment by Card,20,558,539,19,0,19,96.6,100.0
+Others,Street Sign - Dangling,One Way,N/A,11,168,150,18,0,18,89.3,97.0
+Sidewalks and curbs,Sidewalk Condition,Blocked - ATM,N/A,60,109,92,17,0,17,84.4,88.1
+Sidewalks and curbs,Sidewalk Condition,Dumpster - Construction Waste,N/A,10,279,264,15,0,15,94.6,97.1
+Others,Street Sign - Dangling,St Name - Over Intersection,N/A,14,178,163,15,0,15,91.6,93.8
+Sidewalks and curbs,Sidewalk Condition,Metal Protruding - Sign Stump,N/A,14,117,106,11,0,11,90.6,95.7
+Others,Street Sign - Missing,St Name - Attached to Pole,N/A,30,278,267,11,0,11,96.0,96.8
+Sidewalks and curbs,Curb Condition,Defacement,Graffiti,60,149,140,9,0,9,94.0,99.3
+Others,Street Sign - Dangling,Speed Limit,N/A,14,124,116,8,0,8,93.5,96.0
+Others,Broken Parking Meter,No Receipt,Payment by Cash,21,186,180,6,0,6,96.8,100.0
+Others,E-Scooter,Improperly Parked or Abandoned,Veo,5,175,169,6,0,6,96.6,98.3
+Road condition,Street Condition,Guard Rail - Street,N/A,120,148,142,4,2,6,95.9,98.6
+Others,Street Sign - Dangling,Bus Stop,N/A,14,135,129,6,0,6,95.6,95.6
+Others,Broken Parking Meter,Coin or Card Did Not Register,Payment by Cash,20,166,161,5,0,5,97.0,99.4
+Others,Broken Parking Meter,No Receipt,Payment by Card,21,415,410,5,0,5,98.8,100.0
+Others,Street Sign - Missing,Bus Stop,N/A,14,193,188,5,0,5,97.4,99.0
+Others,Bridge Condition,Pothole,N/A,180,266,262,4,0,4,98.5,100.0
+Bus shelters,Bus Stop Shelter Complaint,Damaged Other,N/A,45,135,131,4,0,4,97.0,99.3
+Sidewalks and curbs,Sidewalk Condition,Cellar Door Open/Unprotected,N/A,10,139,136,3,0,3,97.8,100.0
+Others,E-Scooter,Improperly Parked or Abandoned,Lime,5,212,210,2,0,2,99.1,99.5
+Road condition,Highway Condition,Dead Animal,N/A,14,193,192,1,0,1,99.5,99.5
+Sidewalks and curbs,Sidewalk Condition,Broken Sidewalk,Other,120,113,112,1,0,1,99.1,100.0
+Sidewalks and curbs,Sidewalk Condition,Sidewalk Violation,Dismiss Violation Owner Fixed,30,4478,4477,1,0,1,100.0,100.0
+Bus shelters,Bus Stop Shelter Placement,New Bus Stop Shelter Placement,N/A,180,288,288,0,0,0,100.0,100.0
+Others,Ferry Complaint,General Complaint,N/A,60,114,114,0,0,0,100.0,100.0
+Sidewalks and curbs,Sidewalk Condition,Sidewalk Violation,Dismiss Violation City Fixed,30,510,510,0,0,0,100.0,100.0

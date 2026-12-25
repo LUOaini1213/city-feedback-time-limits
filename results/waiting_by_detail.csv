@@ -1,0 +1,126 @@
+topic,problem_and_detail,requests,closed_same_second,closed_before_opened,counted,timed,no_closing_date,within_5,within_14,share_within_5,share_within_14,share_no_closing_date,half_closed_in_days,nine_in_ten_closed_in_days
+Road condition,Street Condition / Pothole,70039,15592,10,54437,47555,6882,38053,44454,69.9,81.7,12.6,2,
+Street lights,Street Light Condition / Street Light Out,28017,318,368,27331,25919,1412,7986,21490,29.2,78.6,5.2,10,104
+Traffic signals,Traffic Signal Condition / Controller,27835,2379,5,25451,25409,42,24897,25070,97.8,98.5,0.2,0,1
+Road condition,Street Condition / Cave-in,14586,0,0,14586,14586,0,12860,14388,88.2,98.6,0.0,3,9
+Sidewalks and curbs,Sidewalk Condition / Broken Sidewalk,10502,0,0,10502,10475,27,3279,8983,31.2,85.5,0.3,10,25
+Sidewalks and curbs,Sidewalk Condition / Sidewalk Violation,8928,0,0,8928,8928,0,5291,8294,59.3,92.9,0.0,7,19
+Road condition,Street Condition / Defective Hardware,6279,0,0,6279,6273,6,5750,6223,91.6,99.1,0.1,2,7
+Sidewalks and curbs,Curb Condition / Broken Curb,5378,0,0,5378,5375,3,1241,3994,23.1,74.3,0.1,14,32
+Traffic signals,Traffic Signal Condition / Veh Signal Lamp,5178,382,0,4796,4727,69,4451,4577,92.8,95.4,1.4,1,4
+Traffic signals,Traffic Signal Condition / Pedestrian Signal,5170,387,1,4782,4768,14,4197,4414,87.8,92.3,0.3,0,12
+Road condition,Street Condition / Blocked - Construction,4374,0,0,4374,4374,0,3929,4306,89.8,98.4,0.0,2,8
+Road condition,Street Condition / Failed Street Repair,4248,0,0,4248,4246,2,3515,4061,82.7,95.6,0.0,3,12
+Road condition,"Street Condition / Rough, Pitted or Cracked Roads",3999,0,0,3999,3996,3,3480,3763,87.0,94.1,0.1,1,11
+Road condition,Highway Condition / Pothole - Highway,3613,0,0,3613,3613,0,2901,3538,80.3,97.9,0.0,3,11
+Sidewalks and curbs,Sidewalk Condition / Blocked - Construction,3404,0,0,3404,3404,0,3021,3297,88.7,96.9,0.0,3,8
+Road condition,Street Condition / Plate Condition - Noisy,2680,0,0,2680,2680,0,1828,2129,68.2,79.4,0.0,3,47
+Sidewalks and curbs,Curb Condition / Defacement,2460,0,0,2460,2459,1,352,1174,14.3,47.7,0.0,22,50
+Others,Outdoor Dining / Sidewalk Zone Blocked,1908,0,0,1908,1906,2,1139,1649,59.7,86.4,0.1,6,24
+Traffic signals,Traffic Signal Condition / Vehicle Signal,1773,228,0,1545,1543,2,1465,1489,94.8,96.4,0.1,0,2
+Traffic signals,Traffic Signal Condition / APS,1749,31,0,1718,1717,1,1574,1667,91.6,97.0,0.1,1,7
+Traffic signals,Traffic Signal Condition / Veh Signal Head,1709,185,0,1524,1518,6,1353,1404,88.8,92.1,0.4,0,11
+Others,Street Sign - Damaged / Other/Unknown,1697,0,0,1697,1671,26,1014,1333,59.8,78.6,1.5,6,174
+Traffic signals,Traffic Signal Condition / Cable,1468,924,0,544,543,1,388,418,71.3,76.8,0.2,1,117
+Others,"Street Sign - Missing / No Parking, Standing, Stopping",1154,0,0,1154,1123,31,602,742,52.2,64.3,2.7,7,176
+Traffic signals,Traffic Signal Condition / Post,1054,130,0,924,922,2,715,761,77.4,82.4,0.2,1,66
+Others,"Street Sign - Damaged / No Parking, Standing, Stopping",1022,0,0,1022,1011,11,575,803,56.3,78.6,1.1,7,173
+Street lights,Street Light Condition / Multiple Street Lights Out,965,15,26,924,821,103,293,569,31.7,61.6,11.1,10,
+Others,Broken Parking Meter / Out of Order,952,0,0,952,952,0,752,928,79.0,97.5,0.0,4,15
+Traffic signals,Traffic Signal Condition / Veh Sgnl Mult Lamps,918,101,0,817,813,4,787,798,96.3,97.7,0.5,0,2
+Others,Street Sign - Damaged / Stop,898,0,0,898,896,2,791,871,88.1,97.0,0.2,5,9
+Others,Street Sign - Dangling / Other/Unknown,859,0,0,859,859,0,513,804,59.7,93.6,0.0,7,14
+Traffic signals,Traffic Signal Condition / LED Pedestrian Unit,853,25,0,828,817,11,783,794,94.6,95.9,1.3,1,3
+Others,Broken Parking Meter / Coin or Card Did Not Register,815,0,0,815,815,0,642,797,78.8,97.8,0.0,4,15
+Bus shelters,Bus Stop Shelter Complaint / Snow Removal Requested,814,0,0,814,814,0,504,813,61.9,99.9,0.0,4,10
+Traffic signals,Traffic Signal Condition / Ped Lamp,804,74,2,728,724,4,696,708,95.6,97.3,0.5,1,2
+Others,"Street Sign - Dangling / No Parking, Standing, Stopping",801,0,0,801,796,5,457,736,57.1,91.9,0.6,7,16
+Sidewalks and curbs,Sidewalk Condition / Pedestrian Ramp Defective,787,0,0,787,787,0,536,728,68.1,92.5,0.0,6,16
+Others,Street Sign - Missing / Other/Unknown,787,0,0,787,776,11,434,578,55.1,73.4,1.4,7,175
+Sidewalks and curbs,Sidewalk Condition / Sidewalk Collapsed,718,0,0,718,717,1,413,566,57.5,78.8,0.1,5,42
+Others,Outdoor Dining / Restaurant Status,699,0,0,699,699,0,368,569,52.6,81.4,0.0,7,30
+Others,Street Sign - Dangling / Stop,677,0,0,677,677,0,609,674,90.0,99.6,0.0,5,8
+Road condition,Street Condition / Line/Marking - Faded,676,0,0,676,676,0,93,212,13.8,31.4,0.0,35,83
+Road condition,Street Condition / Line/Marking - After Repaving,671,0,0,671,670,1,83,253,12.4,37.7,0.1,28,139
+Road condition,Street Condition / Dumpster - Construction Waste,664,0,0,664,664,0,609,657,91.7,98.9,0.0,3,7
+Road condition,Street Condition / Plate Condition - Shifted,661,0,0,661,661,0,462,536,69.9,81.1,0.0,3,42
+Others,Broken Parking Meter / No Receipt,650,0,0,650,650,0,511,639,78.6,98.3,0.0,3,15
+Street lights,Street Light Condition / Fixture/Luminaire Hanging,641,105,61,475,463,12,381,438,80.2,92.2,2.5,1,10
+Street lights,Street Light Condition / Lamppost Knocked Down,635,0,0,635,539,96,339,361,53.4,56.9,15.1,5,
+Traffic signals,Traffic Signal Condition / Ped Multiple Lamps,619,45,0,574,574,0,541,554,94.3,96.5,0.0,0,2
+Sidewalks and curbs,Sidewalk Condition / Defective Hardware,601,0,0,601,600,1,497,578,82.7,96.2,0.2,3,12
+Sidewalks and curbs,Curb Condition / Curb Defect-Metal Protruding,600,0,0,600,597,3,165,343,27.5,57.2,0.5,16,84
+Traffic signals,Traffic Signal Condition / Bike Signal,574,24,0,550,548,2,501,515,91.1,93.6,0.4,0,6
+Others,Street Sign - Missing / Stop,541,0,0,541,540,1,483,517,89.3,95.6,0.2,4,8
+Traffic signals,Traffic Signal Condition / Base Door,531,54,0,477,477,0,433,440,90.8,92.2,0.0,1,6
+Others,Street Sign - Dangling / St Name - Attached to Pole,530,0,0,530,527,3,272,499,51.3,94.2,0.6,8,15
+Street lights,Street Light Condition / Street Light Dayburning,528,1,5,522,511,11,215,471,41.2,90.2,2.1,10,21
+Others,Outdoor Dining / Site Setup Condition,502,0,0,502,502,0,241,392,48.0,78.1,0.0,8,32
+Street lights,Street Light Condition / Street Light Cycling,497,14,3,480,459,21,178,396,37.1,82.5,4.4,10,105
+Street lights,Street Light Condition / Traffic Signal Light,494,0,0,494,468,26,143,264,28.9,53.4,5.3,17,114
+Street lights,Street Light Condition / Lamppost Damaged,492,1,1,490,398,92,133,226,27.1,46.1,18.8,37,
+Road condition,Highway Condition / Cave-in,490,0,0,490,487,3,401,475,81.8,96.9,0.6,3,12
+Street lights,Street Light Condition / Lamppost Wire Exposed,483,1,3,479,457,22,207,341,43.2,71.2,4.6,10,124
+Traffic signals,Traffic Signal Condition / Underground,463,6,0,457,455,2,450,452,98.5,98.9,0.4,1,2
+Traffic signals,Traffic Signal Condition / Veh Signal Visor,455,23,0,432,420,12,345,375,79.9,86.8,2.8,1,31
+Street lights,Street Light Condition / Street Light Lamp Dim,434,1,0,433,425,8,142,388,32.8,89.6,1.8,10,25
+Others,E-Scooter / Improperly Parked or Abandoned,431,0,0,431,431,0,426,431,98.8,100.0,0.0,1,4
+Others,Street Sign - Damaged / St Name - Attached to Pole,426,0,0,426,426,0,341,395,80.0,92.7,0.0,2,16
+Road condition,Highway Condition / Graffiti - Highway,423,0,0,423,423,0,89,188,21.0,44.4,0.0,26,91
+Others,Bike Rack / Abandoned Bike,401,0,0,401,401,0,180,204,44.9,50.9,0.0,20,82
+Bus shelters,Bus Stop Shelter Complaint / Dirty/Graffiti,397,0,0,397,397,0,257,383,64.7,96.5,0.0,5,14
+Bus shelters,Bus Stop Shelter Complaint / Broken Glass,387,0,0,387,387,0,237,376,61.2,97.2,0.0,6,14
+Others,Street Sign - Damaged / Bus Stop,377,0,0,377,377,0,341,360,90.5,95.5,0.0,1,8
+Others,Ferry Inquiry / Lost and Found,368,0,0,368,368,0,341,368,92.7,100.0,0.0,3,7
+Street lights,Street Light Condition / Lamppost Missing,362,2,2,358,311,47,111,231,31.0,64.5,13.1,11,
+Others,Street Sign - Damaged / Street Cleaning - ASP,352,0,0,352,350,2,178,274,50.6,77.8,0.6,8,175
+Traffic signals,Traffic Signal Condition / Wireless,342,24,0,318,318,0,312,314,98.1,98.7,0.0,0,1
+Street lights,Street Light Condition / Lamppost Leaning,339,2,0,337,274,63,136,190,40.4,56.4,18.7,10,
+Street lights,Street Light Condition / Lamppost Base Door/Cover Open,324,6,7,311,307,4,65,117,20.9,37.6,1.3,45,98
+Traffic signals,Traffic Signal Condition / Time Switch,322,49,0,273,272,1,269,271,98.5,99.3,0.4,0,1
+Others,Street Sign - Missing / Street Cleaning - ASP,320,0,0,320,307,13,118,159,36.9,49.7,4.1,21,177
+Street lights,Street Light Condition / Street Light Lamp Missing,313,0,0,313,294,19,111,248,35.5,79.2,6.1,10,152
+Others,Street Sign - Dangling / Street Cleaning - ASP,312,0,0,312,312,0,191,298,61.2,95.5,0.0,7,13
+Others,Street Sign - Damaged / One Way,307,0,0,307,307,0,201,299,65.5,97.4,0.0,7,11
+Traffic signals,Traffic Signal Condition / Veh Signal Lens,298,4,0,294,289,5,280,284,95.2,96.6,1.7,1,2
+Bus shelters,Bus Stop Shelter Placement / New Bus Stop Shelter Placement,291,0,0,291,291,0,264,288,90.7,99.0,0.0,1,7
+Traffic signals,Traffic Signal Condition / Support Bracket,291,30,0,261,257,4,185,203,70.9,77.8,1.5,2,61
+Sidewalks and curbs,Sidewalk Condition / Dumpster - Construction Waste,279,0,0,279,279,0,255,274,91.4,98.2,0.0,3,7
+Others,Street Sign - Missing / St Name - Attached to Pole,278,0,0,278,278,0,232,266,83.5,95.7,0.0,3,12
+Traffic signals,Traffic Signal Condition / Street Light Feed,278,35,0,243,243,0,229,233,94.2,95.9,0.0,1,5
+Road condition,Street Condition / Wear & Tear,272,0,0,272,0,272,0,0,0.0,0.0,100.0,,
+Others,Bridge Condition / Pothole,266,0,0,266,266,0,72,100,27.1,37.6,0.0,35,97
+Sidewalks and curbs,Sidewalk Condition / Sidewalk Grating - Defective,248,0,0,248,248,0,212,239,85.5,96.4,0.0,3,10
+Others,Outdoor Dining / Street Zone Blocked,247,0,0,247,247,0,141,208,57.1,84.2,0.0,7,26
+Traffic signals,Traffic Signal Condition / Controller Cabinet,237,45,0,192,192,0,179,181,93.2,94.3,0.0,0,2
+Others,Bike Rack / Damaged/Bent/Loose/Leaning,221,0,0,221,221,0,90,147,40.7,66.5,0.0,12,46
+Road condition,Highway Condition / Dead Animal,193,0,0,193,193,0,189,192,97.9,99.5,0.0,1,4
+Others,Street Sign - Missing / Bus Stop,193,0,0,193,193,0,183,191,94.8,99.0,0.0,1,6
+Street lights,Street Light Condition / Fixture/Luminaire Damaged,183,3,5,175,164,11,96,148,54.9,84.6,6.3,9,75
+Others,Street Sign - Dangling / St Name - Over Intersection,178,0,0,178,178,0,99,167,55.6,93.8,0.0,7,14
+Traffic signals,Traffic Signal Condition / Ped Flasher,174,12,0,162,162,0,156,158,96.3,97.5,0.0,0,2
+Others,Street Sign - Dangling / One Way,168,0,0,168,168,0,114,167,67.9,99.4,0.0,6,12
+Street lights,Street Light Condition / Fixture/Luminaire Out Of Position,165,0,2,163,162,1,76,151,46.6,92.6,0.6,10,16
+Sidewalks and curbs,Sidewalk Condition / Newspaper Box Complaint,157,0,0,157,120,37,1,7,0.6,4.5,23.6,126,
+Road condition,Street Condition / Crash Cushion Defect,151,0,0,151,151,0,105,135,69.5,89.4,0.0,6,21
+Road condition,Street Condition / Guard Rail - Street,148,0,0,148,146,2,96,122,64.9,82.4,1.4,4,38
+Sidewalks and curbs,Sidewalk Condition / Cellar Door Open/Unprotected,139,0,0,139,139,0,134,139,96.4,100.0,0.0,3,6
+Street lights,Street Light Condition / New Con Ed Service Request,139,0,0,139,62,77,1,1,0.7,0.7,55.4,,
+Bus shelters,Bus Stop Shelter Complaint / Damaged Other,135,0,0,135,135,0,98,125,72.6,92.6,0.0,4,18
+Others,Street Sign - Dangling / Bus Stop,135,0,0,135,135,0,118,129,87.4,95.6,0.0,2,9
+Street lights,Street Light Condition / Lamppost Base Door/Cover Missing,133,1,1,131,127,4,36,81,27.5,61.8,3.1,10,133
+Others,Outdoor Dining / Barrier Condition,132,0,0,132,132,0,72,108,54.5,81.8,0.0,7,37
+Road condition,Highway Condition / Painted Line/Marking,130,0,0,130,130,0,49,70,37.7,53.8,0.0,16,147
+Sidewalks and curbs,Sidewalk Condition / Sidewalk Staircase,128,0,0,128,95,33,13,28,10.2,21.9,25.8,130,
+Traffic signals,Traffic Signal Condition / Door Lock,126,0,0,126,126,0,116,118,92.1,93.7,0.0,0,4
+Others,Street Sign - Dangling / Speed Limit,124,0,0,124,124,0,66,119,53.2,96.0,0.0,8,14
+Traffic signals,Traffic Signal Condition / Ver Mesage Sign RTPI,122,15,1,106,106,0,100,102,94.3,96.2,0.0,1,3
+Street lights,Street Light Condition / Fixture/Luminaire Missing,121,3,3,115,100,15,38,82,33.0,71.3,13.0,10,
+Street lights,Street Light Condition / Flood Light Lamp Out,120,0,1,119,110,9,33,88,27.7,73.9,7.6,10,147
+Sidewalks and curbs,Sidewalk Condition / Metal Protruding - Sign Stump,117,0,0,117,117,0,68,112,58.1,95.7,0.0,6,14
+Others,Ferry Complaint / General Complaint,114,0,0,114,114,0,104,111,91.2,97.4,0.0,2,8
+Road condition,Street Condition / Depression Maintenance,114,0,0,114,0,114,0,0,0.0,0.0,100.0,,
+Sidewalks and curbs,Sidewalk Condition / Blocked - ATM,109,0,0,109,109,0,58,66,53.2,60.6,0.0,5,99
+Others,Bench / Damaged/Bent/Loose/Leaning,108,0,0,108,108,0,63,92,58.3,85.2,0.0,4,27
+Street lights,Street Light Condition / Lamppost Base Door/Cover Damaged,107,0,1,106,88,18,32,68,30.2,64.2,17.0,10,
+Others,Street Sign - Damaged / Construction,101,0,0,101,98,3,26,50,25.7,49.5,3.0,23,118

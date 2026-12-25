@@ -1,0 +1,57 @@
+state,topic,kind,requests,share
+timed,All topics,Only points to a website,81754,35.2
+timed,All topics,Says the problem was fixed,53260,22.9
+timed,All topics,"Passed on, or work still to come",48638,20.9
+timed,All topics,"Looked, found nothing to do",26623,11.5
+timed,All topics,Other or unclear,18191,7.8
+timed,All topics,Says it repeats an earlier report,4006,1.7
+timed,Bus shelters,Says the problem was fixed,1089,47.6
+timed,Bus shelters,Other or unclear,933,40.8
+timed,Bus shelters,"Passed on, or work still to come",248,10.8
+timed,Bus shelters,"Looked, found nothing to do",17,0.7
+timed,Others,Says the problem was fixed,9127,42.2
+timed,Others,Other or unclear,5592,25.8
+timed,Others,"Looked, found nothing to do",4337,20.0
+timed,Others,"Passed on, or work still to come",2592,12.0
+timed,Road condition,Says the problem was fixed,42189,45.8
+timed,Road condition,"Passed on, or work still to come",24800,26.9
+timed,Road condition,"Looked, found nothing to do",17307,18.8
+timed,Road condition,Says it repeats an earlier report,4006,4.3
+timed,Road condition,Other or unclear,3798,4.1
+timed,Sidewalks and curbs,"Passed on, or work still to come",20998,60.6
+timed,Sidewalks and curbs,Other or unclear,7853,22.7
+timed,Sidewalks and curbs,"Looked, found nothing to do",4962,14.3
+timed,Sidewalks and curbs,Says the problem was fixed,855,2.5
+timed,Street lights,Only points to a website,32809,100.0
+timed,Traffic signals,Only points to a website,48945,100.0
+timed,Traffic signals,Other or unclear,15,0.0
+same second,All topics,Says it repeats an earlier report,15361,70.7
+same second,All topics,Only points to a website,6144,28.3
+same second,All topics,Says the problem was fixed,221,1.0
+same second,All topics,"Passed on, or work still to come",8,0.0
+same second,All topics,Other or unclear,2,0.0
+same second,Road condition,Says it repeats an earlier report,15361,98.5
+same second,Road condition,Says the problem was fixed,221,1.4
+same second,Road condition,"Passed on, or work still to come",8,0.1
+same second,Road condition,Other or unclear,2,0.0
+same second,Street lights,Only points to a website,491,100.0
+same second,Traffic signals,Only points to a website,5653,100.0
+no closing date,All topics,"Passed on, or work still to come",5303,53.9
+no closing date,All topics,Other or unclear,2277,23.1
+no closing date,All topics,Only points to a website,1969,20.0
+no closing date,All topics,Says the problem was fixed,278,2.8
+no closing date,All topics,Says it repeats an earlier report,8,0.1
+no closing date,All topics,"Looked, found nothing to do",1,0.0
+no closing date,Others,Other or unclear,115,76.7
+no closing date,Others,Says the problem was fixed,33,22.0
+no closing date,Others,"Passed on, or work still to come",2,1.3
+no closing date,Road condition,"Passed on, or work still to come",5246,71.9
+no closing date,Road condition,Other or unclear,1797,24.6
+no closing date,Road condition,Says the problem was fixed,245,3.4
+no closing date,Road condition,Says it repeats an earlier report,8,0.1
+no closing date,Road condition,"Looked, found nothing to do",1,0.0
+no closing date,Sidewalks and curbs,"Passed on, or work still to come",55,51.9
+no closing date,Sidewalks and curbs,Other or unclear,51,48.1
+no closing date,Street lights,Only points to a website,1969,94.0
+no closing date,Street lights,Other or unclear,125,6.0
+no closing date,Traffic signals,Other or unclear,189,100.0
