@@ -9,7 +9,7 @@ Street potholes, traffic signals and street lights are 61% of all requests. The 
 ## Where requests wait
 
 - **Street lights.** The city says it responds to most within 10 days. 64% were closed by then. One in ten took more than 127 days, or is still open.
-- **The tenth day.** 1,182 street light requests were closed on the ninth day, 10,269 on the tenth and 518 on the eleventh. Many closings on the tenth day look like the work of a computer, not of a repair crew. 31% were at a weekend, against 5% on other days. In May and June 2026, 84% had the full hour of the opening: opened some minutes past two, closed ten days later at two o'clock sharp.
+- **The tenth day.** 1,182 street light requests were closed on the ninth day, 10,269 on the tenth and 518 on the eleventh. Many closings on the tenth day look like the work of a computer, not of a repair crew. 31% were at a weekend, against 5% on other days. For requests opened in May and June 2026, 84% had the full hour of the opening: opened some minutes past two, closed ten days later at two o'clock sharp.
 - **Potholes without an end.** Most are closed in a few days. But 6,882 reports have no closing date, at least 176 days later.
 - **Sidewalks and curbs.** Slow, but almost all get closed. Within 5 working days, 45% were closed. Within 14 working days it was 83%.
 - **The jump in March 2026.** Road requests rose from 7,109 in February 2026 to 23,059 in March 2026, instant repeats left out. The share closed within 5 working days fell from 80% to 62%. This is one year, not a yearly pattern. With repeats, March 2026 had 30,514 road requests. No March from 2020 to 2025 had more than 9,600. The city's own report puts the extra potholes down to winter weather.
