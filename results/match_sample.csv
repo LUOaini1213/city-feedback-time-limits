@@ -1,44 +1,44 @@
 request_problem,request_detail,request_extra,limit_status,limit_days,table_problem,table_detail,table_extra,table_limit
-Bridge Condition,Snow on Overpass,N/A,limit published,10,Bridge Condition,Snow on Overpass,,10 days
-Broken Parking Meter,Coin or Card Did Not Register,N/A,limit published,20,Broken Parking Meter,Coin or Card Did Not Register,N/A,20 days
-Broken Parking Meter,No Receipt,N/A,limit published,21,Broken Parking Meter,No Receipt,N/A,21 days
-Broken Parking Meter,No Receipt,Payment by Card,limit published,21,Broken Parking Meter,No Receipt,Payment by Card,21 days
-Building Condition,Bikes in Buildings,No Response to Tenant Request,limit published,45,Building Condition,Bikes in Buildings,No Response to Tenant Request,45 days
-Bus Stop Shelter Complaint,Damaged or Missing Ad Box,N/A,limit published,45,Bus Stop Shelter Complaint,Damaged or Missing Ad Box,N/A,45 days
-Curb Condition,Broken Curb,City-Owned,limit published,30,Curb Condition,Broken Curb,City-Owned,30 days
-DEP Street Condition,Defective Manhole Cover,N/A,limit published,10,DEP Street Condition,Defective Manhole Cover,N/A,10 days
-E-Scooter,Improperly Parked or Abandoned,Lime,limit published,5,E-Scooter,Improperly Parked or Abandoned,Lime,5 days
-E-Scooter,Improperly Parked or Abandoned,Veo,limit published,5,E-Scooter,Improperly Parked or Abandoned,Veo,5 days
-E-Scooter,Parking Corral Not Maintained,N/A,limit published,5,E-Scooter,Parking Corral Not Maintained,N/A,5 days
-Ferry Complaint,Disruptive Passenger,N/A,limit published,30,Ferry Complaint,Disruptive Passenger,,30 days
-Ferry Complaint,Homeless Issue,N/A,limit published,30,Ferry Complaint,Homeless Issue,,30 days
-Highway Condition,Concrete Barrier,N/A,limit published,10,Highway Condition,Concrete Barrier,,10 days
-Highway Condition,Crash Cushion Defect,N/A,limit published,5,Highway Condition,Crash Cushion Defect,,5 days
-Highway Condition,Guard Rail - Highway,N/A,limit published,120,Highway Condition,Guard Rail - Highway,,120 days
-Highway Sign - Damaged,Speed Limit,N/A,limit published,14,Highway Sign - Damaged,Speed Limit,,14 days
-Outdoor Dining,Barrier Condition,Defective,limit published,5,Outdoor Dining,Barrier Condition,Defective,5 days
-Outdoor Dining,Barrier Condition,Missing,limit published,3,Outdoor Dining,Barrier Condition,Missing,3 days
-Outdoor Dining,Sidewalk Zone Blocked,Bus Stop Waiting Area,limit published,7,Outdoor Dining,Sidewalk Zone Blocked,Bus Stop Waiting Area,7 days
-Outdoor Dining,Site Setup Condition,ADA Ramp Missing,limit published,3,Outdoor Dining,Site Setup Condition,ADA Ramp Missing,3 days
-Outdoor Dining,Site Setup Condition,Wires Causing Trip Hazard,limit published,3,Outdoor Dining,Site Setup Condition,Wires Causing Trip Hazard,3 days
-Sidewalk Condition,Blocked - ATM,N/A,limit published,60,Sidewalk Condition,Blocked - ATM,N/A,60 days
-Sidewalk Condition,Broken Sidewalk,Other,limit published,120,Sidewalk Condition,Broken Sidewalk,Other,120 days
-Sidewalk Condition,Cellar Door Open/Unprotected,N/A,limit published,10,Sidewalk Condition,Cellar Door Open/Unprotected,N/A,10 days
-Sidewalk Condition,Sidewalk Grating - Missing,N/A,limit published,3,Sidewalk Condition,Sidewalk Grating - Missing,N/A,3 days
-Sidewalk Condition,Sidewalk Violation,Dismiss Violation Owner Fixed,limit published,30,Sidewalk Condition,Sidewalk Violation,Dismiss Violation Owner Fixed,30 days
-Street Condition,"Rough, Pitted or Cracked Roads",N/A,limit published,90,Street Condition,"Rough, Pitted or Cracked Roads",N/A,90 days
-Street Sign - Damaged,Detour,N/A,limit published,45,Street Sign - Damaged,Detour,N/A,45 days
-Street Sign - Damaged,Honorary,N/A,limit published,14,Street Sign - Damaged,Honorary,N/A,14 days
-Street Sign - Damaged,"No Parking, Standing, Stopping",N/A,limit published,14,Street Sign - Damaged,"No Parking, Standing, Stopping",N/A,14 days
-Street Sign - Damaged,School Crossing,N/A,limit published,14,Street Sign - Damaged,School Crossing,N/A,14 days
-Street Sign - Damaged,St Name - Attached to Pole,N/A,limit published,14,Street Sign - Damaged,St Name - Attached to Pole,N/A,14 days
-Street Sign - Dangling,Construction,N/A,limit published,14,Street Sign - Dangling,Construction,N/A,14 days
-Street Sign - Dangling,No Idling,N/A,limit published,14,Street Sign - Dangling,No Idling,N/A,14 days
-Street Sign - Dangling,St Name - Over Intersection,N/A,limit published,14,Street Sign - Dangling,St Name - Over Intersection,N/A,14 days
-Street Sign - Dangling,Stop,N/A,limit published,7,Street Sign - Dangling,Stop,N/A,7 days
-Street Sign - Missing,Honorary,N/A,limit published,14,Street Sign - Missing,Honorary,N/A,14 days
-Street Sign - Missing,Speed Limit,N/A,limit published,14,Street Sign - Missing,Speed Limit,N/A,14 days
-Street Sign - Missing,St Name - Attached to Pole,N/A,limit published,30,Street Sign - Missing,St Name - Attached to Pole,N/A,30 days
+Bridge Condition,Snow on Overpass,N/A,limit in the table,10,Bridge Condition,Snow on Overpass,,10 days
+Broken Parking Meter,Coin or Card Did Not Register,N/A,limit in the table,20,Broken Parking Meter,Coin or Card Did Not Register,N/A,20 days
+Broken Parking Meter,No Receipt,N/A,limit in the table,21,Broken Parking Meter,No Receipt,N/A,21 days
+Broken Parking Meter,No Receipt,Payment by Card,limit in the table,21,Broken Parking Meter,No Receipt,Payment by Card,21 days
+Building Condition,Bikes in Buildings,No Response to Tenant Request,limit in the table,45,Building Condition,Bikes in Buildings,No Response to Tenant Request,45 days
+Bus Stop Shelter Complaint,Damaged or Missing Ad Box,N/A,limit in the table,45,Bus Stop Shelter Complaint,Damaged or Missing Ad Box,N/A,45 days
+Curb Condition,Broken Curb,City-Owned,limit in the table,30,Curb Condition,Broken Curb,City-Owned,30 days
+DEP Street Condition,Defective Manhole Cover,N/A,limit in the table,10,DEP Street Condition,Defective Manhole Cover,N/A,10 days
+E-Scooter,Improperly Parked or Abandoned,Lime,limit in the table,5,E-Scooter,Improperly Parked or Abandoned,Lime,5 days
+E-Scooter,Improperly Parked or Abandoned,Veo,limit in the table,5,E-Scooter,Improperly Parked or Abandoned,Veo,5 days
+E-Scooter,Parking Corral Not Maintained,N/A,limit in the table,5,E-Scooter,Parking Corral Not Maintained,N/A,5 days
+Ferry Complaint,Disruptive Passenger,N/A,limit in the table,30,Ferry Complaint,Disruptive Passenger,,30 days
+Ferry Complaint,Homeless Issue,N/A,limit in the table,30,Ferry Complaint,Homeless Issue,,30 days
+Highway Condition,Concrete Barrier,N/A,limit in the table,10,Highway Condition,Concrete Barrier,,10 days
+Highway Condition,Crash Cushion Defect,N/A,limit in the table,5,Highway Condition,Crash Cushion Defect,,5 days
+Highway Condition,Guard Rail - Highway,N/A,limit in the table,120,Highway Condition,Guard Rail - Highway,,120 days
+Highway Sign - Damaged,Speed Limit,N/A,limit in the table,14,Highway Sign - Damaged,Speed Limit,,14 days
+Outdoor Dining,Barrier Condition,Defective,limit in the table,5,Outdoor Dining,Barrier Condition,Defective,5 days
+Outdoor Dining,Barrier Condition,Missing,limit in the table,3,Outdoor Dining,Barrier Condition,Missing,3 days
+Outdoor Dining,Sidewalk Zone Blocked,Bus Stop Waiting Area,limit in the table,7,Outdoor Dining,Sidewalk Zone Blocked,Bus Stop Waiting Area,7 days
+Outdoor Dining,Site Setup Condition,ADA Ramp Missing,limit in the table,3,Outdoor Dining,Site Setup Condition,ADA Ramp Missing,3 days
+Outdoor Dining,Site Setup Condition,Wires Causing Trip Hazard,limit in the table,3,Outdoor Dining,Site Setup Condition,Wires Causing Trip Hazard,3 days
+Sidewalk Condition,Blocked - ATM,N/A,limit in the table,60,Sidewalk Condition,Blocked - ATM,N/A,60 days
+Sidewalk Condition,Broken Sidewalk,Other,limit in the table,120,Sidewalk Condition,Broken Sidewalk,Other,120 days
+Sidewalk Condition,Cellar Door Open/Unprotected,N/A,limit in the table,10,Sidewalk Condition,Cellar Door Open/Unprotected,N/A,10 days
+Sidewalk Condition,Sidewalk Grating - Missing,N/A,limit in the table,3,Sidewalk Condition,Sidewalk Grating - Missing,N/A,3 days
+Sidewalk Condition,Sidewalk Violation,Dismiss Violation Owner Fixed,limit in the table,30,Sidewalk Condition,Sidewalk Violation,Dismiss Violation Owner Fixed,30 days
+Street Condition,"Rough, Pitted or Cracked Roads",N/A,limit in the table,90,Street Condition,"Rough, Pitted or Cracked Roads",N/A,90 days
+Street Sign - Damaged,Detour,N/A,limit in the table,45,Street Sign - Damaged,Detour,N/A,45 days
+Street Sign - Damaged,Honorary,N/A,limit in the table,14,Street Sign - Damaged,Honorary,N/A,14 days
+Street Sign - Damaged,"No Parking, Standing, Stopping",N/A,limit in the table,14,Street Sign - Damaged,"No Parking, Standing, Stopping",N/A,14 days
+Street Sign - Damaged,School Crossing,N/A,limit in the table,14,Street Sign - Damaged,School Crossing,N/A,14 days
+Street Sign - Damaged,St Name - Attached to Pole,N/A,limit in the table,14,Street Sign - Damaged,St Name - Attached to Pole,N/A,14 days
+Street Sign - Dangling,Construction,N/A,limit in the table,14,Street Sign - Dangling,Construction,N/A,14 days
+Street Sign - Dangling,No Idling,N/A,limit in the table,14,Street Sign - Dangling,No Idling,N/A,14 days
+Street Sign - Dangling,St Name - Over Intersection,N/A,limit in the table,14,Street Sign - Dangling,St Name - Over Intersection,N/A,14 days
+Street Sign - Dangling,Stop,N/A,limit in the table,7,Street Sign - Dangling,Stop,N/A,7 days
+Street Sign - Missing,Honorary,N/A,limit in the table,14,Street Sign - Missing,Honorary,N/A,14 days
+Street Sign - Missing,Speed Limit,N/A,limit in the table,14,Street Sign - Missing,Speed Limit,N/A,14 days
+Street Sign - Missing,St Name - Attached to Pole,N/A,limit in the table,30,Street Sign - Missing,St Name - Attached to Pole,N/A,30 days
 Outdoor Dining,Site Setup Condition,Covering Condition,detail not in the table,,,,,
 SNW,N/A,N/A,problem not in the table,,,,,
 Street Light Condition,Fixture/Luminaire Damaged,Location Type: Highway,problem not in the table,,,,,

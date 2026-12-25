@@ -44,6 +44,17 @@ def working_days(a: date, b: date) -> int:
     return cache[a, b]
 
 
+note_kinds = sorted((int(r["step"]), r["words"].lower(), r["kind"]) for r in read(REF / "note_kinds.csv"))
+
+
+def note_kind(note):
+    return next((kind for _, words, kind in note_kinds if words in (note or "").lower()), "Other or unclear")
+
+
+def not_connected(problem, detail):
+    return problem in ("Street Light Condition", "Traffic Signal Condition") or (problem, detail) == ("Street Condition", "Pothole")
+
+
 rows = [r for f in sorted(RAW.glob("cases_*.csv")) for r in read(f)]
 last = max(date.fromisoformat(r["closed"][:10]) for r in rows if r["closed"])
 c = Counter()
@@ -52,7 +63,13 @@ for r in rows:
     opened = date.fromisoformat(r["opened"][:10])
     closed = date.fromisoformat(r["closed"][:10]) if r["closed"] else None
     limit = limits.get((clean(r["complaint_type"]), clean(r["descriptor"]), clean(r["descriptor_2"])))
-    for t in (topic, "All topics"):
+    c["asked", "no" if not_connected(r["complaint_type"], r["descriptor"]) else "yes"] += n
+    if topic == "Road condition" and r["opened"][5:7] == "03":
+        c["March", "2026"] += n
+    names = [topic, "All topics"]
+    if (r["complaint_type"], r["descriptor"]) == ("Street Condition", "Pothole"):
+        names.append("Street potholes")
+    for t in names:
         c[t, "requests"] += n
         if closed and r["clock"] != "normal":
             c[t, "closed_same_second" if r["clock"] == "same second" else "closed_before_opened"] += n
@@ -64,23 +81,50 @@ for r in rows:
             w = working_days(opened, closed)
             c[t, "within_5"] += n * (w <= 5)
             c[t, "within_14"] += n * (w <= 14)
+            c[t, "within_10_days"] += n * ((closed - opened).days <= 10)
+            c[t, "within_30_days"] += n * ((closed - opened).days <= 30)
+            c[t, "on_day_10"] += n * ((closed - opened).days == 10)
         if limit is None:
-            c[t, "no_published_limit"] += n
+            c[t, "not_in_limits_table"] += n
         elif opened + timedelta(days=limit) >= last:
             c[t, "too_early_to_judge"] += n
         else:
             c[t, "judged"] += n
-            c[t, "in_time"] += n * (closed is not None and (closed - opened).days <= limit)
+            c[t, "within_limit"] += n * (closed is not None and (closed - opened).days <= limit)
+
+asked_about = {r["complaint_type"] for r in rows}
+for r in read(RAW / "survey_notes.csv"):
+    if "2025-07" <= f"{r['year']}-{int(r['month']):02d}" <= "2026-06" and r["complaint_type"] in asked_about:
+        for t in (topics[r["complaint_type"]], "All topics"):
+            c[t + " / " + note_kind(r["note"]), "answers"] += int(r["n"])
+            c[t + " / " + note_kind(r["note"]), "unhappy"] += int(r["n"]) * r["overall_satisfaction"].endswith("isagree")
 
 compared = wrong = 0
+
+
+def compare(where, ours, theirs):
+    global compared, wrong
+    compared += 1
+    if ours != theirs:
+        wrong += 1
+        print("differs:", where, theirs, ours)
+
+
 for file, columns in (("waiting_by_topic.csv", ["requests", "closed_same_second", "closed_before_opened", "counted",
                                                 "no_closing_date", "within_5", "within_14"]),
-                      ("limits_by_topic.csv", ["no_published_limit", "too_early_to_judge", "judged", "in_time"])):
+                      ("calendar_days.csv", ["counted", "within_10_days", "within_30_days", "on_day_10"]),
+                      ("limits_by_topic.csv", ["not_in_limits_table", "too_early_to_judge", "judged", "within_limit"])):
     for row in read(RES / file):
+        if row["topic"] == "Dark street lights":
+            continue
         for col in columns:
-            compared += 1
-            if int(row[col] or 0) != c[row["topic"], col]:
-                wrong += 1
-                print("differs:", file, row["topic"], col, row[col], c[row["topic"], col])
+            compare(f"{file} {row['topic']} {col}", c[row["topic"], col], int(row[col] or 0))
+for row in read(RES / "survey_by_note.csv"):
+    for col in ("answers", "unhappy"):
+        compare(f"survey_by_note.csv {row['topic']} {row['closing_note']} {col}",
+                c[row["topic"] + " / " + row["closing_note"], col], int(row[col]))
+for row in read(RES / "who_is_asked.csv"):
+    compare("who_is_asked.csv", c["asked", "no" if row["kinds"].startswith("Not connected") else "yes"], int(row["requests"]))
+compare("road_requests_in_march.csv", c["March", "2026"], next(int(r["requests"]) for r in read(RES / "road_requests_in_march.csv") if r["year"] == "2026"))
 print(f"{compared} totals compared, {wrong} differ")
 sys.exit(1 if wrong else 0)

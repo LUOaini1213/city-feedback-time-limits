@@ -1,4 +1,4 @@
-topic,problem,detail,extra,limit_days,judged,in_time,late_closed,late_still_open,late,share_in_time,share_in_time_if_working_days
+topic,problem,detail,extra,limit_days,judged,within_limit,closed_after_limit,open_after_limit,after_limit,share_within_limit,share_within_limit_if_working_days
 Road condition,Street Condition,Plate Condition - Noisy,N/A,3,2680,1399,1281,0,1281,52.2,61.1
 Road condition,Street Condition,Cave-in,N/A,10,14586,13653,933,0,933,93.6,97.2
 Road condition,Street Condition,Failed Street Repair,N/A,10,4248,3764,482,2,484,88.6,93.4

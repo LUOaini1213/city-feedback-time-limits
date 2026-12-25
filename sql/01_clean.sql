@@ -40,6 +40,7 @@ CREATE OR REPLACE TABLE survey_read AS
 SELECT
     make_date(CAST(s.year AS INTEGER), CAST(s.month AS INTEGER), 1) AS answer_month,
     trim(s.complaint_type)     AS problem,
+    trim(s.descriptor)         AS detail,
     t.topic                    AS topic,
     s.overall_satisfaction     AS answer,
     s.overall_satisfaction IN ('Disagree', 'Strongly Disagree') AS unhappy,

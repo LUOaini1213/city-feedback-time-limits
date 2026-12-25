@@ -1,6 +1,6 @@
 """Plant bugs one by one in a copy of the code. The tests must fail for every one of them.
 
-    python scripts/plant_bugs.py [workers]
+    python scripts/plant_bugs.py [workers] [words]     only bugs with these words in their name
 
 A bug that no test notices is printed as MISSED and the script ends with an error.
 """
@@ -41,9 +41,9 @@ BUGS = [
     ("the extra detail is not compared", MATCH, "AND m.detail = label(k.detail) AND m.extra = label(k.extra)", "AND m.detail = label(k.detail)"),
     ("look-alike labels are matched in the main figures", MATCH, "    m.limit_days,\n", "    coalesce(m.limit_days, lm.limit_days) AS limit_days,\n"),
     ("limits are read as working days", MATCH, "WHEN d.days <= k.limit_days ", "WHEN d.working_days <= k.limit_days "),
-    ("the last day of the limit counts as late", MATCH, "WHEN d.days <= k.limit_days ", "WHEN d.days < k.limit_days "),
+    ("the last day of the limit counts as after the limit", MATCH, "WHEN d.days <= k.limit_days ", "WHEN d.days < k.limit_days "),
     ("requests are judged before the limit has passed", MATCH, "WHEN d.opened + k.limit_days >= a.last_day ", "WHEN d.opened + k.limit_days > a.last_day "),
-    ("open requests are never late", MATCH, "THEN 'late, still open'", "THEN 'too early to judge'"),
+    ("open requests are never after the limit", MATCH, "THEN 'still open after the limit'", "THEN 'too early to judge'"),
     ("open requests are left out of the total", WAIT, "pct(sum(n) FILTER (working_days <= 5),\n        sum(n) FILTER (state IN ('timed', 'no closing date')))", "pct(sum(n) FILTER (working_days <= 5),\n        sum(n) FILTER (state IN ('timed')))"),
     ("within 5 means fewer than 5", WAIT, "coalesce(sum(n) FILTER (working_days <= 5), 0)", "coalesce(sum(n) FILTER (working_days < 5), 0)"),
     ("within 14 means calendar days", WAIT, "pct(sum(n) FILTER (working_days <= 14)", "pct(sum(n) FILTER (days <= 14)"),
@@ -51,8 +51,8 @@ BUGS = [
     ("the typical time leaves out open requests", WAIT, "WHERE state IN ('timed', 'no closing date') GROUP BY ALL\n)", "WHERE state = 'timed' GROUP BY ALL\n)"),
     ("the month is the month of closing", WAIT, "strftime(opened, '%Y-%m')", "strftime(coalesce(closed, opened), '%Y-%m')"),
     ("a topic without countable requests disappears", WAIT, "w LEFT JOIN closed_after('by_topic_in')", "w JOIN closed_after('by_topic_in')"),
-    ("the table of late kinds leaves out open requests", LIMIT, "WHERE verdict IN ('in time', 'late, closed', 'late, still open')\nGROUP BY ALL", "WHERE verdict IN ('in time', 'late, closed')\nGROUP BY ALL"),
-    ("small kinds are ranked", LIMIT, "HAVING sum(n) >= 100\nORDER BY late DESC", "HAVING sum(n) >= 10\nORDER BY late DESC"),
+    ("the table after the limit leaves out open requests", LIMIT, "WHERE verdict IN ('within the limit', 'closed after the limit', 'still open after the limit')\nGROUP BY ALL", "WHERE verdict IN ('within the limit', 'closed after the limit')\nGROUP BY ALL"),
+    ("small kinds are ranked", LIMIT, "HAVING sum(n) >= 100\nORDER BY after_limit DESC", "HAVING sum(n) >= 10\nORDER BY after_limit DESC"),
     ("reasons are shares of all topics together", UNHAPPY, "OVER (PARTITION BY topic)", "OVER ()"),
     ("neutral people count as unhappy", UNHAPPY, "FILTER (s.unhappy), sum(s.n))", "FILTER (s.unhappy OR s.answer = 'Neutral'), sum(s.n))"),
     ("the last matching kind of note wins", NOTES, "arg_min(k.kind", "arg_max(k.kind"),
@@ -60,6 +60,29 @@ BUGS = [
     ("the test without holidays still uses them", OTHER, "pct(sum(n) FILTER (weekdays <= 5),", "pct(sum(n) FILTER (working_days <= 5),"),
     ("'not fixed' forgets the people who ask to reopen", SUMMARY, "reason IN ('Not fixed', 'Not fixed, please reopen')", "reason IN ('Not fixed')"),
     ("same-second closings are shown as quick on the dashboard", SUMMARY, "            WHEN state = 'same second'          THEN '5 Apart: closed in the same second'\n", ""),
+    ("ten calendar days are counted as working days", WAIT, "SELECT topic AS name, state, days, n FROM judged_all", "SELECT topic AS name, state, working_days AS days, n FROM judged_all"),
+    ("the tenth day is not within ten days", WAIT, "pct(sum(n) FILTER (days <= 10), sum(n)) ", "pct(sum(n) FILTER (days < 10), sum(n)) "),
+    ("open requests are left out of the calendar days", WAIT, "FROM by_name_in\nWHERE state IN ('timed', 'no closing date')", "FROM by_name_in\nWHERE state IN ('timed')"),
+    ("open requests are left in where they should be out", WAIT, "sum(n) FILTER (state = 'timed')) AS share_within_30_days_if_open_left_out", "sum(n)) AS share_within_30_days_if_open_left_out"),
+    ("not within ten days forgets open requests", WAIT, "FILTER (coalesce(days, 99999) > 10)", "FILTER (days > 10)"),
+    ("all road requests are taken for potholes", WAIT, "problem = 'Street Condition' AND detail = 'Pothole'", "problem = 'Street Condition'"),
+    ("all street light requests are taken for dark lights", WAIT, "problem = 'Street Light Condition' AND detail = 'Street Light Out'", "problem = 'Street Light Condition'"),
+    ("every topic counts as a road request in March", WAIT, "WHERE t.topic = 'Road condition'\n", ""),
+    ("weekend closings on the tenth day are shares of all days", WAIT, "pct(sum(n) FILTER (on_day_10 AND weekend), sum(n) FILTER (on_day_10))", "pct(sum(n) FILTER (on_day_10 AND weekend), sum(n))"),
+    ("the full hour is counted on all days", WAIT, "pct(sum(n) FILTER (on_day_10 AND same_hour), ", "pct(sum(n) FILTER (same_hour), "),
+    ("the study year of the tenth day starts too early", WAIT, "BETWEEN DATE '2025-07-01' AND DATE '2026-06-01'", "BETWEEN DATE '2024-06-01' AND DATE '2026-06-01'"),
+    ("closed on the city's last day counts as too late", LIMIT, "pct(sum(b.n) FILTER (b.days <= CAST", "pct(sum(b.n) FILTER (b.days < CAST"),
+    ("the city's own times leave out open requests", LIMIT, "b.name = c.kind AND b.state IN ('timed', 'no closing date')", "b.name = c.kind AND b.state = 'timed'"),
+    ("potholes on bridges count as outside the survey", UNHAPPY, "OR (label(problem) = 'street condition' AND label(detail) = 'pothole')", "OR (label(detail) = 'pothole')"),
+    ("signals count as asked", UNHAPPY, "label(problem) IN ('street light condition', 'traffic signal condition')", "label(problem) IN ('street light condition')"),
+    ("answers by closing note come from all years", NOTES, "BETWEEN DATE '2025-07-01' AND DATE '2026-06-01'", "BETWEEN DATE '2022-07-01' AND DATE '2026-06-01'"),
+    ("answers by closing note include leaflets", NOTES, "\n  AND label(s.complaint_type) IN (SELECT label(problem) FROM cases);", ";"),
+    ("only 'Strongly Disagree' counts as unhappy by closing note", NOTES, "s.overall_satisfaction IN ('Disagree', 'Strongly Disagree') AS unhappy", "s.overall_satisfaction IN ('Strongly Disagree') AS unhappy"),
+    ("ten days on the dashboard are working days", SUMMARY, "WHEN days <= 10  ", "WHEN working_days <= 10  "),
+    ("a wrong count of March 2026 is not noticed", "run.py", "WHERE year = 2026) IS DISTINCT FROM ", "WHERE year = 2026) IS NULL AND 1 = "),
+    ("answers about signals do not stop the run", "run.py", "AND answers > 0", "AND answers < 0"),
+    ("wrong totals of street light closings are not noticed", "run.py", "EXCEPT SELECT month_opened, on_day_10, sum(n) FROM light_closings GROUP BY ALL", "EXCEPT SELECT month_opened, on_day_10, sum(n) FROM light_closings GROUP BY ALL LIMIT 0"),
+    ("the fetch looks for the ninth day", "scripts/fetch.py", "=10,'day 10'", "=9,'day 10'"),
     ("the checks are not run", "run.py", "    if failed:\n", "    if False:\n"),
     ("a holiday is missing", "reference/holidays.csv", "2025-11-04,Election Day\n", ""),
     ("the observed holiday is on the wrong day", "reference/holidays.csv", "2026-07-03,", "2026-07-06,"),
@@ -92,16 +115,17 @@ def try_bug(bug: tuple[str, str, str, str]) -> tuple[str, str]:
 
 def main() -> int:
     workers = int(sys.argv[1]) if len(sys.argv) > 1 else 3
+    bugs = [b for b in BUGS if len(sys.argv) < 3 or sys.argv[2] in b[0]]
     if try_bug(("no bug", "", "", ""))[1] != "MISSED":
         print("The tests fail without any bug. Nothing can be learned from planting some.")
         return 1
     with ThreadPoolExecutor(workers) as pool:
-        results = list(pool.map(try_bug, BUGS))
+        results = list(pool.map(try_bug, bugs))
     for name, outcome in results:
         print(f"{outcome:75s} {name}" if outcome.startswith("caught") else f"*** {outcome}: {name}")
     bad = [r for r in results if not r[1].startswith("caught")]
-    print(f"{len(BUGS)} bugs planted, {len(BUGS) - len(bad)} caught")
-    return 1 if bad else 0
+    print(f"{len(bugs)} bugs planted, {len(bugs) - len(bad)} caught")
+    return 1 if bad or not bugs else 0
 
 
 if __name__ == "__main__":

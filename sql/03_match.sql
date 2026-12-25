@@ -1,11 +1,11 @@
--- Give each kind of request its published time limit. Rules: docs/method.md, section 4.
+-- Give each kind of request its time limit from the city's 311 table of limits. Rules: docs/method.md, section 4.
 
 CREATE OR REPLACE TABLE kinds AS
 SELECT
     k.problem, k.detail, k.extra, k.topic, k.n,
     m.limit_days,
     CASE
-        WHEN m.limit_days IS NOT NULL THEN 'limit published'
+        WHEN m.limit_days IS NOT NULL THEN 'limit in the table'
         WHEN label(k.problem) NOT IN (SELECT problem FROM limits) THEN 'problem not in the table'
         ELSE 'detail not in the table'
     END AS limit_status,
@@ -27,11 +27,11 @@ SELECT
     d.*, k.limit_days, k.limit_status, k.limit_days_look_alike,
     CASE
         WHEN d.state NOT IN ('timed', 'no closing date') THEN 'not judged: ' || d.state
-        WHEN k.limit_days IS NULL                        THEN 'no published limit'
+        WHEN k.limit_days IS NULL                        THEN 'not in the limits table'
         WHEN d.opened + k.limit_days >= a.last_day       THEN 'too early to judge'
-        WHEN d.state = 'no closing date'                 THEN 'late, still open'
-        WHEN d.days <= k.limit_days                      THEN 'in time'
-        ELSE 'late, closed'
+        WHEN d.state = 'no closing date'                 THEN 'still open after the limit'
+        WHEN d.days <= k.limit_days                      THEN 'within the limit'
+        ELSE 'closed after the limit'
     END AS verdict
 FROM case_days d
 JOIN kinds k USING (problem, detail, extra)

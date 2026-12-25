@@ -40,12 +40,12 @@ ORDER BY rule, topic;
 CREATE OR REPLACE TABLE out_other_ways_limits AS
 WITH base AS (
     SELECT j.*, a.last_day,
-           j.verdict IN ('in time', 'late, closed', 'late, still open') AS is_judged
+           j.verdict IN ('within the limit', 'closed after the limit', 'still open after the limit') AS is_judged
     FROM judged_all j CROSS JOIN as_of a
 )
 SELECT '1 main rule' AS rule, topic,
        sum(n) FILTER (is_judged) AS judged,
-       pct(sum(n) FILTER (verdict = 'in time'), sum(n) FILTER (is_judged)) AS share_in_time
+       pct(sum(n) FILTER (verdict = 'within the limit'), sum(n) FILTER (is_judged)) AS share_within_limit
 FROM base GROUP BY topic
 UNION ALL
 SELECT '2 limits in working days', topic,

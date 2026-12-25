@@ -1,6 +1,6 @@
 """Survey answers and closing notes."""
 import pytest
-from helpers import CAVE_IN, LIGHT, SIDEWALK, SIGNAL, answer, case, one, rows, study
+from helpers import CAVE_IN, LIGHT, POTHOLE, SIDEWALK, SIGNAL, answer, case, one, rows, study
 
 NOT_FIXED = "The Agency did not correct the issue."
 REOPEN = "The Agency did not correct the issue and this Service Request should be reopened."
@@ -91,3 +91,26 @@ def test_note_shares_are_within_topic_and_group():
     got = {(r["state"], r["kind"]): r["share"] for r in rows(con, "FROM out_closing_notes WHERE topic = 'Traffic signals'")}
     assert got == {("timed", "Only points to a website"): 25.0, ("timed", "Says the problem was fixed"): 75.0,
                    ("same second", "Says it repeats an earlier report"): 100.0}
+
+
+def test_unhappy_by_closing_note():
+    fixed, nothing, leaflet = NOTES[2][0], NOTES[3][0], ("DOT Literature Request", "N/A", "N/A")
+    survey = [answer(CAVE_IN, 2025, 9, "Agree", n=4), answer(CAVE_IN, 2025, 9, "Disagree", NOT_FIXED, n=3),
+              answer(CAVE_IN, 2025, 9, "Strongly Disagree", NOT_FIXED, n=2), answer(CAVE_IN, 2025, 9, "Neutral", n=1),
+              answer(CAVE_IN, 2025, 6, "Agree", n=100), answer(leaflet, 2025, 9, "Agree", n=100)]
+    con = study(BASE, survey=survey, survey_notes=[
+        (CAVE_IN[0], "2025", "9", "Agree", fixed, "3"), (CAVE_IN[0], "2025", "9", "Disagree", fixed, "1"),
+        (CAVE_IN[0], "2025", "9", "Agree", nothing, "1"), (CAVE_IN[0], "2025", "9", "Disagree", nothing, "2"),
+        (CAVE_IN[0], "2025", "9", "Strongly Disagree", nothing, "2"), (CAVE_IN[0], "2025", "9", "Neutral", None, "1"),
+        (CAVE_IN[0], "2025", "6", "Agree", fixed, "100"), (leaflet[0], "2025", "9", "Agree", fixed, "100")])
+    got = {r["closing_note"]: (r["answers"], r["unhappy"], r["share_unhappy"]) for r in rows(con, "FROM out_survey_by_note WHERE topic = 'All topics'")}
+    assert got == {"Says the problem was fixed": (4, 1, 25.0), "Looked, found nothing to do": (5, 4, 80.0), "Other or unclear": (1, 0, 0.0)}
+
+
+def test_who_is_asked():
+    bridge = ("Bridge Condition", "Pothole", "N/A")
+    con = study([case(POTHOLE, "2025-07-14", None, n=30), case(LIGHT, "2025-07-14", None, n=10), case(SIGNAL, "2025-07-14", None, n=20),
+                 case(CAVE_IN, "2025-07-14", "2025-07-15", n=30), case(bridge, "2025-07-14", "2025-07-15", n=10)],
+                survey=[answer(CAVE_IN, 2025, 9, "Agree", n=1), answer(bridge, 2025, 9, "Agree", n=2)])
+    got = [(r["requests"], r["share_of_requests"], r["answers"], r["answers_per_100_requests"]) for r in rows(con, "FROM out_who_is_asked")]
+    assert sorted(got) == [(40, 40.0, 3, 7.5), (60, 60.0, 0, 0.0)]

@@ -1,488 +1,488 @@
 part,month,topic,result,total
-1 Waiting,2025-07-01,Bus shelters,1 Closed within 5 working days,104
-1 Waiting,2025-07-01,Bus shelters,2 Closed in 6 to 14 working days,24
-1 Waiting,2025-07-01,Bus shelters,3 Closed later,3
-1 Waiting,2025-07-01,Others,1 Closed within 5 working days,1244
-1 Waiting,2025-07-01,Others,2 Closed in 6 to 14 working days,457
-1 Waiting,2025-07-01,Others,3 Closed later,247
+1 Waiting,2025-07-01,Bus shelters,1 Closed within 10 days,114
+1 Waiting,2025-07-01,Bus shelters,2 Closed in 11 to 30 days,15
+1 Waiting,2025-07-01,Bus shelters,3 Closed later,2
+1 Waiting,2025-07-01,Others,1 Closed within 10 days,1474
+1 Waiting,2025-07-01,Others,2 Closed in 11 to 30 days,290
+1 Waiting,2025-07-01,Others,3 Closed later,184
 1 Waiting,2025-07-01,Others,4 No closing date,1
-1 Waiting,2025-07-01,Road condition,1 Closed within 5 working days,5123
-1 Waiting,2025-07-01,Road condition,2 Closed in 6 to 14 working days,434
-1 Waiting,2025-07-01,Road condition,3 Closed later,172
+1 Waiting,2025-07-01,Road condition,1 Closed within 10 days,5345
+1 Waiting,2025-07-01,Road condition,2 Closed in 11 to 30 days,319
+1 Waiting,2025-07-01,Road condition,3 Closed later,65
 1 Waiting,2025-07-01,Road condition,4 No closing date,350
 1 Waiting,2025-07-01,Road condition,5 Apart: closed in the same second,274
 1 Waiting,2025-07-01,Road condition,6 Apart: closed before opened,1
-1 Waiting,2025-07-01,Sidewalks and curbs,1 Closed within 5 working days,1282
-1 Waiting,2025-07-01,Sidewalks and curbs,2 Closed in 6 to 14 working days,1311
-1 Waiting,2025-07-01,Sidewalks and curbs,3 Closed later,562
+1 Waiting,2025-07-01,Sidewalks and curbs,1 Closed within 10 days,1828
+1 Waiting,2025-07-01,Sidewalks and curbs,2 Closed in 11 to 30 days,948
+1 Waiting,2025-07-01,Sidewalks and curbs,3 Closed later,379
 1 Waiting,2025-07-01,Sidewalks and curbs,4 No closing date,1
-1 Waiting,2025-07-01,Street lights,1 Closed within 5 working days,1211
-1 Waiting,2025-07-01,Street lights,2 Closed in 6 to 14 working days,895
-1 Waiting,2025-07-01,Street lights,3 Closed later,436
+1 Waiting,2025-07-01,Street lights,1 Closed within 10 days,1964
+1 Waiting,2025-07-01,Street lights,2 Closed in 11 to 30 days,202
+1 Waiting,2025-07-01,Street lights,3 Closed later,376
 1 Waiting,2025-07-01,Street lights,4 No closing date,102
 1 Waiting,2025-07-01,Street lights,5 Apart: closed in the same second,42
 1 Waiting,2025-07-01,Street lights,6 Apart: closed before opened,57
-1 Waiting,2025-07-01,Traffic signals,1 Closed within 5 working days,3733
-1 Waiting,2025-07-01,Traffic signals,2 Closed in 6 to 14 working days,61
-1 Waiting,2025-07-01,Traffic signals,3 Closed later,61
+1 Waiting,2025-07-01,Traffic signals,1 Closed within 10 days,3752
+1 Waiting,2025-07-01,Traffic signals,2 Closed in 11 to 30 days,58
+1 Waiting,2025-07-01,Traffic signals,3 Closed later,45
 1 Waiting,2025-07-01,Traffic signals,5 Apart: closed in the same second,257
-1 Waiting,2025-08-01,Bus shelters,1 Closed within 5 working days,106
-1 Waiting,2025-08-01,Bus shelters,2 Closed in 6 to 14 working days,19
-1 Waiting,2025-08-01,Bus shelters,3 Closed later,2
-1 Waiting,2025-08-01,Others,1 Closed within 5 working days,1286
-1 Waiting,2025-08-01,Others,2 Closed in 6 to 14 working days,285
-1 Waiting,2025-08-01,Others,3 Closed later,174
+1 Waiting,2025-08-01,Bus shelters,1 Closed within 10 days,116
+1 Waiting,2025-08-01,Bus shelters,2 Closed in 11 to 30 days,10
+1 Waiting,2025-08-01,Bus shelters,3 Closed later,1
+1 Waiting,2025-08-01,Others,1 Closed within 10 days,1388
+1 Waiting,2025-08-01,Others,2 Closed in 11 to 30 days,214
+1 Waiting,2025-08-01,Others,3 Closed later,143
 1 Waiting,2025-08-01,Others,4 No closing date,1
-1 Waiting,2025-08-01,Road condition,1 Closed within 5 working days,4669
-1 Waiting,2025-08-01,Road condition,2 Closed in 6 to 14 working days,357
-1 Waiting,2025-08-01,Road condition,3 Closed later,117
+1 Waiting,2025-08-01,Road condition,1 Closed within 10 days,4774
+1 Waiting,2025-08-01,Road condition,2 Closed in 11 to 30 days,323
+1 Waiting,2025-08-01,Road condition,3 Closed later,46
 1 Waiting,2025-08-01,Road condition,4 No closing date,376
 1 Waiting,2025-08-01,Road condition,5 Apart: closed in the same second,236
-1 Waiting,2025-08-01,Sidewalks and curbs,1 Closed within 5 working days,1031
-1 Waiting,2025-08-01,Sidewalks and curbs,2 Closed in 6 to 14 working days,1451
-1 Waiting,2025-08-01,Sidewalks and curbs,3 Closed later,688
+1 Waiting,2025-08-01,Sidewalks and curbs,1 Closed within 10 days,1277
+1 Waiting,2025-08-01,Sidewalks and curbs,2 Closed in 11 to 30 days,1655
+1 Waiting,2025-08-01,Sidewalks and curbs,3 Closed later,238
 1 Waiting,2025-08-01,Sidewalks and curbs,4 No closing date,2
-1 Waiting,2025-08-01,Street lights,1 Closed within 5 working days,677
-1 Waiting,2025-08-01,Street lights,2 Closed in 6 to 14 working days,1453
-1 Waiting,2025-08-01,Street lights,3 Closed later,687
+1 Waiting,2025-08-01,Street lights,1 Closed within 10 days,1540
+1 Waiting,2025-08-01,Street lights,2 Closed in 11 to 30 days,753
+1 Waiting,2025-08-01,Street lights,3 Closed later,524
 1 Waiting,2025-08-01,Street lights,4 No closing date,124
 1 Waiting,2025-08-01,Street lights,5 Apart: closed in the same second,36
 1 Waiting,2025-08-01,Street lights,6 Apart: closed before opened,49
-1 Waiting,2025-08-01,Traffic signals,1 Closed within 5 working days,3206
-1 Waiting,2025-08-01,Traffic signals,2 Closed in 6 to 14 working days,48
-1 Waiting,2025-08-01,Traffic signals,3 Closed later,42
+1 Waiting,2025-08-01,Traffic signals,1 Closed within 10 days,3225
+1 Waiting,2025-08-01,Traffic signals,2 Closed in 11 to 30 days,42
+1 Waiting,2025-08-01,Traffic signals,3 Closed later,29
 1 Waiting,2025-08-01,Traffic signals,4 No closing date,1
 1 Waiting,2025-08-01,Traffic signals,5 Apart: closed in the same second,198
-1 Waiting,2025-09-01,Bus shelters,1 Closed within 5 working days,122
-1 Waiting,2025-09-01,Bus shelters,2 Closed in 6 to 14 working days,37
-1 Waiting,2025-09-01,Bus shelters,3 Closed later,9
-1 Waiting,2025-09-01,Others,1 Closed within 5 working days,1269
-1 Waiting,2025-09-01,Others,2 Closed in 6 to 14 working days,267
-1 Waiting,2025-09-01,Others,3 Closed later,176
-1 Waiting,2025-09-01,Road condition,1 Closed within 5 working days,4604
-1 Waiting,2025-09-01,Road condition,2 Closed in 6 to 14 working days,272
-1 Waiting,2025-09-01,Road condition,3 Closed later,112
+1 Waiting,2025-09-01,Bus shelters,1 Closed within 10 days,156
+1 Waiting,2025-09-01,Bus shelters,2 Closed in 11 to 30 days,10
+1 Waiting,2025-09-01,Bus shelters,3 Closed later,2
+1 Waiting,2025-09-01,Others,1 Closed within 10 days,1426
+1 Waiting,2025-09-01,Others,2 Closed in 11 to 30 days,145
+1 Waiting,2025-09-01,Others,3 Closed later,141
+1 Waiting,2025-09-01,Road condition,1 Closed within 10 days,4744
+1 Waiting,2025-09-01,Road condition,2 Closed in 11 to 30 days,197
+1 Waiting,2025-09-01,Road condition,3 Closed later,47
 1 Waiting,2025-09-01,Road condition,4 No closing date,360
 1 Waiting,2025-09-01,Road condition,5 Apart: closed in the same second,229
-1 Waiting,2025-09-01,Sidewalks and curbs,1 Closed within 5 working days,1128
-1 Waiting,2025-09-01,Sidewalks and curbs,2 Closed in 6 to 14 working days,1593
-1 Waiting,2025-09-01,Sidewalks and curbs,3 Closed later,654
-1 Waiting,2025-09-01,Street lights,1 Closed within 5 working days,683
-1 Waiting,2025-09-01,Street lights,2 Closed in 6 to 14 working days,1762
-1 Waiting,2025-09-01,Street lights,3 Closed later,834
+1 Waiting,2025-09-01,Sidewalks and curbs,1 Closed within 10 days,1516
+1 Waiting,2025-09-01,Sidewalks and curbs,2 Closed in 11 to 30 days,1529
+1 Waiting,2025-09-01,Sidewalks and curbs,3 Closed later,330
+1 Waiting,2025-09-01,Street lights,1 Closed within 10 days,1720
+1 Waiting,2025-09-01,Street lights,2 Closed in 11 to 30 days,1013
+1 Waiting,2025-09-01,Street lights,3 Closed later,546
 1 Waiting,2025-09-01,Street lights,4 No closing date,110
 1 Waiting,2025-09-01,Street lights,5 Apart: closed in the same second,33
 1 Waiting,2025-09-01,Street lights,6 Apart: closed before opened,62
-1 Waiting,2025-09-01,Traffic signals,1 Closed within 5 working days,2728
-1 Waiting,2025-09-01,Traffic signals,2 Closed in 6 to 14 working days,45
-1 Waiting,2025-09-01,Traffic signals,3 Closed later,36
+1 Waiting,2025-09-01,Traffic signals,1 Closed within 10 days,2748
+1 Waiting,2025-09-01,Traffic signals,2 Closed in 11 to 30 days,39
+1 Waiting,2025-09-01,Traffic signals,3 Closed later,22
 1 Waiting,2025-09-01,Traffic signals,4 No closing date,1
 1 Waiting,2025-09-01,Traffic signals,5 Apart: closed in the same second,229
-1 Waiting,2025-10-01,Bus shelters,1 Closed within 5 working days,47
-1 Waiting,2025-10-01,Bus shelters,2 Closed in 6 to 14 working days,38
-1 Waiting,2025-10-01,Bus shelters,3 Closed later,28
-1 Waiting,2025-10-01,Others,1 Closed within 5 working days,1234
-1 Waiting,2025-10-01,Others,2 Closed in 6 to 14 working days,201
-1 Waiting,2025-10-01,Others,3 Closed later,171
+1 Waiting,2025-10-01,Bus shelters,1 Closed within 10 days,54
+1 Waiting,2025-10-01,Bus shelters,2 Closed in 11 to 30 days,54
+1 Waiting,2025-10-01,Bus shelters,3 Closed later,5
+1 Waiting,2025-10-01,Others,1 Closed within 10 days,1300
+1 Waiting,2025-10-01,Others,2 Closed in 11 to 30 days,160
+1 Waiting,2025-10-01,Others,3 Closed later,146
 1 Waiting,2025-10-01,Others,4 No closing date,2
-1 Waiting,2025-10-01,Road condition,1 Closed within 5 working days,4051
-1 Waiting,2025-10-01,Road condition,2 Closed in 6 to 14 working days,351
-1 Waiting,2025-10-01,Road condition,3 Closed later,94
+1 Waiting,2025-10-01,Road condition,1 Closed within 10 days,4159
+1 Waiting,2025-10-01,Road condition,2 Closed in 11 to 30 days,276
+1 Waiting,2025-10-01,Road condition,3 Closed later,61
 1 Waiting,2025-10-01,Road condition,4 No closing date,359
 1 Waiting,2025-10-01,Road condition,5 Apart: closed in the same second,161
-1 Waiting,2025-10-01,Sidewalks and curbs,1 Closed within 5 working days,1318
-1 Waiting,2025-10-01,Sidewalks and curbs,2 Closed in 6 to 14 working days,1316
-1 Waiting,2025-10-01,Sidewalks and curbs,3 Closed later,540
+1 Waiting,2025-10-01,Sidewalks and curbs,1 Closed within 10 days,1686
+1 Waiting,2025-10-01,Sidewalks and curbs,2 Closed in 11 to 30 days,1144
+1 Waiting,2025-10-01,Sidewalks and curbs,3 Closed later,344
 1 Waiting,2025-10-01,Sidewalks and curbs,4 No closing date,3
-1 Waiting,2025-10-01,Street lights,1 Closed within 5 working days,903
-1 Waiting,2025-10-01,Street lights,2 Closed in 6 to 14 working days,1873
-1 Waiting,2025-10-01,Street lights,3 Closed later,662
+1 Waiting,2025-10-01,Street lights,1 Closed within 10 days,2157
+1 Waiting,2025-10-01,Street lights,2 Closed in 11 to 30 days,747
+1 Waiting,2025-10-01,Street lights,3 Closed later,534
 1 Waiting,2025-10-01,Street lights,4 No closing date,160
 1 Waiting,2025-10-01,Street lights,5 Apart: closed in the same second,33
 1 Waiting,2025-10-01,Street lights,6 Apart: closed before opened,36
-1 Waiting,2025-10-01,Traffic signals,1 Closed within 5 working days,3423
-1 Waiting,2025-10-01,Traffic signals,2 Closed in 6 to 14 working days,37
-1 Waiting,2025-10-01,Traffic signals,3 Closed later,20
+1 Waiting,2025-10-01,Traffic signals,1 Closed within 10 days,3433
+1 Waiting,2025-10-01,Traffic signals,2 Closed in 11 to 30 days,33
+1 Waiting,2025-10-01,Traffic signals,3 Closed later,14
 1 Waiting,2025-10-01,Traffic signals,5 Apart: closed in the same second,375
-1 Waiting,2025-11-01,Bus shelters,1 Closed within 5 working days,64
-1 Waiting,2025-11-01,Bus shelters,2 Closed in 6 to 14 working days,39
-1 Waiting,2025-11-01,Bus shelters,3 Closed later,6
-1 Waiting,2025-11-01,Others,1 Closed within 5 working days,1083
-1 Waiting,2025-11-01,Others,2 Closed in 6 to 14 working days,222
-1 Waiting,2025-11-01,Others,3 Closed later,264
+1 Waiting,2025-11-01,Bus shelters,1 Closed within 10 days,78
+1 Waiting,2025-11-01,Bus shelters,2 Closed in 11 to 30 days,29
+1 Waiting,2025-11-01,Bus shelters,3 Closed later,2
+1 Waiting,2025-11-01,Others,1 Closed within 10 days,1169
+1 Waiting,2025-11-01,Others,2 Closed in 11 to 30 days,210
+1 Waiting,2025-11-01,Others,3 Closed later,190
 1 Waiting,2025-11-01,Others,4 No closing date,1
-1 Waiting,2025-11-01,Road condition,1 Closed within 5 working days,3509
-1 Waiting,2025-11-01,Road condition,2 Closed in 6 to 14 working days,263
-1 Waiting,2025-11-01,Road condition,3 Closed later,99
+1 Waiting,2025-11-01,Road condition,1 Closed within 10 days,3608
+1 Waiting,2025-11-01,Road condition,2 Closed in 11 to 30 days,210
+1 Waiting,2025-11-01,Road condition,3 Closed later,53
 1 Waiting,2025-11-01,Road condition,4 No closing date,200
 1 Waiting,2025-11-01,Road condition,5 Apart: closed in the same second,178
-1 Waiting,2025-11-01,Sidewalks and curbs,1 Closed within 5 working days,1568
-1 Waiting,2025-11-01,Sidewalks and curbs,2 Closed in 6 to 14 working days,805
-1 Waiting,2025-11-01,Sidewalks and curbs,3 Closed later,344
+1 Waiting,2025-11-01,Sidewalks and curbs,1 Closed within 10 days,1950
+1 Waiting,2025-11-01,Sidewalks and curbs,2 Closed in 11 to 30 days,529
+1 Waiting,2025-11-01,Sidewalks and curbs,3 Closed later,238
 1 Waiting,2025-11-01,Sidewalks and curbs,4 No closing date,7
-1 Waiting,2025-11-01,Street lights,1 Closed within 5 working days,1204
-1 Waiting,2025-11-01,Street lights,2 Closed in 6 to 14 working days,1247
-1 Waiting,2025-11-01,Street lights,3 Closed later,467
+1 Waiting,2025-11-01,Street lights,1 Closed within 10 days,2170
+1 Waiting,2025-11-01,Street lights,2 Closed in 11 to 30 days,345
+1 Waiting,2025-11-01,Street lights,3 Closed later,403
 1 Waiting,2025-11-01,Street lights,4 No closing date,153
 1 Waiting,2025-11-01,Street lights,5 Apart: closed in the same second,20
 1 Waiting,2025-11-01,Street lights,6 Apart: closed before opened,29
-1 Waiting,2025-11-01,Traffic signals,1 Closed within 5 working days,2527
-1 Waiting,2025-11-01,Traffic signals,2 Closed in 6 to 14 working days,41
-1 Waiting,2025-11-01,Traffic signals,3 Closed later,11
+1 Waiting,2025-11-01,Traffic signals,1 Closed within 10 days,2535
+1 Waiting,2025-11-01,Traffic signals,2 Closed in 11 to 30 days,37
+1 Waiting,2025-11-01,Traffic signals,3 Closed later,7
 1 Waiting,2025-11-01,Traffic signals,4 No closing date,1
 1 Waiting,2025-11-01,Traffic signals,5 Apart: closed in the same second,164
-1 Waiting,2025-12-01,Bus shelters,1 Closed within 5 working days,113
-1 Waiting,2025-12-01,Bus shelters,2 Closed in 6 to 14 working days,19
-1 Waiting,2025-12-01,Bus shelters,3 Closed later,4
-1 Waiting,2025-12-01,Others,1 Closed within 5 working days,1220
-1 Waiting,2025-12-01,Others,2 Closed in 6 to 14 working days,370
-1 Waiting,2025-12-01,Others,3 Closed later,230
+1 Waiting,2025-12-01,Bus shelters,1 Closed within 10 days,122
+1 Waiting,2025-12-01,Bus shelters,2 Closed in 11 to 30 days,11
+1 Waiting,2025-12-01,Bus shelters,3 Closed later,3
+1 Waiting,2025-12-01,Others,1 Closed within 10 days,1369
+1 Waiting,2025-12-01,Others,2 Closed in 11 to 30 days,251
+1 Waiting,2025-12-01,Others,3 Closed later,200
 1 Waiting,2025-12-01,Others,4 No closing date,6
-1 Waiting,2025-12-01,Road condition,1 Closed within 5 working days,4362
-1 Waiting,2025-12-01,Road condition,2 Closed in 6 to 14 working days,264
-1 Waiting,2025-12-01,Road condition,3 Closed later,70
+1 Waiting,2025-12-01,Road condition,1 Closed within 10 days,4469
+1 Waiting,2025-12-01,Road condition,2 Closed in 11 to 30 days,178
+1 Waiting,2025-12-01,Road condition,3 Closed later,49
 1 Waiting,2025-12-01,Road condition,4 No closing date,236
 1 Waiting,2025-12-01,Road condition,5 Apart: closed in the same second,185
 1 Waiting,2025-12-01,Road condition,6 Apart: closed before opened,2
-1 Waiting,2025-12-01,Sidewalks and curbs,1 Closed within 5 working days,1595
-1 Waiting,2025-12-01,Sidewalks and curbs,2 Closed in 6 to 14 working days,537
-1 Waiting,2025-12-01,Sidewalks and curbs,3 Closed later,167
+1 Waiting,2025-12-01,Sidewalks and curbs,1 Closed within 10 days,1902
+1 Waiting,2025-12-01,Sidewalks and curbs,2 Closed in 11 to 30 days,303
+1 Waiting,2025-12-01,Sidewalks and curbs,3 Closed later,94
 1 Waiting,2025-12-01,Sidewalks and curbs,4 No closing date,1
-1 Waiting,2025-12-01,Street lights,1 Closed within 5 working days,1214
-1 Waiting,2025-12-01,Street lights,2 Closed in 6 to 14 working days,958
-1 Waiting,2025-12-01,Street lights,3 Closed later,462
+1 Waiting,2025-12-01,Street lights,1 Closed within 10 days,2041
+1 Waiting,2025-12-01,Street lights,2 Closed in 11 to 30 days,156
+1 Waiting,2025-12-01,Street lights,3 Closed later,437
 1 Waiting,2025-12-01,Street lights,4 No closing date,165
 1 Waiting,2025-12-01,Street lights,5 Apart: closed in the same second,43
 1 Waiting,2025-12-01,Street lights,6 Apart: closed before opened,37
-1 Waiting,2025-12-01,Traffic signals,1 Closed within 5 working days,3498
-1 Waiting,2025-12-01,Traffic signals,2 Closed in 6 to 14 working days,57
-1 Waiting,2025-12-01,Traffic signals,3 Closed later,31
+1 Waiting,2025-12-01,Traffic signals,1 Closed within 10 days,3502
+1 Waiting,2025-12-01,Traffic signals,2 Closed in 11 to 30 days,68
+1 Waiting,2025-12-01,Traffic signals,3 Closed later,16
 1 Waiting,2025-12-01,Traffic signals,4 No closing date,1
 1 Waiting,2025-12-01,Traffic signals,5 Apart: closed in the same second,565
-1 Waiting,2026-01-01,Bus shelters,1 Closed within 5 working days,217
-1 Waiting,2026-01-01,Bus shelters,2 Closed in 6 to 14 working days,336
-1 Waiting,2026-01-01,Bus shelters,3 Closed later,7
-1 Waiting,2026-01-01,Others,1 Closed within 5 working days,998
-1 Waiting,2026-01-01,Others,2 Closed in 6 to 14 working days,309
-1 Waiting,2026-01-01,Others,3 Closed later,192
+1 Waiting,2026-01-01,Bus shelters,1 Closed within 10 days,467
+1 Waiting,2026-01-01,Bus shelters,2 Closed in 11 to 30 days,89
+1 Waiting,2026-01-01,Bus shelters,3 Closed later,4
+1 Waiting,2026-01-01,Others,1 Closed within 10 days,1119
+1 Waiting,2026-01-01,Others,2 Closed in 11 to 30 days,224
+1 Waiting,2026-01-01,Others,3 Closed later,156
 1 Waiting,2026-01-01,Others,4 No closing date,36
-1 Waiting,2026-01-01,Road condition,1 Closed within 5 working days,4392
-1 Waiting,2026-01-01,Road condition,2 Closed in 6 to 14 working days,157
-1 Waiting,2026-01-01,Road condition,3 Closed later,52
+1 Waiting,2026-01-01,Road condition,1 Closed within 10 days,4452
+1 Waiting,2026-01-01,Road condition,2 Closed in 11 to 30 days,111
+1 Waiting,2026-01-01,Road condition,3 Closed later,38
 1 Waiting,2026-01-01,Road condition,4 No closing date,497
 1 Waiting,2026-01-01,Road condition,5 Apart: closed in the same second,368
-1 Waiting,2026-01-01,Sidewalks and curbs,1 Closed within 5 working days,1477
-1 Waiting,2026-01-01,Sidewalks and curbs,2 Closed in 6 to 14 working days,577
-1 Waiting,2026-01-01,Sidewalks and curbs,3 Closed later,100
+1 Waiting,2026-01-01,Sidewalks and curbs,1 Closed within 10 days,1810
+1 Waiting,2026-01-01,Sidewalks and curbs,2 Closed in 11 to 30 days,281
+1 Waiting,2026-01-01,Sidewalks and curbs,3 Closed later,63
 1 Waiting,2026-01-01,Sidewalks and curbs,4 No closing date,3
-1 Waiting,2026-01-01,Street lights,1 Closed within 5 working days,907
-1 Waiting,2026-01-01,Street lights,2 Closed in 6 to 14 working days,1197
-1 Waiting,2026-01-01,Street lights,3 Closed later,504
+1 Waiting,2026-01-01,Street lights,1 Closed within 10 days,1814
+1 Waiting,2026-01-01,Street lights,2 Closed in 11 to 30 days,339
+1 Waiting,2026-01-01,Street lights,3 Closed later,455
 1 Waiting,2026-01-01,Street lights,4 No closing date,163
 1 Waiting,2026-01-01,Street lights,5 Apart: closed in the same second,19
 1 Waiting,2026-01-01,Street lights,6 Apart: closed before opened,37
-1 Waiting,2026-01-01,Traffic signals,1 Closed within 5 working days,3329
-1 Waiting,2026-01-01,Traffic signals,2 Closed in 6 to 14 working days,19
-1 Waiting,2026-01-01,Traffic signals,3 Closed later,3
+1 Waiting,2026-01-01,Traffic signals,1 Closed within 10 days,3338
+1 Waiting,2026-01-01,Traffic signals,2 Closed in 11 to 30 days,12
+1 Waiting,2026-01-01,Traffic signals,3 Closed later,1
 1 Waiting,2026-01-01,Traffic signals,4 No closing date,185
 1 Waiting,2026-01-01,Traffic signals,5 Apart: closed in the same second,507
 1 Waiting,2026-01-01,Traffic signals,6 Apart: closed before opened,4
-1 Waiting,2026-02-01,Bus shelters,1 Closed within 5 working days,382
-1 Waiting,2026-02-01,Bus shelters,2 Closed in 6 to 14 working days,11
-1 Waiting,2026-02-01,Bus shelters,3 Closed later,8
-1 Waiting,2026-02-01,Others,1 Closed within 5 working days,758
-1 Waiting,2026-02-01,Others,2 Closed in 6 to 14 working days,323
-1 Waiting,2026-02-01,Others,3 Closed later,209
+1 Waiting,2026-02-01,Bus shelters,1 Closed within 10 days,386
+1 Waiting,2026-02-01,Bus shelters,2 Closed in 11 to 30 days,11
+1 Waiting,2026-02-01,Bus shelters,3 Closed later,4
+1 Waiting,2026-02-01,Others,1 Closed within 10 days,881
+1 Waiting,2026-02-01,Others,2 Closed in 11 to 30 days,223
+1 Waiting,2026-02-01,Others,3 Closed later,186
 1 Waiting,2026-02-01,Others,4 No closing date,2
-1 Waiting,2026-02-01,Road condition,1 Closed within 5 working days,5687
-1 Waiting,2026-02-01,Road condition,2 Closed in 6 to 14 working days,502
-1 Waiting,2026-02-01,Road condition,3 Closed later,189
+1 Waiting,2026-02-01,Road condition,1 Closed within 10 days,5892
+1 Waiting,2026-02-01,Road condition,2 Closed in 11 to 30 days,369
+1 Waiting,2026-02-01,Road condition,3 Closed later,117
 1 Waiting,2026-02-01,Road condition,4 No closing date,731
 1 Waiting,2026-02-01,Road condition,5 Apart: closed in the same second,560
 1 Waiting,2026-02-01,Road condition,6 Apart: closed before opened,1
-1 Waiting,2026-02-01,Sidewalks and curbs,1 Closed within 5 working days,1250
-1 Waiting,2026-02-01,Sidewalks and curbs,2 Closed in 6 to 14 working days,392
-1 Waiting,2026-02-01,Sidewalks and curbs,3 Closed later,116
+1 Waiting,2026-02-01,Sidewalks and curbs,1 Closed within 10 days,1504
+1 Waiting,2026-02-01,Sidewalks and curbs,2 Closed in 11 to 30 days,172
+1 Waiting,2026-02-01,Sidewalks and curbs,3 Closed later,82
 1 Waiting,2026-02-01,Sidewalks and curbs,4 No closing date,9
-1 Waiting,2026-02-01,Street lights,1 Closed within 5 working days,876
-1 Waiting,2026-02-01,Street lights,2 Closed in 6 to 14 working days,705
-1 Waiting,2026-02-01,Street lights,3 Closed later,435
+1 Waiting,2026-02-01,Street lights,1 Closed within 10 days,1479
+1 Waiting,2026-02-01,Street lights,2 Closed in 11 to 30 days,125
+1 Waiting,2026-02-01,Street lights,3 Closed later,412
 1 Waiting,2026-02-01,Street lights,4 No closing date,168
 1 Waiting,2026-02-01,Street lights,5 Apart: closed in the same second,21
 1 Waiting,2026-02-01,Street lights,6 Apart: closed before opened,32
-1 Waiting,2026-02-01,Traffic signals,1 Closed within 5 working days,7096
-1 Waiting,2026-02-01,Traffic signals,2 Closed in 6 to 14 working days,265
-1 Waiting,2026-02-01,Traffic signals,3 Closed later,997
+1 Waiting,2026-02-01,Traffic signals,1 Closed within 10 days,7173
+1 Waiting,2026-02-01,Traffic signals,2 Closed in 11 to 30 days,324
+1 Waiting,2026-02-01,Traffic signals,3 Closed later,861
 1 Waiting,2026-02-01,Traffic signals,5 Apart: closed in the same second,2351
 1 Waiting,2026-02-01,Traffic signals,6 Apart: closed before opened,3
-1 Waiting,2026-03-01,Bus shelters,1 Closed within 5 working days,78
-1 Waiting,2026-03-01,Bus shelters,2 Closed in 6 to 14 working days,63
-1 Waiting,2026-03-01,Bus shelters,3 Closed later,9
-1 Waiting,2026-03-01,Others,1 Closed within 5 working days,1305
-1 Waiting,2026-03-01,Others,2 Closed in 6 to 14 working days,538
-1 Waiting,2026-03-01,Others,3 Closed later,401
+1 Waiting,2026-03-01,Bus shelters,1 Closed within 10 days,91
+1 Waiting,2026-03-01,Bus shelters,2 Closed in 11 to 30 days,56
+1 Waiting,2026-03-01,Bus shelters,3 Closed later,3
+1 Waiting,2026-03-01,Others,1 Closed within 10 days,1572
+1 Waiting,2026-03-01,Others,2 Closed in 11 to 30 days,403
+1 Waiting,2026-03-01,Others,3 Closed later,269
 1 Waiting,2026-03-01,Others,4 No closing date,14
-1 Waiting,2026-03-01,Road condition,1 Closed within 5 working days,14317
-1 Waiting,2026-03-01,Road condition,2 Closed in 6 to 14 working days,4358
-1 Waiting,2026-03-01,Road condition,3 Closed later,2636
+1 Waiting,2026-03-01,Road condition,1 Closed within 10 days,15938
+1 Waiting,2026-03-01,Road condition,2 Closed in 11 to 30 days,4181
+1 Waiting,2026-03-01,Road condition,3 Closed later,1192
 1 Waiting,2026-03-01,Road condition,4 No closing date,1748
 1 Waiting,2026-03-01,Road condition,5 Apart: closed in the same second,7454
 1 Waiting,2026-03-01,Road condition,6 Apart: closed before opened,1
-1 Waiting,2026-03-01,Sidewalks and curbs,1 Closed within 5 working days,1471
-1 Waiting,2026-03-01,Sidewalks and curbs,2 Closed in 6 to 14 working days,1213
-1 Waiting,2026-03-01,Sidewalks and curbs,3 Closed later,585
+1 Waiting,2026-03-01,Sidewalks and curbs,1 Closed within 10 days,1949
+1 Waiting,2026-03-01,Sidewalks and curbs,2 Closed in 11 to 30 days,1127
+1 Waiting,2026-03-01,Sidewalks and curbs,3 Closed later,193
 1 Waiting,2026-03-01,Sidewalks and curbs,4 No closing date,13
-1 Waiting,2026-03-01,Street lights,1 Closed within 5 working days,956
-1 Waiting,2026-03-01,Street lights,2 Closed in 6 to 14 working days,1408
-1 Waiting,2026-03-01,Street lights,3 Closed later,520
+1 Waiting,2026-03-01,Street lights,1 Closed within 10 days,2229
+1 Waiting,2026-03-01,Street lights,2 Closed in 11 to 30 days,194
+1 Waiting,2026-03-01,Street lights,3 Closed later,461
 1 Waiting,2026-03-01,Street lights,4 No closing date,210
 1 Waiting,2026-03-01,Street lights,5 Apart: closed in the same second,19
 1 Waiting,2026-03-01,Street lights,6 Apart: closed before opened,25
-1 Waiting,2026-03-01,Traffic signals,1 Closed within 5 working days,6154
-1 Waiting,2026-03-01,Traffic signals,2 Closed in 6 to 14 working days,173
-1 Waiting,2026-03-01,Traffic signals,3 Closed later,234
+1 Waiting,2026-03-01,Traffic signals,1 Closed within 10 days,6221
+1 Waiting,2026-03-01,Traffic signals,2 Closed in 11 to 30 days,146
+1 Waiting,2026-03-01,Traffic signals,3 Closed later,194
 1 Waiting,2026-03-01,Traffic signals,5 Apart: closed in the same second,513
 1 Waiting,2026-03-01,Traffic signals,6 Apart: closed before opened,1
-1 Waiting,2026-04-01,Bus shelters,1 Closed within 5 working days,66
-1 Waiting,2026-04-01,Bus shelters,2 Closed in 6 to 14 working days,39
-1 Waiting,2026-04-01,Bus shelters,3 Closed later,9
-1 Waiting,2026-04-01,Others,1 Closed within 5 working days,1412
-1 Waiting,2026-04-01,Others,2 Closed in 6 to 14 working days,536
-1 Waiting,2026-04-01,Others,3 Closed later,253
+1 Waiting,2026-04-01,Bus shelters,1 Closed within 10 days,76
+1 Waiting,2026-04-01,Bus shelters,2 Closed in 11 to 30 days,31
+1 Waiting,2026-04-01,Bus shelters,3 Closed later,7
+1 Waiting,2026-04-01,Others,1 Closed within 10 days,1690
+1 Waiting,2026-04-01,Others,2 Closed in 11 to 30 days,306
+1 Waiting,2026-04-01,Others,3 Closed later,205
 1 Waiting,2026-04-01,Others,4 No closing date,18
-1 Waiting,2026-04-01,Road condition,1 Closed within 5 working days,7307
-1 Waiting,2026-04-01,Road condition,2 Closed in 6 to 14 working days,2105
-1 Waiting,2026-04-01,Road condition,3 Closed later,1352
+1 Waiting,2026-04-01,Road condition,1 Closed within 10 days,8049
+1 Waiting,2026-04-01,Road condition,2 Closed in 11 to 30 days,2133
+1 Waiting,2026-04-01,Road condition,3 Closed later,582
 1 Waiting,2026-04-01,Road condition,4 No closing date,1299
 1 Waiting,2026-04-01,Road condition,5 Apart: closed in the same second,3928
 1 Waiting,2026-04-01,Road condition,6 Apart: closed before opened,1
-1 Waiting,2026-04-01,Sidewalks and curbs,1 Closed within 5 working days,1207
-1 Waiting,2026-04-01,Sidewalks and curbs,2 Closed in 6 to 14 working days,1378
-1 Waiting,2026-04-01,Sidewalks and curbs,3 Closed later,647
+1 Waiting,2026-04-01,Sidewalks and curbs,1 Closed within 10 days,1753
+1 Waiting,2026-04-01,Sidewalks and curbs,2 Closed in 11 to 30 days,1216
+1 Waiting,2026-04-01,Sidewalks and curbs,3 Closed later,263
 1 Waiting,2026-04-01,Sidewalks and curbs,4 No closing date,24
-1 Waiting,2026-04-01,Street lights,1 Closed within 5 working days,881
-1 Waiting,2026-04-01,Street lights,2 Closed in 6 to 14 working days,1296
-1 Waiting,2026-04-01,Street lights,3 Closed later,444
+1 Waiting,2026-04-01,Street lights,1 Closed within 10 days,1926
+1 Waiting,2026-04-01,Street lights,2 Closed in 11 to 30 days,368
+1 Waiting,2026-04-01,Street lights,3 Closed later,327
 1 Waiting,2026-04-01,Street lights,4 No closing date,228
 1 Waiting,2026-04-01,Street lights,5 Apart: closed in the same second,73
 1 Waiting,2026-04-01,Street lights,6 Apart: closed before opened,34
-1 Waiting,2026-04-01,Traffic signals,1 Closed within 5 working days,3052
-1 Waiting,2026-04-01,Traffic signals,2 Closed in 6 to 14 working days,68
-1 Waiting,2026-04-01,Traffic signals,3 Closed later,128
+1 Waiting,2026-04-01,Traffic signals,1 Closed within 10 days,3081
+1 Waiting,2026-04-01,Traffic signals,2 Closed in 11 to 30 days,63
+1 Waiting,2026-04-01,Traffic signals,3 Closed later,104
 1 Waiting,2026-04-01,Traffic signals,5 Apart: closed in the same second,213
 1 Waiting,2026-04-01,Traffic signals,6 Apart: closed before opened,2
-1 Waiting,2026-05-01,Bus shelters,1 Closed within 5 working days,93
-1 Waiting,2026-05-01,Bus shelters,2 Closed in 6 to 14 working days,47
-1 Waiting,2026-05-01,Bus shelters,3 Closed later,10
-1 Waiting,2026-05-01,Others,1 Closed within 5 working days,1356
-1 Waiting,2026-05-01,Others,2 Closed in 6 to 14 working days,389
-1 Waiting,2026-05-01,Others,3 Closed later,310
+1 Waiting,2026-05-01,Bus shelters,1 Closed within 10 days,111
+1 Waiting,2026-05-01,Bus shelters,2 Closed in 11 to 30 days,33
+1 Waiting,2026-05-01,Bus shelters,3 Closed later,6
+1 Waiting,2026-05-01,Others,1 Closed within 10 days,1551
+1 Waiting,2026-05-01,Others,2 Closed in 11 to 30 days,236
+1 Waiting,2026-05-01,Others,3 Closed later,268
 1 Waiting,2026-05-01,Others,4 No closing date,27
-1 Waiting,2026-05-01,Road condition,1 Closed within 5 working days,8240
-1 Waiting,2026-05-01,Road condition,2 Closed in 6 to 14 working days,1364
-1 Waiting,2026-05-01,Road condition,3 Closed later,571
+1 Waiting,2026-05-01,Road condition,1 Closed within 10 days,8798
+1 Waiting,2026-05-01,Road condition,2 Closed in 11 to 30 days,903
+1 Waiting,2026-05-01,Road condition,3 Closed later,474
 1 Waiting,2026-05-01,Road condition,4 No closing date,651
 1 Waiting,2026-05-01,Road condition,5 Apart: closed in the same second,1322
 1 Waiting,2026-05-01,Road condition,6 Apart: closed before opened,1
-1 Waiting,2026-05-01,Sidewalks and curbs,1 Closed within 5 working days,1325
-1 Waiting,2026-05-01,Sidewalks and curbs,2 Closed in 6 to 14 working days,1254
-1 Waiting,2026-05-01,Sidewalks and curbs,3 Closed later,479
+1 Waiting,2026-05-01,Sidewalks and curbs,1 Closed within 10 days,1920
+1 Waiting,2026-05-01,Sidewalks and curbs,2 Closed in 11 to 30 days,823
+1 Waiting,2026-05-01,Sidewalks and curbs,3 Closed later,315
 1 Waiting,2026-05-01,Sidewalks and curbs,4 No closing date,19
-1 Waiting,2026-05-01,Street lights,1 Closed within 5 working days,714
-1 Waiting,2026-05-01,Street lights,2 Closed in 6 to 14 working days,1414
-1 Waiting,2026-05-01,Street lights,3 Closed later,342
+1 Waiting,2026-05-01,Street lights,1 Closed within 10 days,1731
+1 Waiting,2026-05-01,Street lights,2 Closed in 11 to 30 days,492
+1 Waiting,2026-05-01,Street lights,3 Closed later,247
 1 Waiting,2026-05-01,Street lights,4 No closing date,190
 1 Waiting,2026-05-01,Street lights,5 Apart: closed in the same second,47
 1 Waiting,2026-05-01,Street lights,6 Apart: closed before opened,37
-1 Waiting,2026-05-01,Traffic signals,1 Closed within 5 working days,3475
-1 Waiting,2026-05-01,Traffic signals,2 Closed in 6 to 14 working days,57
-1 Waiting,2026-05-01,Traffic signals,3 Closed later,106
+1 Waiting,2026-05-01,Traffic signals,1 Closed within 10 days,3493
+1 Waiting,2026-05-01,Traffic signals,2 Closed in 11 to 30 days,59
+1 Waiting,2026-05-01,Traffic signals,3 Closed later,86
 1 Waiting,2026-05-01,Traffic signals,5 Apart: closed in the same second,150
-1 Waiting,2026-06-01,Bus shelters,1 Closed within 5 working days,90
-1 Waiting,2026-06-01,Bus shelters,2 Closed in 6 to 14 working days,32
+1 Waiting,2026-06-01,Bus shelters,1 Closed within 10 days,112
+1 Waiting,2026-06-01,Bus shelters,2 Closed in 11 to 30 days,10
 1 Waiting,2026-06-01,Bus shelters,3 Closed later,6
-1 Waiting,2026-06-01,Others,1 Closed within 5 working days,1048
-1 Waiting,2026-06-01,Others,2 Closed in 6 to 14 working days,476
-1 Waiting,2026-06-01,Others,3 Closed later,435
+1 Waiting,2026-06-01,Others,1 Closed within 10 days,1163
+1 Waiting,2026-06-01,Others,2 Closed in 11 to 30 days,471
+1 Waiting,2026-06-01,Others,3 Closed later,325
 1 Waiting,2026-06-01,Others,4 No closing date,42
-1 Waiting,2026-06-01,Road condition,1 Closed within 5 working days,8623
-1 Waiting,2026-06-01,Road condition,2 Closed in 6 to 14 working days,888
-1 Waiting,2026-06-01,Road condition,3 Closed later,437
+1 Waiting,2026-06-01,Road condition,1 Closed within 10 days,9103
+1 Waiting,2026-06-01,Road condition,2 Closed in 11 to 30 days,475
+1 Waiting,2026-06-01,Road condition,3 Closed later,370
 1 Waiting,2026-06-01,Road condition,4 No closing date,490
 1 Waiting,2026-06-01,Road condition,5 Apart: closed in the same second,697
 1 Waiting,2026-06-01,Road condition,6 Apart: closed before opened,3
-1 Waiting,2026-06-01,Sidewalks and curbs,1 Closed within 5 working days,1021
-1 Waiting,2026-06-01,Sidewalks and curbs,2 Closed in 6 to 14 working days,1517
-1 Waiting,2026-06-01,Sidewalks and curbs,3 Closed later,769
+1 Waiting,2026-06-01,Sidewalks and curbs,1 Closed within 10 days,1403
+1 Waiting,2026-06-01,Sidewalks and curbs,2 Closed in 11 to 30 days,1562
+1 Waiting,2026-06-01,Sidewalks and curbs,3 Closed later,342
 1 Waiting,2026-06-01,Sidewalks and curbs,4 No closing date,24
-1 Waiting,2026-06-01,Street lights,1 Closed within 5 working days,699
-1 Waiting,2026-06-01,Street lights,2 Closed in 6 to 14 working days,1498
-1 Waiting,2026-06-01,Street lights,3 Closed later,385
+1 Waiting,2026-06-01,Street lights,1 Closed within 10 days,1572
+1 Waiting,2026-06-01,Street lights,2 Closed in 11 to 30 days,697
+1 Waiting,2026-06-01,Street lights,3 Closed later,313
 1 Waiting,2026-06-01,Street lights,4 No closing date,321
 1 Waiting,2026-06-01,Street lights,5 Apart: closed in the same second,105
 1 Waiting,2026-06-01,Street lights,6 Apart: closed before opened,74
-1 Waiting,2026-06-01,Traffic signals,1 Closed within 5 working days,4003
-1 Waiting,2026-06-01,Traffic signals,2 Closed in 6 to 14 working days,66
-1 Waiting,2026-06-01,Traffic signals,3 Closed later,130
+1 Waiting,2026-06-01,Traffic signals,1 Closed within 10 days,4020
+1 Waiting,2026-06-01,Traffic signals,2 Closed in 11 to 30 days,84
+1 Waiting,2026-06-01,Traffic signals,3 Closed later,95
 1 Waiting,2026-06-01,Traffic signals,5 Apart: closed in the same second,131
-2 Time limit,2025-07-01,Bus shelters,1 In time,123
-2 Time limit,2025-07-01,Bus shelters,2 Late,8
-2 Time limit,2025-07-01,Others,1 In time,1259
-2 Time limit,2025-07-01,Others,2 Late,265
-2 Time limit,2025-07-01,Others,3 No published limit,425
-2 Time limit,2025-07-01,Road condition,1 In time,3306
-2 Time limit,2025-07-01,Road condition,2 Late,301
-2 Time limit,2025-07-01,Road condition,3 No published limit,2472
-2 Time limit,2025-07-01,Sidewalks and curbs,1 In time,2816
-2 Time limit,2025-07-01,Sidewalks and curbs,2 Late,340
-2 Time limit,2025-07-01,Street lights,3 No published limit,2644
-2 Time limit,2025-07-01,Traffic signals,3 No published limit,3855
-2 Time limit,2025-08-01,Bus shelters,1 In time,121
-2 Time limit,2025-08-01,Bus shelters,2 Late,6
-2 Time limit,2025-08-01,Others,1 In time,1110
-2 Time limit,2025-08-01,Others,2 Late,232
-2 Time limit,2025-08-01,Others,3 No published limit,404
-2 Time limit,2025-08-01,Road condition,1 In time,2920
-2 Time limit,2025-08-01,Road condition,2 Late,297
-2 Time limit,2025-08-01,Road condition,3 No published limit,2302
-2 Time limit,2025-08-01,Sidewalks and curbs,1 In time,2891
-2 Time limit,2025-08-01,Sidewalks and curbs,2 Late,281
-2 Time limit,2025-08-01,Street lights,3 No published limit,2941
-2 Time limit,2025-08-01,Traffic signals,3 No published limit,3297
-2 Time limit,2025-09-01,Bus shelters,1 In time,167
-2 Time limit,2025-09-01,Bus shelters,2 Late,1
-2 Time limit,2025-09-01,Others,1 In time,1121
-2 Time limit,2025-09-01,Others,2 Late,208
-2 Time limit,2025-09-01,Others,3 No published limit,383
-2 Time limit,2025-09-01,Road condition,1 In time,3017
-2 Time limit,2025-09-01,Road condition,2 Late,153
-2 Time limit,2025-09-01,Road condition,3 No published limit,2178
-2 Time limit,2025-09-01,Sidewalks and curbs,1 In time,3070
-2 Time limit,2025-09-01,Sidewalks and curbs,2 Late,305
-2 Time limit,2025-09-01,Street lights,3 No published limit,3389
-2 Time limit,2025-09-01,Traffic signals,3 No published limit,2810
-2 Time limit,2025-10-01,Bus shelters,1 In time,76
-2 Time limit,2025-10-01,Bus shelters,2 Late,37
-2 Time limit,2025-10-01,Others,1 In time,1136
-2 Time limit,2025-10-01,Others,2 Late,176
-2 Time limit,2025-10-01,Others,3 No published limit,296
-2 Time limit,2025-10-01,Road condition,1 In time,2430
-2 Time limit,2025-10-01,Road condition,2 Late,250
-2 Time limit,2025-10-01,Road condition,3 No published limit,2175
-2 Time limit,2025-10-01,Sidewalks and curbs,1 In time,2912
-2 Time limit,2025-10-01,Sidewalks and curbs,2 Late,265
-2 Time limit,2025-10-01,Street lights,3 No published limit,3598
-2 Time limit,2025-10-01,Traffic signals,3 No published limit,3480
-2 Time limit,2025-11-01,Bus shelters,1 In time,89
-2 Time limit,2025-11-01,Bus shelters,2 Late,20
-2 Time limit,2025-11-01,Others,1 In time,1156
-2 Time limit,2025-11-01,Others,2 Late,221
-2 Time limit,2025-11-01,Others,3 No published limit,193
-2 Time limit,2025-11-01,Road condition,1 In time,2091
-2 Time limit,2025-11-01,Road condition,2 Late,230
-2 Time limit,2025-11-01,Road condition,3 No published limit,1750
-2 Time limit,2025-11-01,Sidewalks and curbs,1 In time,2555
-2 Time limit,2025-11-01,Sidewalks and curbs,2 Late,169
-2 Time limit,2025-11-01,Street lights,3 No published limit,3071
-2 Time limit,2025-11-01,Traffic signals,3 No published limit,2580
-2 Time limit,2025-12-01,Bus shelters,1 In time,133
-2 Time limit,2025-12-01,Bus shelters,2 Late,3
-2 Time limit,2025-12-01,Others,1 In time,1320
-2 Time limit,2025-12-01,Others,2 Late,257
-2 Time limit,2025-12-01,Others,3 No published limit,249
-2 Time limit,2025-12-01,Road condition,1 In time,1947
-2 Time limit,2025-12-01,Road condition,2 Late,193
-2 Time limit,2025-12-01,Road condition,3 No published limit,2792
-2 Time limit,2025-12-01,Sidewalks and curbs,1 In time,2195
-2 Time limit,2025-12-01,Sidewalks and curbs,2 Late,101
+2 Time limit,2025-07-01,Bus shelters,1 Closed within the limit,123
+2 Time limit,2025-07-01,Bus shelters,2 After the limit,8
+2 Time limit,2025-07-01,Others,1 Closed within the limit,1259
+2 Time limit,2025-07-01,Others,2 After the limit,265
+2 Time limit,2025-07-01,Others,3 Not in the limits table,425
+2 Time limit,2025-07-01,Road condition,1 Closed within the limit,3306
+2 Time limit,2025-07-01,Road condition,2 After the limit,301
+2 Time limit,2025-07-01,Road condition,3 Not in the limits table,2472
+2 Time limit,2025-07-01,Sidewalks and curbs,1 Closed within the limit,2816
+2 Time limit,2025-07-01,Sidewalks and curbs,2 After the limit,340
+2 Time limit,2025-07-01,Street lights,3 Not in the limits table,2644
+2 Time limit,2025-07-01,Traffic signals,3 Not in the limits table,3855
+2 Time limit,2025-08-01,Bus shelters,1 Closed within the limit,121
+2 Time limit,2025-08-01,Bus shelters,2 After the limit,6
+2 Time limit,2025-08-01,Others,1 Closed within the limit,1110
+2 Time limit,2025-08-01,Others,2 After the limit,232
+2 Time limit,2025-08-01,Others,3 Not in the limits table,404
+2 Time limit,2025-08-01,Road condition,1 Closed within the limit,2920
+2 Time limit,2025-08-01,Road condition,2 After the limit,297
+2 Time limit,2025-08-01,Road condition,3 Not in the limits table,2302
+2 Time limit,2025-08-01,Sidewalks and curbs,1 Closed within the limit,2891
+2 Time limit,2025-08-01,Sidewalks and curbs,2 After the limit,281
+2 Time limit,2025-08-01,Street lights,3 Not in the limits table,2941
+2 Time limit,2025-08-01,Traffic signals,3 Not in the limits table,3297
+2 Time limit,2025-09-01,Bus shelters,1 Closed within the limit,167
+2 Time limit,2025-09-01,Bus shelters,2 After the limit,1
+2 Time limit,2025-09-01,Others,1 Closed within the limit,1121
+2 Time limit,2025-09-01,Others,2 After the limit,208
+2 Time limit,2025-09-01,Others,3 Not in the limits table,383
+2 Time limit,2025-09-01,Road condition,1 Closed within the limit,3017
+2 Time limit,2025-09-01,Road condition,2 After the limit,153
+2 Time limit,2025-09-01,Road condition,3 Not in the limits table,2178
+2 Time limit,2025-09-01,Sidewalks and curbs,1 Closed within the limit,3070
+2 Time limit,2025-09-01,Sidewalks and curbs,2 After the limit,305
+2 Time limit,2025-09-01,Street lights,3 Not in the limits table,3389
+2 Time limit,2025-09-01,Traffic signals,3 Not in the limits table,2810
+2 Time limit,2025-10-01,Bus shelters,1 Closed within the limit,76
+2 Time limit,2025-10-01,Bus shelters,2 After the limit,37
+2 Time limit,2025-10-01,Others,1 Closed within the limit,1136
+2 Time limit,2025-10-01,Others,2 After the limit,176
+2 Time limit,2025-10-01,Others,3 Not in the limits table,296
+2 Time limit,2025-10-01,Road condition,1 Closed within the limit,2430
+2 Time limit,2025-10-01,Road condition,2 After the limit,250
+2 Time limit,2025-10-01,Road condition,3 Not in the limits table,2175
+2 Time limit,2025-10-01,Sidewalks and curbs,1 Closed within the limit,2912
+2 Time limit,2025-10-01,Sidewalks and curbs,2 After the limit,265
+2 Time limit,2025-10-01,Street lights,3 Not in the limits table,3598
+2 Time limit,2025-10-01,Traffic signals,3 Not in the limits table,3480
+2 Time limit,2025-11-01,Bus shelters,1 Closed within the limit,89
+2 Time limit,2025-11-01,Bus shelters,2 After the limit,20
+2 Time limit,2025-11-01,Others,1 Closed within the limit,1156
+2 Time limit,2025-11-01,Others,2 After the limit,221
+2 Time limit,2025-11-01,Others,3 Not in the limits table,193
+2 Time limit,2025-11-01,Road condition,1 Closed within the limit,2091
+2 Time limit,2025-11-01,Road condition,2 After the limit,230
+2 Time limit,2025-11-01,Road condition,3 Not in the limits table,1750
+2 Time limit,2025-11-01,Sidewalks and curbs,1 Closed within the limit,2555
+2 Time limit,2025-11-01,Sidewalks and curbs,2 After the limit,169
+2 Time limit,2025-11-01,Street lights,3 Not in the limits table,3071
+2 Time limit,2025-11-01,Traffic signals,3 Not in the limits table,2580
+2 Time limit,2025-12-01,Bus shelters,1 Closed within the limit,133
+2 Time limit,2025-12-01,Bus shelters,2 After the limit,3
+2 Time limit,2025-12-01,Others,1 Closed within the limit,1320
+2 Time limit,2025-12-01,Others,2 After the limit,257
+2 Time limit,2025-12-01,Others,3 Not in the limits table,249
+2 Time limit,2025-12-01,Road condition,1 Closed within the limit,1947
+2 Time limit,2025-12-01,Road condition,2 After the limit,193
+2 Time limit,2025-12-01,Road condition,3 Not in the limits table,2792
+2 Time limit,2025-12-01,Sidewalks and curbs,1 Closed within the limit,2195
+2 Time limit,2025-12-01,Sidewalks and curbs,2 After the limit,101
 2 Time limit,2025-12-01,Sidewalks and curbs,4 Too early to judge,4
-2 Time limit,2025-12-01,Street lights,3 No published limit,2799
-2 Time limit,2025-12-01,Traffic signals,3 No published limit,3587
-2 Time limit,2026-01-01,Bus shelters,1 In time,483
-2 Time limit,2026-01-01,Bus shelters,2 Late,77
-2 Time limit,2026-01-01,Others,1 In time,1163
-2 Time limit,2026-01-01,Others,2 Late,225
-2 Time limit,2026-01-01,Others,3 No published limit,147
-2 Time limit,2026-01-01,Road condition,1 In time,2035
-2 Time limit,2026-01-01,Road condition,2 Late,169
-2 Time limit,2026-01-01,Road condition,3 No published limit,2891
+2 Time limit,2025-12-01,Street lights,3 Not in the limits table,2799
+2 Time limit,2025-12-01,Traffic signals,3 Not in the limits table,3587
+2 Time limit,2026-01-01,Bus shelters,1 Closed within the limit,483
+2 Time limit,2026-01-01,Bus shelters,2 After the limit,77
+2 Time limit,2026-01-01,Others,1 Closed within the limit,1163
+2 Time limit,2026-01-01,Others,2 After the limit,225
+2 Time limit,2026-01-01,Others,3 Not in the limits table,147
+2 Time limit,2026-01-01,Road condition,1 Closed within the limit,2035
+2 Time limit,2026-01-01,Road condition,2 After the limit,169
+2 Time limit,2026-01-01,Road condition,3 Not in the limits table,2891
 2 Time limit,2026-01-01,Road condition,4 Too early to judge,3
-2 Time limit,2026-01-01,Sidewalks and curbs,1 In time,2046
-2 Time limit,2026-01-01,Sidewalks and curbs,2 Late,101
+2 Time limit,2026-01-01,Sidewalks and curbs,1 Closed within the limit,2046
+2 Time limit,2026-01-01,Sidewalks and curbs,2 After the limit,101
 2 Time limit,2026-01-01,Sidewalks and curbs,4 Too early to judge,10
-2 Time limit,2026-01-01,Street lights,3 No published limit,2771
-2 Time limit,2026-01-01,Traffic signals,3 No published limit,3536
-2 Time limit,2026-02-01,Bus shelters,1 In time,399
-2 Time limit,2026-02-01,Bus shelters,2 Late,2
-2 Time limit,2026-02-01,Others,1 In time,973
-2 Time limit,2026-02-01,Others,2 Late,191
-2 Time limit,2026-02-01,Others,3 No published limit,128
-2 Time limit,2026-02-01,Road condition,1 In time,2605
-2 Time limit,2026-02-01,Road condition,2 Late,412
-2 Time limit,2026-02-01,Road condition,3 No published limit,4088
+2 Time limit,2026-01-01,Street lights,3 Not in the limits table,2771
+2 Time limit,2026-01-01,Traffic signals,3 Not in the limits table,3536
+2 Time limit,2026-02-01,Bus shelters,1 Closed within the limit,399
+2 Time limit,2026-02-01,Bus shelters,2 After the limit,2
+2 Time limit,2026-02-01,Others,1 Closed within the limit,973
+2 Time limit,2026-02-01,Others,2 After the limit,191
+2 Time limit,2026-02-01,Others,3 Not in the limits table,128
+2 Time limit,2026-02-01,Road condition,1 Closed within the limit,2605
+2 Time limit,2026-02-01,Road condition,2 After the limit,412
+2 Time limit,2026-02-01,Road condition,3 Not in the limits table,4088
 2 Time limit,2026-02-01,Road condition,4 Too early to judge,4
-2 Time limit,2026-02-01,Sidewalks and curbs,1 In time,1645
-2 Time limit,2026-02-01,Sidewalks and curbs,2 Late,105
+2 Time limit,2026-02-01,Sidewalks and curbs,1 Closed within the limit,1645
+2 Time limit,2026-02-01,Sidewalks and curbs,2 After the limit,105
 2 Time limit,2026-02-01,Sidewalks and curbs,4 Too early to judge,17
-2 Time limit,2026-02-01,Street lights,3 No published limit,2184
-2 Time limit,2026-02-01,Traffic signals,3 No published limit,8358
-2 Time limit,2026-03-01,Bus shelters,1 In time,110
-2 Time limit,2026-03-01,Bus shelters,2 Late,40
-2 Time limit,2026-03-01,Others,1 In time,1626
-2 Time limit,2026-03-01,Others,2 Late,360
-2 Time limit,2026-03-01,Others,3 No published limit,272
-2 Time limit,2026-03-01,Road condition,1 In time,6649
-2 Time limit,2026-03-01,Road condition,2 Late,1015
-2 Time limit,2026-03-01,Road condition,3 No published limit,15381
+2 Time limit,2026-02-01,Street lights,3 Not in the limits table,2184
+2 Time limit,2026-02-01,Traffic signals,3 Not in the limits table,8358
+2 Time limit,2026-03-01,Bus shelters,1 Closed within the limit,110
+2 Time limit,2026-03-01,Bus shelters,2 After the limit,40
+2 Time limit,2026-03-01,Others,1 Closed within the limit,1626
+2 Time limit,2026-03-01,Others,2 After the limit,360
+2 Time limit,2026-03-01,Others,3 Not in the limits table,272
+2 Time limit,2026-03-01,Road condition,1 Closed within the limit,6649
+2 Time limit,2026-03-01,Road condition,2 After the limit,1015
+2 Time limit,2026-03-01,Road condition,3 Not in the limits table,15381
 2 Time limit,2026-03-01,Road condition,4 Too early to judge,14
-2 Time limit,2026-03-01,Sidewalks and curbs,1 In time,3024
-2 Time limit,2026-03-01,Sidewalks and curbs,2 Late,244
+2 Time limit,2026-03-01,Sidewalks and curbs,1 Closed within the limit,3024
+2 Time limit,2026-03-01,Sidewalks and curbs,2 After the limit,244
 2 Time limit,2026-03-01,Sidewalks and curbs,4 Too early to judge,14
-2 Time limit,2026-03-01,Street lights,3 No published limit,3094
-2 Time limit,2026-03-01,Traffic signals,3 No published limit,6561
-2 Time limit,2026-04-01,Bus shelters,1 In time,85
-2 Time limit,2026-04-01,Bus shelters,2 Late,29
-2 Time limit,2026-04-01,Others,1 In time,1519
-2 Time limit,2026-04-01,Others,2 Late,303
-2 Time limit,2026-04-01,Others,3 No published limit,397
-2 Time limit,2026-04-01,Road condition,1 In time,3937
-2 Time limit,2026-04-01,Road condition,2 Late,569
-2 Time limit,2026-04-01,Road condition,3 No published limit,7553
+2 Time limit,2026-03-01,Street lights,3 Not in the limits table,3094
+2 Time limit,2026-03-01,Traffic signals,3 Not in the limits table,6561
+2 Time limit,2026-04-01,Bus shelters,1 Closed within the limit,85
+2 Time limit,2026-04-01,Bus shelters,2 After the limit,29
+2 Time limit,2026-04-01,Others,1 Closed within the limit,1519
+2 Time limit,2026-04-01,Others,2 After the limit,303
+2 Time limit,2026-04-01,Others,3 Not in the limits table,397
+2 Time limit,2026-04-01,Road condition,1 Closed within the limit,3937
+2 Time limit,2026-04-01,Road condition,2 After the limit,569
+2 Time limit,2026-04-01,Road condition,3 Not in the limits table,7553
 2 Time limit,2026-04-01,Road condition,4 Too early to judge,4
-2 Time limit,2026-04-01,Sidewalks and curbs,1 In time,2946
-2 Time limit,2026-04-01,Sidewalks and curbs,2 Late,303
+2 Time limit,2026-04-01,Sidewalks and curbs,1 Closed within the limit,2946
+2 Time limit,2026-04-01,Sidewalks and curbs,2 After the limit,303
 2 Time limit,2026-04-01,Sidewalks and curbs,4 Too early to judge,7
-2 Time limit,2026-04-01,Street lights,3 No published limit,2849
-2 Time limit,2026-04-01,Traffic signals,3 No published limit,3248
-2 Time limit,2026-05-01,Bus shelters,1 In time,122
-2 Time limit,2026-05-01,Bus shelters,2 Late,28
-2 Time limit,2026-05-01,Others,1 In time,1277
-2 Time limit,2026-05-01,Others,2 Late,294
-2 Time limit,2026-05-01,Others,3 No published limit,511
-2 Time limit,2026-05-01,Road condition,1 In time,4230
-2 Time limit,2026-05-01,Road condition,2 Late,754
-2 Time limit,2026-05-01,Road condition,3 No published limit,5837
+2 Time limit,2026-04-01,Street lights,3 Not in the limits table,2849
+2 Time limit,2026-04-01,Traffic signals,3 Not in the limits table,3248
+2 Time limit,2026-05-01,Bus shelters,1 Closed within the limit,122
+2 Time limit,2026-05-01,Bus shelters,2 After the limit,28
+2 Time limit,2026-05-01,Others,1 Closed within the limit,1277
+2 Time limit,2026-05-01,Others,2 After the limit,294
+2 Time limit,2026-05-01,Others,3 Not in the limits table,511
+2 Time limit,2026-05-01,Road condition,1 Closed within the limit,4230
+2 Time limit,2026-05-01,Road condition,2 After the limit,754
+2 Time limit,2026-05-01,Road condition,3 Not in the limits table,5837
 2 Time limit,2026-05-01,Road condition,4 Too early to judge,5
-2 Time limit,2026-05-01,Sidewalks and curbs,1 In time,2779
-2 Time limit,2026-05-01,Sidewalks and curbs,2 Late,280
+2 Time limit,2026-05-01,Sidewalks and curbs,1 Closed within the limit,2779
+2 Time limit,2026-05-01,Sidewalks and curbs,2 After the limit,280
 2 Time limit,2026-05-01,Sidewalks and curbs,4 Too early to judge,18
-2 Time limit,2026-05-01,Street lights,3 No published limit,2660
-2 Time limit,2026-05-01,Traffic signals,3 No published limit,3638
-2 Time limit,2026-06-01,Bus shelters,1 In time,112
-2 Time limit,2026-06-01,Bus shelters,2 Late,13
+2 Time limit,2026-05-01,Street lights,3 Not in the limits table,2660
+2 Time limit,2026-05-01,Traffic signals,3 Not in the limits table,3638
+2 Time limit,2026-06-01,Bus shelters,1 Closed within the limit,112
+2 Time limit,2026-06-01,Bus shelters,2 After the limit,13
 2 Time limit,2026-06-01,Bus shelters,4 Too early to judge,3
-2 Time limit,2026-06-01,Others,1 In time,1184
-2 Time limit,2026-06-01,Others,2 Late,286
-2 Time limit,2026-06-01,Others,3 No published limit,531
-2 Time limit,2026-06-01,Road condition,1 In time,4195
-2 Time limit,2026-06-01,Road condition,2 Late,823
-2 Time limit,2026-06-01,Road condition,3 No published limit,5415
+2 Time limit,2026-06-01,Others,1 Closed within the limit,1184
+2 Time limit,2026-06-01,Others,2 After the limit,286
+2 Time limit,2026-06-01,Others,3 Not in the limits table,531
+2 Time limit,2026-06-01,Road condition,1 Closed within the limit,4195
+2 Time limit,2026-06-01,Road condition,2 After the limit,823
+2 Time limit,2026-06-01,Road condition,3 Not in the limits table,5415
 2 Time limit,2026-06-01,Road condition,4 Too early to judge,5
-2 Time limit,2026-06-01,Sidewalks and curbs,1 In time,2871
-2 Time limit,2026-06-01,Sidewalks and curbs,2 Late,450
+2 Time limit,2026-06-01,Sidewalks and curbs,1 Closed within the limit,2871
+2 Time limit,2026-06-01,Sidewalks and curbs,2 After the limit,450
 2 Time limit,2026-06-01,Sidewalks and curbs,4 Too early to judge,10
-2 Time limit,2026-06-01,Street lights,3 No published limit,2903
-2 Time limit,2026-06-01,Traffic signals,3 No published limit,4199
+2 Time limit,2026-06-01,Street lights,3 Not in the limits table,2903
+2 Time limit,2026-06-01,Traffic signals,3 Not in the limits table,4199
 3 Closing note,,Bus shelters,"Looked, found nothing to do",17
 3 Closing note,,Bus shelters,Other or unclear,933
 3 Closing note,,Bus shelters,"Passed on, or work still to come",248

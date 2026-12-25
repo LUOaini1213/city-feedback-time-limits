@@ -25,6 +25,9 @@ RAW_FILES = {
     "raw_limits": "sla.csv",
     "raw_survey": "satisfaction.csv",
     "raw_notes": "closing_notes.csv",
+    "raw_survey_notes": "survey_notes.csv",
+    "raw_march": "march_by_year.csv",
+    "raw_light_closings": "light_closings.csv",
 }
 REFERENCE_FILES = {
     "raw_holidays": "holidays.csv",
@@ -32,6 +35,7 @@ REFERENCE_FILES = {
     "raw_look_alikes": "look_alikes.csv",
     "raw_reasons": "reasons.csv",
     "raw_note_kinds": "note_kinds.csv",
+    "raw_city_own_times": "city_own_times.csv",
 }
 
 
@@ -83,6 +87,18 @@ CHECKS = {
     "the closing notes and the cases do not have the same totals":
         "SELECT * FROM (SELECT topic, state, sum(n) FROM cases GROUP BY ALL) EXCEPT "
         "SELECT * FROM (SELECT topic, state, sum(n) FROM notes GROUP BY ALL)",
+    "the survey answers with closing notes and the survey answers do not have the same totals":
+        "(SELECT topic, answer, sum(n) FROM survey GROUP BY ALL EXCEPT SELECT topic, answer, sum(n) FROM survey_notes GROUP BY ALL) "
+        "UNION ALL "
+        "(SELECT topic, answer, sum(n) FROM survey_notes GROUP BY ALL EXCEPT SELECT topic, answer, sum(n) FROM survey GROUP BY ALL)",
+    "the survey has answers about a kind that is said to be outside it":
+        "SELECT kinds FROM out_who_is_asked WHERE kinds LIKE 'Not connected%' AND answers > 0",
+    "the count of March 2026 by year is not the count in the cases":
+        "SELECT 1 WHERE (SELECT sum(requests) FROM out_road_requests_in_march WHERE year = 2026) IS DISTINCT FROM "
+        "(SELECT sum(n) FROM cases WHERE topic = 'Road condition' AND opened BETWEEN DATE '2026-03-01' AND DATE '2026-03-31')",
+    "the street light closings and the cases do not have the same totals":
+        "SELECT date_trunc('month', opened)::DATE, days = 10, sum(n) FROM case_days WHERE topic = 'Street lights' AND state = 'timed' "
+        "GROUP BY ALL EXCEPT SELECT month_opened, on_day_10, sum(n) FROM light_closings GROUP BY ALL",
 }
 
 

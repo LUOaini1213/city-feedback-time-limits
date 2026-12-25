@@ -1,7 +1,7 @@
 # Method
 
 The rules in sections 1 to 8 were written and committed before any share was calculated. Until then only the labels,
-the closing notes and their counts had been looked at. The explanations and sections 9 and 10 were added later.
+the closing notes and their counts had been looked at. The explanations, the city's own times and sections 9 to 11 were added later.
 
 ## 1. What is counted
 
@@ -53,7 +53,7 @@ far longer than 14 working days.
    mean the same: no label.
 3. A request gets a limit only if all three labels agree: problem, detail, extra detail. No guessing.
 4. If the table gave two limits for the same labels, the longer one would be used. (A check reports if this happens.)
-5. If the problem is not in the table, or the detail is not, the request has **no published limit**. It is
+5. If the problem is not in the table, or the detail is not, the request is **not in the limits table**. It is
    counted and shown, and never judged.
 6. Some labels only look alike, for example "Driving Lane" and "Vehicle Lane". They are not matched in the main
    figures. The list is in `reference/look_alikes.csv`, and section 9 shows what changes if they are matched.
@@ -63,16 +63,25 @@ far longer than 14 working days.
 were right. Of the 20 without a limit, 19 were right and 1 was a look-alike that was already on the list. The
 record is in `reference/match_sample_checked.csv`.
 
-## 5. Closed in time or not
+**Three big kinds are not in this table:** street potholes, traffic signals and street lights. That does not mean that
+they have no time limit. The city gives times for them on its 311 pages and in its yearly management report. These
+times are in `reference/city_own_times.csv`, read on 25 December 2026, and `results/city_own_times.csv` shows the share
+closed by then, in calendar days. For signals only the longest time, 30 days, is compared: the shorter ones depend on
+the type of problem and are in hours.
+
+## 5. Closed within the limit or after it
 
 - The table says "days" and does not say which days. The study counts calendar days. A second figure counts
   working days, which is kinder to the city.
 - Added later: two closing notes support calendar days. One says "requires 365 days to respond", which is also a limit
   in the table and can only be a calendar year. Another says "180 (120 Biz) days" and so puts calendar days first.
-- The city says that a limit may mean the time to the first action, not to the end of the work. The table of limits was
-  last changed in March 2024.
-- In time: closed on or before the opening day plus the limit.
-- Late: closed after that, or still open when the limit has passed.
+  The city's management report also gives calendar days for potholes and street lights, and names business days
+  only for priority signs.
+- The city says that a limit is the expected time to its first response, and may not be the time to the end of the
+  work. The study only sees the closing date. So "after the limit" does not mean that the city broke its limit. The
+  table was last changed in March 2024.
+- Within the limit: closed on or before the opening day plus the limit.
+- After the limit: closed after that, or still open when the limit has passed.
 - If the limit had not passed on the last closing day in the data, the request is "too early to judge" and is left
   out, closed or not.
 - Same-second and before-opened requests are not judged.
@@ -89,7 +98,13 @@ list stops the run.
   the request. The survey does not say when the request was opened.
 - Unhappy means "Disagree" or "Strongly Disagree" with "Overall, I am satisfied with the way my Service Request was
   handled."
-- Only unhappy people are asked for a reason, and they choose one from a list.
+- Only unhappy people are asked for a reason, and they choose one from a list. The list has "fixed, but too slow". It
+  has no answer for "not fixed and too slow".
+- The city sends the survey when a request is closed, to people who left contact details. They have two weeks to answer.
+- The city says that reports of street lights, signals and street potholes are not connected to its 311 system, so it
+  cannot survey these people. This is in the survey's data dictionary. The data agree: there is no such answer. The
+  answers on potholes in the data are about highways and bridges.
+- Answers per 100 requests are counted only for the kinds that can be surveyed.
 - Added after the main figures: 285 answers about ordering printed leaflets are left out, because there is no such
   request among the requests. These people were mostly happy. With them, 48.7% would be unhappy instead of 50.8%.
 
@@ -99,9 +114,12 @@ Each closing note is put into one of six kinds by the words it contains (`refere
 tried in order and the first hit counts. A note without a hit is "Other or unclear". Many of these say "see the Notes
 to Customer", which are not published. The rule reads words; it does not know what was done on the street.
 
+The survey data also hold the closing note of the request that each answer is about. These notes are sorted by the
+same rule, and the share of unhappy people is counted for each kind of note (`results/survey_by_note.csv`).
+
 ## 9. What changes if a rule is changed
 
-Added after the main figures. Street lights stay the slowest topic under every rule.
+Added after the main figures. Street lights are the slowest topic in all six ways of counting.
 
 <!-- table: other ways -->
 | Rule | All topics, within 5 working days | Street lights, within 5 working days |
@@ -113,17 +131,53 @@ Added after the main figures. Street lights stay the slowest topic under every r
 | Add same-second closings as day 0 | 70.1% | 32.3% |
 | Status must also say closed | 67.0% | 31.3% |
 
-| Rule | Judged | Closed in time |
+| Rule | Judged | Closed within the limit |
 |---|---:|---:|
 | Main rule | 99,368 | 88.5% |
 | Limits in working days | 99,368 | 92.6% |
 | Also match look-alike labels | 102,451 | 87.9% |
 <!-- end -->
 
-## 10. How the figures were checked
+The cut-off day matters more. The city works with 10 calendar days for street lights, and many are closed on exactly
+that day. A cut-off at 5 working days falls just before it. At 10 calendar days, sidewalks and curbs are slower than
+street lights. Later, street lights are the slowest again.
+
+<!-- table: cut-off days -->
+| Closed within | Street lights | Sidewalks and curbs | All topics | Slowest topic |
+|---|---:|---:|---:|---|
+| 5 working days | 31.3% | 45.1% | 67.4% | Street lights |
+| 10 calendar days | 64.0% | 58.9% | 77.0% | Sidewalks and curbs |
+| 14 working days | 76.3% | 83.4% | 86.6% | Street lights |
+| 30 calendar days | 79.6% | 91.4% | 89.8% | Street lights |
+<!-- end -->
+
+## 10. The tenth day
+
+Added after the main figures. Many street light requests were closed on exactly the tenth day after they were opened.
+Three things in the closing times suggest that a computer closed many of them:
+
+- Weekends. On other days, few street lights are closed at a weekend. On the tenth day the weekend share is about two
+  days in seven, as if the day of the week did not matter.
+- The clock. In the last two months, most tenth-day closings carry the full hour of the hour in which the request was
+  opened.
+- It is new. In the first half of 2024 the tenth day was hardly used.
+
+<!-- table: tenth day -->
+| Street light requests opened | Of those closed: on the tenth day | Tenth day: at a weekend | Other days: at a weekend | Tenth day: full hour of the opening | Other days: full hour of the opening |
+|---|---:|---:|---:|---:|---:|
+| January to June 2024 | 2.2% | 10.8% | 2.9% | 3.7% | 0.2% |
+| July 2025 to June 2026 | 31.3% | 30.7% | 4.6% | 20.5% | 0.6% |
+| May and June 2026 | 36.7% | 28.4% | 3.2% | 84.3% | 1.7% |
+<!-- end -->
+
+The city does not say that a computer closes these requests, and the study cannot see if the lights worked again. All
+months are in `results/street_lights_day_ten.csv`.
+
+## 11. How the figures were checked
 
 - `run.py` stops if a request is lost or counted twice, if a label is unknown, or if the closing notes and the requests
-  do not have the same totals.
+  do not have the same totals. It also stops if the smaller extra counts (survey answers by closing note, road requests
+  in March, closing times of street lights) do not agree with the main data.
 - `scripts/recount.py` counts the main totals again in plain Python, without SQL.
 - The tests use small made-up tables with answers worked out by hand. `scripts/plant_bugs.py` puts bugs into a copy of
   the code, one at a time, and the tests must catch each.

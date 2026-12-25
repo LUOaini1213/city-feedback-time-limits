@@ -1,62 +1,86 @@
 file,words,source,row,column,places
 README.md,"Transportation got [264,573] requests",results/summary.json,requests,,0
-README.md,Only [31]% of street light requests,results/waiting_by_topic.csv,topic=Street lights,share_within_5,0
-README.md,For all topics together it was [67]%,results/waiting_by_topic.csv,topic=All topics,share_within_5,0
-README.md,[13]% of pothole reports,results/summary.json,potholes_no_closing_date_share,,0
+README.md,responds to most within [10] days,results/city_own_times.csv,kind=Street lights,days,0
+README.md,[64]% were closed by then,results/calendar_days.csv,topic=Street lights,share_within_10_days,0
+README.md,One in ten took more than [127] days,results/waiting_by_topic.csv,topic=Street lights,nine_in_ten_closed_in_days,0
+README.md,[29]% of street light requests were closed on exactly the tenth day,results/calendar_days.csv,topic=Street lights,share_on_day_10,0
+README.md,automatic: [31]% were at a weekend,results/street_lights_day_ten.csv,opened=July 2025 to June 2026,day_10_share_at_a_weekend,0
+README.md,against [5]% on other days,results/street_lights_day_ten.csv,opened=July 2025 to June 2026,other_days_share_at_a_weekend,0
+README.md,[13]% of the reports have no closing date,results/summary.json,potholes_no_closing_date_share,,0
 README.md,at least [176] days after,results/summary.json,shortest_follow_up_days,,0
+README.md,[51]% of the survey answers were unhappy,results/survey_by_topic.csv,topic=All topics,share_unhappy,0
+README.md,Most of these people ([69.5]%),results/summary.json,unhappy_not_fixed_share,,1
 README.md,Only [23]% of closing notes,results/closing_notes.csv,state=timed; topic=All topics; kind=Says the problem was fixed,share,0
-README.md,Another [35]% only point to a website,results/closing_notes.csv,state=timed; topic=All topics; kind=Only points to a website,share,0
-README.md,[51]% of the answers were unhappy,results/survey_by_topic.csv,topic=All topics,share_unhappy,0
-README.md,"Of these, [69.5]% say the problem was not fixed",results/summary.json,unhappy_not_fixed_share,,1
-README.md,Only [1.2]% say it was fixed but took too long,results/summary.json,unhappy_fixed_but_slow_share,,1
-README.md,They are [34]% of all requests,results/summary.json,lights_and_signals_share,,0
+README.md,"Where the note says so, [24]% of the people",results/survey_by_note.csv,topic=All topics; closing_note=Says the problem was fixed,share_unhappy,0
+README.md,"nothing was found, [71]% are",results/survey_by_note.csv,"topic=All topics; closing_note=Looked, found nothing to do",share_unhappy,0
+README.md,street lights are [61]% of all requests,results/who_is_asked.csv,"kinds=Not connected to the 311 system: street potholes, signals, street lights",share_of_requests,0
 README.md,"There were [6,010] answers",results/survey_by_topic.csv,topic=All topics,answers,0
 README.md,"[21,736] requests closed in the same second",results/summary.json,same_second,,0
 README.md,[529] with a closing time before,results/summary.json,closed_before_opened,,0
 README.md,"Most of the first group ([15,361])",results/summary.json,same_second_repeat_notes,,0
 README.md,only [146] survey answers,results/survey_by_topic.csv,topic=Bus shelters,answers,0
-docs/findings.md,Only [31]% were closed within 5 working days,results/waiting_by_topic.csv,topic=Street lights,share_within_5,0
-docs/findings.md,Half were closed within [10] days,results/waiting_by_topic.csv,topic=Street lights,half_closed_in_days,0
-docs/findings.md,It took [127] days until nine in ten,results/waiting_by_topic.csv,topic=Street lights,nine_in_ten_closed_in_days,0
+docs/findings.md,street lights are [61]% of all requests,results/who_is_asked.csv,"kinds=Not connected to the 311 system: street potholes, signals, street lights",share_of_requests,0
+docs/findings.md,about the other [39]%,results/who_is_asked.csv,kinds=All other kinds,share_of_requests,0
+docs/findings.md,responds to most within [10] days,results/city_own_times.csv,kind=Street lights,days,0
+docs/findings.md,[64]% were closed by then. One,results/calendar_days.csv,topic=Street lights,share_within_10_days,0
+docs/findings.md,One in ten took more than [127] days,results/waiting_by_topic.csv,topic=Street lights,nine_in_ten_closed_in_days,0
+docs/findings.md,"[1,182] street light requests were closed on the ninth day",results/calendar_days.csv,topic=Street lights,on_day_9,0
+docs/findings.md,"ninth day, [10,269] on the tenth",results/calendar_days.csv,topic=Street lights,on_day_10,0
+docs/findings.md,and [518] on the eleventh,results/calendar_days.csv,topic=Street lights,on_day_11,0
+docs/findings.md,[31]% were at a weekend,results/street_lights_day_ten.csv,opened=July 2025 to June 2026,day_10_share_at_a_weekend,0
+docs/findings.md,against [5]% on other days,results/street_lights_day_ten.csv,opened=July 2025 to June 2026,other_days_share_at_a_weekend,0
+docs/findings.md,[84]% had the full hour of the opening,results/street_lights_day_ten.csv,opened=May and June 2026,day_10_share_same_hour,0
 docs/findings.md,"But [6,882] reports have no closing date",results/summary.json,potholes_no_closing_date,,0
 docs/findings.md,at least [176] days later,results/summary.json,shortest_follow_up_days,,0
 docs/findings.md,"Within 5 working days, [45]% were closed",results/waiting_by_topic.csv,topic=Sidewalks and curbs,share_within_5,0
 docs/findings.md,Within 14 working days it was [83]%,results/waiting_by_topic.csv,topic=Sidewalks and curbs,share_within_14,0
-docs/findings.md,"rose from [7,670] in February",results/waiting_by_topic_month.csv,topic=Road condition; month_opened=2026-02,requests,0
-docs/findings.md,"to [30,514] in March",results/waiting_by_topic_month.csv,topic=Road condition; month_opened=2026-03,requests,0
+docs/findings.md,"rose from [7,109] in February",results/waiting_by_topic_month.csv,topic=Road condition; month_opened=2026-02,counted,0
+docs/findings.md,"to [23,059] in March",results/waiting_by_topic_month.csv,topic=Road condition; month_opened=2026-03,counted,0
 docs/findings.md,fell from [80]% to,results/waiting_by_topic_month.csv,topic=Road condition; month_opened=2026-02,share_within_5,0
 docs/findings.md,% to [62]%.,results/waiting_by_topic_month.csv,topic=Road condition; month_opened=2026-03,share_within_5,0
-docs/findings.md,[59]% of requests have none,results/summary.json,no_published_limit_share,,0
-docs/findings.md,"Where there is a limit, [88.5]% were closed in time",results/summary.json,limits_in_time_share,,1
+docs/findings.md,"March 2026 had [30,514] road requests",results/road_requests_in_march.csv,year=2026,requests,0
+docs/findings.md,"had more than [9,600].",results/summary.json,most_road_requests_in_a_march_before_2026,,0
+docs/findings.md,this study gets [97.7]% within,results/calendar_days.csv,topic=Street potholes,share_within_30_days_if_open_left_out,1
+docs/findings.md,% within [30] days if reports,results/city_own_times.csv,kind=Street potholes; city_says=,days,0
+docs/findings.md,close to the city's [98]%,results/city_own_times.csv,kind=Street potholes; city_says=,city_report_share,0
+docs/findings.md,With them it is [85.4]%,results/city_own_times.csv,kind=Street potholes; city_says=,share_closed_by_then,1
+docs/findings.md,had a first action within [10] days. In this study,results/limits_by_kind.csv,detail=Failed Street Repair,limit_days,0
+docs/findings.md,"In this study, [88.6]% were closed by then",results/limits_by_kind.csv,detail=Failed Street Repair,share_within_limit,1
+docs/findings.md,"In all, [88.5]% were closed within the limit",results/summary.json,limits_within_limit_share,,1
 docs/findings.md,noisy metal plates** in the road (limit: [3] days),results/limits_by_kind.csv,detail=Plate Condition - Noisy,limit_days,0
+docs/findings.md,"[1,281] requests, with",results/limits_by_kind.csv,detail=Plate Condition - Noisy,after_limit,0
+docs/findings.md,with [52]% closed within the limit,results/limits_by_kind.csv,detail=Plate Condition - Noisy,share_within_limit,0
 docs/findings.md,**Collapsed sidewalks** (limit: [3] days),results/limits_by_kind.csv,detail=Sidewalk Collapsed,limit_days,0
-docs/findings.md,"[1,281] late",results/limits_by_kind.csv,detail=Plate Condition - Noisy,late,0
-docs/findings.md,and only [52]% in time,results/limits_by_kind.csv,detail=Plate Condition - Noisy,share_in_time,0
-docs/findings.md,[445] late,results/limits_by_kind.csv,detail=Sidewalk Collapsed,late,0
-docs/findings.md,and only [38]% in time,results/limits_by_kind.csv,detail=Sidewalk Collapsed,share_in_time,0
+docs/findings.md,[445] after the limit,results/limits_by_kind.csv,detail=Sidewalk Collapsed,after_limit,0
+docs/findings.md,and only [38]% within it,results/limits_by_kind.csv,detail=Sidewalk Collapsed,share_within_limit,0
+docs/findings.md,[51]% of the answers were unhappy,results/survey_by_topic.csv,topic=All topics,share_unhappy,0
 docs/findings.md,[53.5]% for sidewalks and curbs,results/survey_by_topic.csv,topic=Sidewalks and curbs,share_unhappy,1
 docs/findings.md,[53.1]% for roads,results/survey_by_topic.csv,topic=Road condition,share_unhappy,1
 docs/findings.md,not fixed ([69.5]% of unhappy people),results/summary.json,unhappy_not_fixed_share,,1
 docs/findings.md,Another [11]% complain about updates,results/summary.json,unhappy_updates_share,,0
 docs/findings.md,Only [1.2]% say the problem was fixed but too slowly,results/summary.json,unhappy_fixed_but_slow_share,,1
-docs/findings.md,"For sidewalks and curbs, [2.5]% say the problem was fixed",results/closing_notes.csv,state=timed; topic=Sidewalks and curbs; kind=Says the problem was fixed,share,1
+docs/findings.md,only [2.5]% of the notes say the problem was fixed,results/closing_notes.csv,state=timed; topic=Sidewalks and curbs; kind=Says the problem was fixed,share,1
 docs/findings.md,For [61]% the case was passed on,results/closing_notes.csv,"state=timed; topic=Sidewalks and curbs; kind=Passed on, or work still to come",share,0
-docs/findings.md,"Go through the [6,882] pothole reports",results/summary.json,potholes_no_closing_date,,0
+docs/findings.md,"First the [6,882] pothole reports",results/summary.json,potholes_no_closing_date,,0
 docs/findings.md,[72]% of the last notes,results/summary.json,road_open_passed_on_share,,0
-docs/findings.md,"[91.5]% closed in time, few fixed",results/limits_by_topic.csv,topic=Sidewalks and curbs,share_in_time,1
-docs/findings.md,[2.3] answers for every 100 requests,results/survey_by_topic.csv,topic=All topics,answers_per_100_requests,1
+docs/findings.md,[36]% were not closed within,results/calendar_days.csv,topic=Street lights,share_not_within_10_days,0
+docs/findings.md,within the city's [10] days,results/city_own_times.csv,kind=Street lights,days,0
+docs/findings.md,about [6] for every 100 requests,results/who_is_asked.csv,kinds=All other kinds,answers_per_100_requests,0
 docs/method.md,"There are [3,301] requests with a closing date",results/summary.json,closing_date_but_status_not_closed,,0
-docs/method.md,"followed for at least [176] days",results/summary.json,shortest_follow_up_days,,0
-docs/method.md,"[60] kinds of request were drawn",results/match_sample.csv,,number of rows,0
-docs/method.md,"[40] with a limit and",results/match_sample.csv,limit_status=limit published,number of rows,0
-docs/method.md,"with a limit and [20] without",reference/match_sample_checked.csv,limit_days=,number of rows,0
-docs/method.md,"All [40] limits were right",results/match_sample.csv,limit_status=limit published,number of rows,0
-docs/method.md,"Of the [20] without a limit",reference/match_sample_checked.csv,limit_days=,number of rows,0
-docs/method.md,"[19] were right",reference/match_sample_checked.csv,limit_days=; verdict=right,number of rows,0
-docs/method.md,"and [1] was a look-alike",reference/match_sample_checked.csv,verdict=look-alike,number of rows,0
-tableau/steps.md,应显示 [31.3]%,results/waiting_by_topic.csv,topic=Street lights,share_within_5,1
-tableau/steps.md,Road condition 的按时比例应是 [88.4]%,results/limits_by_topic.csv,topic=Road condition,share_in_time,1
-tableau/steps.md,"`Not fixed, please reopen` 应是 [1,468]",results/survey_reasons.csv,"topic=All topics; reason=Not fixed, please reopen",unhappy,0
+docs/method.md,followed for at least [176] days,results/summary.json,shortest_follow_up_days,,0
+docs/method.md,[60] kinds of request were drawn,results/match_sample.csv,,number of rows,0
+docs/method.md,[40] with a limit and,results/match_sample.csv,limit_status=limit in the table,number of rows,0
+docs/method.md,with a limit and [20] without,reference/match_sample_checked.csv,limit_days=,number of rows,0
+docs/method.md,All [40] limits were right,results/match_sample.csv,limit_status=limit in the table,number of rows,0
+docs/method.md,Of the [20] without a limit,reference/match_sample_checked.csv,limit_days=,number of rows,0
+docs/method.md,[19] were right,reference/match_sample_checked.csv,limit_days=; verdict=right,number of rows,0
+docs/method.md,and [1] was a look-alike,reference/match_sample_checked.csv,verdict=look-alike,number of rows,0
+docs/method.md,"only the longest time, [30] days, is compared",results/city_own_times.csv,kind=Traffic signals,days,0
 docs/method.md,[285] answers about ordering printed leaflets,results/summary.json,survey_answers_left_out,,0
 docs/method.md,"With them, [48.7]% would be unhappy",results/summary.json,share_unhappy_if_none_left_out,,1
 docs/method.md,unhappy instead of [50.8]%,results/survey_by_topic.csv,topic=All topics,share_unhappy,1
+tableau/steps.md,应显示 [64.0]%,results/calendar_days.csv,topic=Street lights,share_within_10_days,1
+tableau/steps.md,期限内比例应是 [88.4]%,results/limits_by_topic.csv,topic=Road condition,share_within_limit,1
+tableau/steps.md,`Says the problem was fixed` 应是 [2.5]%,results/closing_notes.csv,state=timed; topic=Sidewalks and curbs; kind=Says the problem was fixed,share,1
+tableau/steps.md,"`Not fixed, please reopen` 应是 [1,468]",results/survey_reasons.csv,"topic=All topics; reason=Not fixed, please reopen",unhappy,0
+tableau/steps.md,street lights ([61]% of requests),results/who_is_asked.csv,"kinds=Not connected to the 311 system: street potholes, signals, street lights",share_of_requests,0

@@ -43,6 +43,34 @@ SURVEY_QUERY = {
     "$limit": "200000",
 }
 
+# The same answers, with the closing note instead of the reason.
+SURVEY_NOTES_QUERY = {
+    "$select": "complaint_type,year,month,overall_satisfaction,resolution_description as note,count(*) as n",
+    "$where": "agency='DOT'",
+    "$group": "complaint_type,year,month,overall_satisfaction,note",
+    "$limit": "200000",
+}
+MARCH_QUERY = {
+    "$select": "date_extract_y(created_date) as year,complaint_type,count(*) as n",
+    "$where": "agency='DOT' and date_extract_m(created_date)=3",
+    "$group": "year,complaint_type",
+    "$order": "year,complaint_type",
+    "$limit": "5000",
+}
+# Closing times of street lights: on the tenth day or not, at a weekend or not, and whether the closing time is
+# the full hour of the hour in which the request was opened.
+LIGHTS_QUERY = {
+    "$select": "date_trunc_ym(created_date) as month_opened,"
+               "case(date_diff_d(date_trunc_ymd(closed_date),date_trunc_ymd(created_date))=10,'day 10',true,'other day') as closed_on,"
+               "case(date_extract_mm(closed_date)=0 and date_extract_hh(closed_date)=date_extract_hh(created_date),'yes',true,'no') as same_hour,"
+               "case(date_extract_dow(closed_date) in(0,6),'yes',true,'no') as weekend,count(*) as n",
+    "$where": "agency='DOT' and complaint_type='Street Light Condition' and closed_date>created_date "
+              "and created_date>='2024-01-01T00:00:00' and created_date<'2026-07-01T00:00:00'",
+    "$group": "month_opened,closed_on,same_hour,weekend",
+    "$order": "month_opened,closed_on,same_hour,weekend",
+    "$limit": "5000",
+}
+
 
 def next_month(month: str) -> str:
     y, m = map(int, month.split("-"))
@@ -64,6 +92,9 @@ def main() -> None:
     (RAW / "closing_notes.csv").write_bytes(get("erm2-nwe9", NOTES_QUERY))
     (RAW / "sla.csv").write_bytes(get("cs9t-e3x8", LIMITS_QUERY))
     (RAW / "satisfaction.csv").write_bytes(get("5ijn-vbdv", SURVEY_QUERY))
+    (RAW / "survey_notes.csv").write_bytes(get("5ijn-vbdv", SURVEY_NOTES_QUERY))
+    (RAW / "march_by_year.csv").write_bytes(get("erm2-nwe9", MARCH_QUERY))
+    (RAW / "light_closings.csv").write_bytes(get("erm2-nwe9", LIGHTS_QUERY))
     (RAW / "fetched.txt").write_text(time.strftime("%Y-%m-%d\n"), encoding="utf-8")
 
 

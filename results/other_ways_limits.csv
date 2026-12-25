@@ -1,4 +1,4 @@
-rule,topic,judged,share_in_time
+rule,topic,judged,share_within_limit
 1 main rule,All topics,99368,88.5
 1 main rule,Bus shelters,2284,88.4
 1 main rule,Others,17862,83.1

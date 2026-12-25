@@ -1,0 +1,5 @@
+kind,days,city_says,page,city_report_share,city_report_measures,city_report_goal
+Street lights,10,most within 10 days,https://portal.311.nyc.gov/article/?kanumber=KA-02463,75,of dark street lights had a first action within 10 days,98
+Street potholes,15,most within 15 days,https://portal.311.nyc.gov/article/?kanumber=KA-01093,,,
+Street potholes,30,,,98,of potholes were closed within 30 days,98
+Traffic signals,30,"from 2 hours to 30 days, by type of problem",https://portal.311.nyc.gov/article/?kanumber=KA-01404,65,of signal controllers had a first action within 0.1 days,80

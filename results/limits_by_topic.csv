@@ -1,4 +1,4 @@
-topic,counted,no_published_limit,too_early_to_judge,judged,in_time,late_closed,late_still_open,share_in_time,share_without_limit
+topic,counted,not_in_limits_table,too_early_to_judge,judged,within_limit,closed_after_limit,open_after_limit,share_within_limit,share_not_in_table
 All topics,242308,142822,118,99368,87976,11180,212,88.5,58.9
 Road condition,99397,54834,35,44528,39362,5148,18,88.4,55.2
 Traffic signals,49149,49149,0,0,0,0,0,,100.0

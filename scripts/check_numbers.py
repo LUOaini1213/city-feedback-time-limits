@@ -27,7 +27,8 @@ ALLOWED = [
     r"[Ww]ithin 5 \(or 14\) working days", r"[Ww]ithin (5|14) working days", r"\b14 working days\b", r"\b5 or fewer\b",
     r"\bday [01]\b", r"\b[Tt]ook 1 working day\b", r"\balso 1\b", r"same day: 0\b",
     r"\bat least 100 requests\b", r"\"180 \(120 Biz\) days\"", r"\"requires 365 days to respond\"", r"\b365-day limit\b",
-    r"\bfor every 100 requests\b",
+    r"\bfor every 100 requests\b", r"\bper 100 requests\b",
+    r"\b(10|30) calendar days\b", r"\bcut-off at 5 working days\b", r"\bfrom 2020 to 2025\b", r"\bfirst half of 2024\b", r"\(page 351\)",
     r"(?m)^#+ \d+\. ", r"(?m)^\d+\. ", r"[Ss]ections? \d+( (to|and) \d+)?", r"第 ?\d+ ?步",
 ]
 
@@ -63,16 +64,17 @@ def show(value: str, places: int) -> str:
 def topic_table() -> str:
     waiting, limits = read("results/waiting_by_topic.csv"), {r["topic"]: r for r in read("results/limits_by_topic.csv")}
     survey = {r["topic"]: r for r in read("results/survey_by_topic.csv")}
+    left_out = {"Road condition": ", without street potholes"}
     lines = ["| Topic | Requests | Closed within 5 working days | Closed within 14 working days | No closing date | "
-             "Closed in time, where a limit is published | Unhappy, of those who answered |",
+             "Closed within the limit, if in the 311 limits table | Unhappy, of those who answered |",
              "|---|---:|---:|---:|---:|---:|---:|"]
     for r in sorted(waiting, key=lambda r: (r["topic"] != "All topics", float(r["share_within_5"]))):
         t = r["topic"]
-        in_time, unhappy = limits[t]["share_in_time"], survey[t]["share_unhappy"]
+        within_limit, unhappy = limits[t]["share_within_limit"], survey[t]["share_unhappy"]
         cells = [t, show(r["requests"], 0), show(r["share_within_5"], 1) + "%", show(r["share_within_14"], 1) + "%",
                  show(r["share_no_closing_date"], 1) + "%",
-                 show(in_time, 1) + "%" if in_time else "no published limit",
-                 show(unhappy, 1) + "%" if unhappy else "no answers"]
+                 show(within_limit, 1) + "%" + left_out.get(t, "") if within_limit else "not in the table",
+                 show(unhappy, 1) + "%" + left_out.get(t, "") if unhappy else "cannot be asked"]
         lines.append("| " + " | ".join(f"**{c}**" if t == "All topics" else c for c in cells) + " |")
     return "\n".join(lines)
 
@@ -83,14 +85,56 @@ def ways_table() -> str:
     for rule in sorted({r["rule"] for r in waiting}):
         got = {r["topic"]: r["share_within_5"] for r in waiting if r["rule"] == rule}
         lines.append(f"| {rule[2:].capitalize()} | {show(got['All topics'], 1)}% | {show(got['Street lights'], 1)}% |")
-    lines += ["", "| Rule | Judged | Closed in time |", "|---|---:|---:|"]
+    lines += ["", "| Rule | Judged | Closed within the limit |", "|---|---:|---:|"]
     for r in limits:
         if r["topic"] == "All topics":
-            lines.append(f"| {r['rule'][2:].capitalize()} | {show(r['judged'], 0)} | {show(r['share_in_time'], 1)}% |")
+            lines.append(f"| {r['rule'][2:].capitalize()} | {show(r['judged'], 0)} | {show(r['share_within_limit'], 1)}% |")
     return "\n".join(lines)
 
 
-TABLES = {"topics": topic_table, "other ways": ways_table}
+def cut_off_table() -> str:
+    working = {r["topic"]: r for r in read("results/waiting_by_topic.csv")}
+    calendar = {r["topic"]: r for r in read("results/calendar_days.csv")}
+    topics = [t for t in working if t != "All topics"]
+    lines = ["| Closed within | Street lights | Sidewalks and curbs | All topics | Slowest topic |", "|---|---:|---:|---:|---|"]
+    for name, table, column in (("5 working days", working, "share_within_5"), ("10 calendar days", calendar, "share_within_10_days"),
+                                ("14 working days", working, "share_within_14"), ("30 calendar days", calendar, "share_within_30_days")):
+        cells = [show(table[t][column], 1) + "%" for t in ("Street lights", "Sidewalks and curbs", "All topics")]
+        lines.append("| " + " | ".join([name, *cells, min(topics, key=lambda t: float(table[t][column]))]) + " |")
+    return "\n".join(lines)
+
+
+def city_table() -> str:
+    lines = ["| Kind of request | The city says | Closed by then, in this study | The city's own report on the same twelve months |",
+             "|---|---|---:|---|"]
+    for r in read("results/city_own_times.csv"):
+        says = f"[{r['city_says']}]({r['page']})" if r["page"] else ""
+        report = f"{r['city_report_share']}% {r['city_report_measures']} (goal: {r['city_report_goal']}%)" if r["city_report_share"] else ""
+        lines.append(f"| {r['kind']} | {says} | {show(r['share_closed_by_then'], 1)}% within {r['days']} days | {report} |")
+    return "\n".join(lines)
+
+
+def note_table() -> str:
+    lines = ["| The closing note | Answers | Unhappy |", "|---|---:|---:|"]
+    for r in read("results/survey_by_note.csv"):
+        if r["topic"] == "All topics":
+            lines.append(f"| {r['closing_note']} | {show(r['answers'], 0)} | {show(r['share_unhappy'], 1)}% |")
+    return "\n".join(lines)
+
+
+def tenth_day_table() -> str:
+    lines = ["| Street light requests opened | Of those closed: on the tenth day | Tenth day: at a weekend | Other days: at a weekend | "
+             "Tenth day: full hour of the opening | Other days: full hour of the opening |", "|---|---:|---:|---:|---:|---:|"]
+    for r in read("results/street_lights_day_ten.csv"):
+        if " " in r["opened"]:
+            cells = [show(r[c], 1) + "%" for c in ("share_on_day_10", "day_10_share_at_a_weekend", "other_days_share_at_a_weekend",
+                                                   "day_10_share_same_hour", "other_days_share_same_hour")]
+            lines.append("| " + " | ".join([r["opened"], *cells]) + " |")
+    return "\n".join(lines)
+
+
+TABLES = {"topics": topic_table, "other ways": ways_table, "cut-off days": cut_off_table, "city's own times": city_table,
+          "closing notes": note_table, "tenth day": tenth_day_table}
 
 
 def block(name: str) -> re.Pattern[str]:

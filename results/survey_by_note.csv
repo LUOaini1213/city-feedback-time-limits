@@ -1,0 +1,21 @@
+topic,closing_note,answers,unhappy,share_unhappy
+All topics,Says the problem was fixed,1069,256,23.9
+All topics,"Passed on, or work still to come",2698,1357,50.3
+All topics,Other or unclear,1084,623,57.5
+All topics,"Looked, found nothing to do",1159,819,70.7
+Bus shelters,Says the problem was fixed,73,11,15.1
+Bus shelters,"Looked, found nothing to do",2,1,50.0
+Bus shelters,Other or unclear,56,29,51.8
+Bus shelters,"Passed on, or work still to come",15,9,60.0
+Others,Says the problem was fixed,638,133,20.8
+Others,"Passed on, or work still to come",153,79,51.6
+Others,Other or unclear,314,196,62.4
+Others,"Looked, found nothing to do",267,204,76.4
+Road condition,Says the problem was fixed,309,95,30.7
+Road condition,"Passed on, or work still to come",1530,777,50.8
+Road condition,Other or unclear,199,114,57.3
+Road condition,"Looked, found nothing to do",650,441,67.8
+Sidewalks and curbs,Says the problem was fixed,49,17,34.7
+Sidewalks and curbs,"Passed on, or work still to come",1000,492,49.2
+Sidewalks and curbs,Other or unclear,515,284,55.1
+Sidewalks and curbs,"Looked, found nothing to do",240,173,72.1
