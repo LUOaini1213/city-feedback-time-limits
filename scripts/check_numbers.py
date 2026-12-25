@@ -1,0 +1,166 @@
+"""Check that every number in the README and in docs/ stands in a results file.
+
+    python scripts/check_numbers.py           check, and end with an error if something is wrong
+    python scripts/check_numbers.py --write   also write the tables in the README again
+
+docs/numbers.csv ties each number to its source. The number stands in [square brackets] inside the words around it,
+so the same number somewhere else in the text does not count. Any other digit in the text must fit a short list of
+patterns below, such as dates and rules.
+"""
+from __future__ import annotations
+
+import csv
+import json
+import re
+import sys
+from decimal import ROUND_HALF_UP, Decimal
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+TEXTS = ["README.md", "docs/findings.md", "docs/method.md", "tableau/steps.md"]
+
+# Digits that are not results: dates, names, and the rules of the study.
+ALLOWED = [
+    r"\b\d{1,2} (January|February|March|April|May|June|July|August|September|October|November|December) \d{4}\b",
+    r"\b(January|February|March|April|May|June|July|August|September|October|November|December) \d{4}\b",
+    r"\b311\b", r"\berm2-nwe9\b", r"\bcs9t-e3x8\b", r"\b5ijn-vbdv\b", r"Python 3\.11",
+    r"[Ww]ithin 5 \(or 14\) working days", r"[Ww]ithin (5|14) working days", r"\b14 working days\b", r"\b5 or fewer\b",
+    r"\bday [01]\b", r"\b[Tt]ook 1 working day\b", r"\balso 1\b", r"same day: 0\b",
+    r"\bat least 100 requests\b", r"\"180 \(120 Biz\) days\"", r"\"requires 365 days to respond\"", r"\b365-day limit\b",
+    r"\bfor every 100 requests\b",
+    r"(?m)^#+ \d+\. ", r"(?m)^\d+\. ", r"[Ss]ections? \d+( (to|and) \d+)?", r"第 ?\d+ ?步",
+]
+
+
+def read(name: str) -> list[dict[str, str]]:
+    with open(ROOT / name, encoding="utf-8", newline="") as f:
+        return list(csv.DictReader(f))
+
+
+def find(source: str, row: str, column: str) -> str:
+    """The value in a results file. row is written as 'topic=Street lights; kind=...'."""
+    if source.endswith(".json"):
+        return str(json.loads((ROOT / source).read_text(encoding="utf-8"))[row])
+    wanted = dict(part.strip().split("=", 1) for part in row.split(";")) if row else {}
+    rows = [r for r in read(source) if all(r[k] == v for k, v in wanted.items())]
+    if column == "number of rows":
+        return str(len(rows))
+    if column.startswith("sum of "):
+        return str(sum(int(r[column[7:]]) for r in rows))
+    if len(rows) != 1:
+        raise LookupError(f"{len(rows)} rows fit '{row}' in {source}")
+    return rows[0][column]
+
+
+def show(value: str, places: int) -> str:
+    """12345 -> 12,345 and 31.3 -> 31. Halves are rounded up."""
+    step = Decimal(1).scaleb(-places)
+    return f"{Decimal(value).quantize(step, ROUND_HALF_UP):,}"
+
+
+def topic_table() -> str:
+    waiting, limits = read("results/waiting_by_topic.csv"), {r["topic"]: r for r in read("results/limits_by_topic.csv")}
+    survey = {r["topic"]: r for r in read("results/survey_by_topic.csv")}
+    lines = ["| Topic | Requests | Closed within 5 working days | Closed within 14 working days | No closing date | "
+             "Closed in time, where a limit is published | Unhappy, of those who answered |",
+             "|---|---:|---:|---:|---:|---:|---:|"]
+    for r in sorted(waiting, key=lambda r: (r["topic"] != "All topics", float(r["share_within_5"]))):
+        t = r["topic"]
+        in_time, unhappy = limits[t]["share_in_time"], survey[t]["share_unhappy"]
+        cells = [t, show(r["requests"], 0), show(r["share_within_5"], 1) + "%", show(r["share_within_14"], 1) + "%",
+                 show(r["share_no_closing_date"], 1) + "%",
+                 show(in_time, 1) + "%" if in_time else "no published limit",
+                 show(unhappy, 1) + "%" if unhappy else "no answers"]
+        lines.append("| " + " | ".join(f"**{c}**" if t == "All topics" else c for c in cells) + " |")
+    return "\n".join(lines)
+
+
+def ways_table() -> str:
+    waiting, limits = read("results/other_ways_waiting.csv"), read("results/other_ways_limits.csv")
+    lines = ["| Rule | All topics, within 5 working days | Street lights, within 5 working days |", "|---|---:|---:|"]
+    for rule in sorted({r["rule"] for r in waiting}):
+        got = {r["topic"]: r["share_within_5"] for r in waiting if r["rule"] == rule}
+        lines.append(f"| {rule[2:].capitalize()} | {show(got['All topics'], 1)}% | {show(got['Street lights'], 1)}% |")
+    lines += ["", "| Rule | Judged | Closed in time |", "|---|---:|---:|"]
+    for r in limits:
+        if r["topic"] == "All topics":
+            lines.append(f"| {r['rule'][2:].capitalize()} | {show(r['judged'], 0)} | {show(r['share_in_time'], 1)}% |")
+    return "\n".join(lines)
+
+
+TABLES = {"topics": topic_table, "other ways": ways_table}
+
+
+def block(name: str) -> re.Pattern[str]:
+    return re.compile(rf"(<!-- table: {name} -->).*?(<!-- end -->)", re.S)
+
+
+def squeeze(text: str) -> str:
+    return re.sub(r"[ \t]*\n[ \t]*(?=[^\s#|*\-<\d])", " ", text)
+
+
+def problems(texts: dict[str, str], ties: list[dict[str, str]]) -> list[str]:
+    found = []
+    texts = dict(texts)
+    for file, text in texts.items():
+        for name, make in TABLES.items():
+            hit = block(name).search(text)
+            if hit and hit.group(0) != f"{hit.group(1)}\n{make()}\n{hit.group(2)}":
+                found.append(f"{file}: the table '{name}' is not the one in the results")
+            text = block(name).sub("", text)
+        if "<!-- table:" in text or "<!-- end" in text:
+            found.append(f"{file}: a table marker is broken or has an unknown name")
+        texts[file] = squeeze(text)
+    marks: dict[str, set[int]] = {f: set() for f in texts}
+    for tie in ties:
+        file, words = tie["file"], tie["words"]
+        inside = re.fullmatch(r"(.*)\[(.+?)\](.*)", words, re.S)
+        if not inside or file not in texts:
+            found.append(f"{file}: cannot read the entry '{words}'")
+            continue
+        before, number, after = inside.groups()
+        places = texts[file].count(before + number + after)
+        if places != 1:
+            found.append(f"{file}: '{before + number + after}' stands {places} times in the text")
+            continue
+        try:
+            right = show(find(tie["source"], tie["row"], tie["column"]), int(tie["places"]))
+        except (LookupError, ArithmeticError) as e:
+            found.append(f"{file}: '{words}': {e}")
+            continue
+        if number != right:
+            found.append(f"{file}: '{before + number + after}' should say {right}")
+        start = texts[file].index(before + number + after) + len(before)
+        marks[file].update(range(start, start + len(number)))
+    for file, text in texts.items():
+        text = "".join("\0" if i in marks[file] else c for i, c in enumerate(text))
+        for pattern in ALLOWED:
+            text = re.sub(pattern, "", text)
+        for line in text.splitlines():
+            line = re.sub(r"\]\([^)]*\)|`[^`]*`", "", line)
+            if re.search(r"\d", line):
+                found.append(f"{file}: a number without a source: {line.strip()[:110]}")
+    return found
+
+
+def main() -> int:
+    texts = {f: (ROOT / f).read_text(encoding="utf-8") for f in TEXTS}
+    if "--write" in sys.argv:
+        for file, text in texts.items():
+            new = text
+            for name, make in TABLES.items():
+                new = block(name).sub(lambda m: f"{m.group(1)}\n{make()}\n{m.group(2)}", new)
+            if new != text:
+                (ROOT / file).write_text(new, encoding="utf-8", newline="\n")
+                texts[file] = new
+                print("tables written:", file)
+    ties = read("docs/numbers.csv")
+    found = problems(texts, ties)
+    for f in found:
+        print(f)
+    print(f"{len(ties)} numbers tied to a results file, {len(found)} problems")
+    return 1 if found else 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
