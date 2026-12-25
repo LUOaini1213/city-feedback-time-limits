@@ -111,7 +111,7 @@ def write_results(con: duckdb.DuckDBPyConnection, results: Path = RESULTS, table
     tables = con.execute("SELECT table_name FROM duckdb_tables() WHERE table_name LIKE 'out\\_%' ESCAPE '\\' ORDER BY 1")
     for (table,) in tables.fetchall():
         write_table(con, table, results / f"{table[4:]}.csv")
-    numbers = {k: int(v) if float(v).is_integer() else v for k, v in con.execute("FROM summary").fetchall()}
+    numbers = {k: int(v) if v is not None and float(v).is_integer() else v for k, v in con.execute("FROM summary").fetchall()}
     last_day = con.execute("SELECT last_day FROM as_of").fetchone()[0]
     numbers["last_closing_day"] = last_day.isoformat()
     (results / "summary.json").write_text(json.dumps(numbers, indent=2) + "\n", encoding="utf-8", newline="\n")

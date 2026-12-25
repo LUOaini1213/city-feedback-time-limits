@@ -30,7 +30,7 @@ SELECT
     label(problem_details)    AS detail,
     label(additional_details) AS extra,
     -- two limits for one label: keep the longer one
-    max(CAST(regexp_extract(sla_days, '^\s*(\d+)\s+days?\s*$', 1) AS INTEGER)) AS limit_days,
+    max(TRY_CAST(regexp_extract(sla_days, '^\s*(\d+)\s+days?\s*$', 1) AS INTEGER)) AS limit_days,
     count(DISTINCT sla_days)  AS different_limits
 FROM raw_limits
 WHERE agency = 'Department of Transportation'

@@ -49,12 +49,12 @@ CREATE OR REPLACE VIEW by_month_in   AS SELECT *, strftime(opened, '%Y-%m') AS g
 CREATE OR REPLACE TABLE out_waiting_by_topic AS
 SELECT w.* EXCLUDE (grp), c.half_closed_in_days, c.nine_in_ten_closed_in_days,
        pct(w.requests, (SELECT sum(n) FROM cases)) AS share_of_requests
-FROM waiting('by_topic_in') w JOIN closed_after('by_topic_in') c USING (grp, topic)
+FROM waiting('by_topic_in') w LEFT JOIN closed_after('by_topic_in') c USING (grp, topic)
 ORDER BY topic = 'All topics' DESC, requests DESC;
 
 CREATE OR REPLACE TABLE out_waiting_by_topic_month AS
 SELECT w.grp AS month_opened, w.* EXCLUDE (grp), c.half_closed_in_days, c.nine_in_ten_closed_in_days
-FROM waiting('by_month_in') w JOIN closed_after('by_month_in') c USING (grp, topic)
+FROM waiting('by_month_in') w LEFT JOIN closed_after('by_month_in') c USING (grp, topic)
 ORDER BY topic = 'All topics' DESC, topic, month_opened;
 
 -- The same by the city's own problem and detail, from 100 counted requests upwards.
@@ -63,6 +63,6 @@ CREATE OR REPLACE VIEW by_detail_in AS SELECT * REPLACE (problem || ' / ' || det
 CREATE OR REPLACE TABLE out_waiting_by_detail AS
 SELECT w.grp AS topic, w.topic AS problem_and_detail, w.* EXCLUDE (grp, topic),
        c.half_closed_in_days, c.nine_in_ten_closed_in_days
-FROM waiting('by_detail_in') w JOIN closed_after('by_detail_in') c USING (grp, topic)
+FROM waiting('by_detail_in') w LEFT JOIN closed_after('by_detail_in') c USING (grp, topic)
 WHERE w.counted >= 100
 ORDER BY w.requests DESC, problem_and_detail;
