@@ -21,6 +21,7 @@ TEXTS = ["README.md", "docs/findings.md", "docs/method.md", "tableau/steps.md"]
 
 # Digits that are not results: dates, names, and the rules of the study.
 ALLOWED = [
+    r"\b18 August to 5 September 2025\b",
     r"\b\d{1,2} (January|February|March|April|May|June|July|August|September|October|November|December) \d{4}\b",
     r"\b(January|February|March|April|May|June|July|August|September|October|November|December) \d{4}\b",
     r"\b311\b", r"\berm2-nwe9\b", r"\bcs9t-e3x8\b", r"\b5ijn-vbdv\b", r"Python 3\.11",
@@ -29,6 +30,7 @@ ALLOWED = [
     r"\bat least 100 requests\b", r"\"180 \(120 Biz\) days\"", r"\"requires 365 days to respond\"", r"\b365-day limit\b",
     r"\bfor every 100 requests\b", r"\bper 100 requests\b",
     r"\b(10|30) calendar days\b", r"\bcut-off at 5 working days\b", r"\bfrom 2020 to 2025\b", r"\bfirst half of 2024\b", r"\(page 351\)",
+    r"\bleast 3 points apart\b",
     r"(?m)^#+ \d+\. ", r"(?m)^\d+\. ", r"[Ss]ections? \d+( (to|and) \d+)?", r"第 ?\d+ ?步",
 ]
 

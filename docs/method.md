@@ -1,7 +1,7 @@
 # Method
 
 The rules in sections 1 to 8 were written and committed before any share was calculated. Until then only the labels,
-the closing notes and their counts had been looked at. The explanations, the city's own times and sections 9 to 11 were added later.
+the closing notes and their counts had been looked at. The explanations, the city's own times and sections 9 to 12 were added later.
 
 ## 1. What is counted
 
@@ -182,3 +182,24 @@ months are in `results/street_lights_day_ten.csv`.
 - The tests use small made-up tables with answers worked out by hand. `scripts/plant_bugs.py` puts bugs into a copy of
   the code, one at a time, and the tests must catch each.
 - `scripts/check_numbers.py` ties every number in the text to a results file.
+
+## 12. Riders in Singapore and New York
+
+These rules were written and committed before the figures for both cities were put side by side for this page. They are
+not blind: a quick look at nine of the ten items had been made before. The item on the driver's help was added
+from the wording alone.
+
+- Two surveys are used: the Public Transport Customer Satisfaction Survey of Singapore's Public Transport Council, and the
+  monthly Pulse Survey of New York's Metropolitan Transportation Authority. Both ask about the last ride, one point at
+  a time, and publish the answers in the same four bands.
+- Items are matched by their words, not by their figures. The list is `reference/rider_items.csv`. New York's two
+  questions on safety ask how safe people felt, not how satisfied they were. They are shown apart and get no place
+  in the order.
+- "Satisfied" is the sum of the two upper bands.
+- Months: August and September 2025, because the Singapore survey ran from 18 August to 5 September 2025. The New York figure
+  is the plain average of the two months. Each month is also shown alone.
+- New York: all riders of the month. Rows for one time of day or one type of bus are not used.
+- The order is made inside each city, for bus and train apart. Two items are only called different if they are at
+  least 3 points apart, and in New York also in the same order in both months. The Singapore figures are rounded to whole
+  numbers, and no margin of error is published for either survey.
+- The Singapore figures stand in a picture in a PDF. They are read twice, and the two readings are compared.
