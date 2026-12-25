@@ -1,0 +1,31 @@
+name: checks
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - run: pip install -r requirements.txt
+      # None of these steps needs the raw data.
+      - name: Tests on small made-up tables
+        run: python -m pytest
+      - name: Every number in the text stands in a results file
+        run: python scripts/check_numbers.py
+      - name: The picture can be drawn from the results
+        run: python scripts/draw.py
+      - name: Planted bugs are caught
+        run: python scripts/plant_bugs.py 4
+      - name: No raw data in the repository
+        run: test -z "$(git ls-files data)"
