@@ -84,3 +84,42 @@ tableau/steps.md,期限内比例应是 [88.4]%,results/limits_by_topic.csv,topic
 tableau/steps.md,`Says the problem was fixed` 应是 [2.5]%,results/closing_notes.csv,state=timed; topic=Sidewalks and curbs; kind=Says the problem was fixed,share,1
 tableau/steps.md,"`Not fixed, please reopen` 应是 [1,468]",results/survey_reasons.csv,"topic=All topics; reason=Not fixed, please reopen",unhappy,0
 tableau/steps.md,street lights ([61]% of requests),results/who_is_asked.csv,"kinds=Not connected to the 311 system: street potholes, signals, street lights",share_of_requests,0
+docs/singapore.md,resolves more than [60]% of feedback,results/singapore_feedback.csv,what=Feedback resolved within 5 working days,number,0
+docs/singapore.md,closes more than [93]% within,results/singapore_feedback.csv,what=All feedback closed within 14 working days,number,0
+docs/singapore.md,transport department closed [67.4]% and,results/waiting_by_topic.csv,topic=All topics,share_within_5,1
+docs/singapore.md,% and [86.6]%.,results/waiting_by_topic.csv,topic=All topics,share_within_14,1
+docs/singapore.md,But only [25.1]% of the riders,results/new_york_wishes.csv,ride=Train; wish=Cleaner Stations,share,1
+docs/singapore.md,"to improve, and [41.1]% choose",results/new_york_wishes.csv,ride=Train; wish=More Reliable Service,share,1
+docs/singapore.md,"descriptions of all [5,627] datasets",results/singapore_feedback.csv,kind=Catalogue,number,0
+docs/singapore.md,expected to reply within [15] working days,results/singapore_feedback.csv,kind=Promise; agency=All government agencies,number,0
+docs/singapore.md,HDB aims at [14] working days,results/singapore_feedback.csv,kind=Promise; agency=HDB (public housing),number,0
+docs/singapore.md,NEA and PUB at [15] (,results/singapore_feedback.csv,kind=Promise; agency=NEA (environment),number,0
+docs/singapore.md,only [23]% of the closing notes,results/closing_notes.csv,state=timed; topic=All topics; kind=Says the problem was fixed,share,0
+docs/singapore.md,at least [14] points higher,results/rider_pairs.csv,ride=Bus; first_item=Crowding; second_item=Travel time,singapore_difference,0
+docs/singapore.md,and [12.4] points in New York,results/rider_pairs.csv,ride=Bus; first_item=Crowding; second_item=Clean vehicle,new_york_difference,1
+docs/singapore.md,They are [19] points below waiting,results/rider_pairs.csv,ride=Train; first_item=Crowding; second_item=Waiting time,singapore_difference,0
+docs/singapore.md,the two are only [2.0] points apart,results/rider_pairs.csv,ride=Train; first_item=Crowding; second_item=Waiting time,new_york_difference,1
+docs/singapore.md,In Singapore only [3] points lie,results/rider_pairs.csv,ride=Train; first_item=Travel time; second_item=Clean vehicle,singapore_difference,0
+docs/singapore.md,"level, from [68.7]% to",results/riders.csv,ride=Train; item=Crowding,new_york,1
+docs/singapore.md,% to [71.1]%. In,results/riders.csv,ride=Train; item=Clean vehicle,new_york,1
+docs/singapore.md,three go from [68]% to,results/riders.csv,ride=Train; item=Crowding,singapore,0
+docs/singapore.md,% to [94]%.,results/riders.csv,ride=Train; item=Clean vehicle,singapore,0
+docs/singapore.md,**Trains.** [41.1]% choose,results/new_york_wishes.csv,ride=Train; wish=More Reliable Service,share,1
+docs/singapore.md,"come fifth, with [25.1]%",results/new_york_wishes.csv,ride=Train; wish=Cleaner Stations,share,1
+docs/singapore.md,**Buses.** [48.3]% choose,results/new_york_wishes.csv,ride=Bus; wish=Wait Times,share,1
+docs/singapore.md,courtesy of other riders ([77]%),results/singapore_least_happy.csv,ride=Train; item=Courtesy of other riders,satisfied,0
+docs/singapore.md,air conditioning ([80]%),results/singapore_least_happy.csv,ride=Train; item=Air conditioning,satisfied,0
+docs/singapore.md,comfort of the station ([82]%),results/singapore_least_happy.csv,ride=Train; item=Comfort of the station,satisfied,0
+docs/singapore.md,no score for courtesy ([82]%),results/singapore_least_happy.csv,ride=Bus; item=Courtesy of other riders,satisfied,0
+docs/singapore.md,buses on time ([84]%),results/singapore_least_happy.csv,ride=Bus; item=Bus on time,satisfied,0
+docs/singapore.md,[77.2]% felt safe on trains,results/riders.csv,ride=Train; item=Safety on the train,new_york,1
+docs/singapore.md,trains and [75.1]% in stations,results/riders.csv,ride=Train; item=Safety in the station,new_york,1
+docs/singapore.md,"In Singapore, [96]% and",results/riders.csv,ride=Train; item=Safety on the train,singapore,0
+docs/singapore.md,% and [97]% were satisfied,results/riders.csv,ride=Train; item=Safety in the station,singapore,0
+docs/singapore.md,"asked [5,505] people",results/singapore_feedback.csv,kind=Survey,number,0
+docs/singapore.md,"It had [2,136] to",results/rider_answers.csv,ride=Bus; month=2025-09,answers,0
+docs/singapore.md,"to [2,470] answers for",results/rider_answers.csv,ride=Train; month=2025-08,answers,0
+docs/singapore.md,share by about [2] points,results/rider_answers.csv,ride=Bus; month=2025-08,points_by_chance,0
+docs/singapore.md,in all [19] months,results/new_york_all_months.csv,ride=Train; less_happy=Clean station; happier=Crowding,months_in_this_order,0
+docs/singapore.md,crowding in only [9] of these months,results/new_york_all_months.csv,ride=Train; less_happy=Clean station; happier=Crowding,months_3_points_apart,0
+docs/method.md,in all [19] published months,results/new_york_all_months.csv,ride=Train; less_happy=Clean station; happier=Crowding,months,0

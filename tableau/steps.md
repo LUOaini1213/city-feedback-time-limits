@@ -16,4 +16,5 @@
 10. 第四张图「为什么不满意」：新建一页，双击 `Total`、`Result`、`Part`，把 `Result` 放在 Rows。`Part` 拖到 Filters，只勾 `4 Why unhappy`，再点排序按钮从大到小排。最长的一条 `Not fixed, please reopen` 应是 1,468。
 11. 新建 Dashboard，依次双击四张图放进去。标题写 Where city requests wait, and why people stay unhappy。
 12. 在底部加一个 Text，写上：Source: NYC Open Data, fetched 25 December 2026. Closed does not mean fixed. The survey does not cover street potholes, signals or street lights (61% of requests).
-13. 点右上角的 Publish。注意：发布后任何人都能看到，先把四张图的数字再对一遍。
+13. 新加坡那部分不放进这个数据文件：新加坡公共交通理事会的网页只允许为研究和评论作合理引用，不能把它的数字当数据再发布，而发布后的看板任何人都能下载数据。所以只加一个链接：在看板里再加一个 Text，写上 Why New York, and what riders in Singapore and New York are least happy with，后面贴上仓库里 `docs/singapore.md` 的网址。不要上传 `docs/riders.png`，也不要手工把新加坡的数字敲进看板。
+14. 点右上角的 Publish。注意：发布后任何人都能看到，先把四张图的数字再对一遍。

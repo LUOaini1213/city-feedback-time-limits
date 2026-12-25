@@ -1,7 +1,7 @@
 # Method
 
 The rules in sections 1 to 8 were written and committed before any share was calculated. Until then only the labels,
-the closing notes and their counts had been looked at. The explanations, the city's own times and sections 9 to 11 were added later.
+the closing notes and their counts had been looked at. The explanations, the city's own times and sections 9 to 12 were added later.
 
 ## 1. What is counted
 
@@ -182,3 +182,42 @@ months are in `results/street_lights_day_ten.csv`.
 - The tests use small made-up tables with answers worked out by hand. `scripts/plant_bugs.py` puts bugs into a copy of
   the code, one at a time, and the tests must catch each.
 - `scripts/check_numbers.py` ties every number in the text to a results file.
+
+## 12. Riders in Singapore and New York
+
+These rules were written and committed before the figures for both cities were put side by side for this page. They are
+not blind: a quick look at nine of the ten items had been made before. The item on the driver's help was added
+from the wording alone.
+
+- Two surveys are used: the Public Transport Customer Satisfaction Survey of Singapore's Public Transport Council, and the
+  monthly Pulse Survey of New York's Metropolitan Transportation Authority. Both ask about the last ride, one point at
+  a time, and publish the answers in the same four bands.
+- Items are matched by their words, not by their figures. The list is `reference/rider_items.csv`. New York's two
+  questions on safety ask how safe people felt, not how satisfied they were. They are shown apart and get no place
+  in the order.
+- "Satisfied" is the sum of the two upper bands.
+- Months: August and September 2025, because the Singapore survey ran from 18 August to 5 September 2025. The New York figure
+  is the plain average of the two months. Each month is also shown alone.
+- New York: all riders of the month. Rows for one time of day or one type of bus are not used.
+- The order is made inside each city, for bus and train apart. Two items are only called different if they are at
+  least 3 points apart, and in New York also in the same order in both months. The Singapore figures are rounded to whole
+  numbers, and no margin of error is published for either survey.
+- The Singapore figures stand in a picture in a PDF. They are read twice, and the two readings are compared.
+
+What was done after that, without changing the rules or the list of items:
+
+- All rows of the two pictures were read twice, the second time from cut-out numbers in reverse order. No figure
+  differed. Later the figures used here were compared with the picture once more, and with the sum of the two upper
+  bands in it. They fit within one point, which is rounding. All readings were made by an AI assistant. As a third check, the length of each bar was measured in the picture. It fits every time, within 3 points.
+- `reference/singapore_riders.csv` holds only the figures that the page uses. `run.py` stops if the two readings differ or if a
+  bar does not fit.
+- The words of two Singapore items were completed: the question on clean trains names the seats, the one on clean
+  stations the toilets. Both items stay in the list.
+- The order in New York was also looked at in all 19 published months, from January 2025 to November 2026. There are no
+  figures for April and October. The result is in `results/new_york_all_months.csv`.
+- New York's survey has a second question: what needs to improve, with up to three answers from a list. It is not used
+  for the comparison, because the Singapore fact sheet has nothing like it. It shows that the item with the lowest score
+  is not the one that most riders want improved. The figure is again the plain average of August and September 2025
+  (`results/new_york_wishes.csv`).
+- The single figures on feedback are in `reference/singapore_feedback.csv`, each with its page, date and address. A New York
+  figure stands beside one only if both count the same thing within the same number of working days.

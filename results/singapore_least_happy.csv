@@ -1,0 +1,10 @@
+ride,place_from_below,item,satisfied,asked_in_new_york
+Bus,1,Waiting time,77,yes
+Bus,2,Crowding,78,yes
+Bus,3,Courtesy of other riders,82,no
+Bus,4,Bus on time,84,no
+Train,1,Crowding,68,yes
+Train,2,Courtesy of other riders,77,no
+Train,3,Air conditioning,80,no
+Train,4,Comfort of the station,82,no
+Train,5,Waiting time,87,yes

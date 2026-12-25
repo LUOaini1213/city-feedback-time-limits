@@ -1,0 +1,13 @@
+ride,item,use,singapore,new_york,gap,new_york_august,new_york_september,gap_august,gap_september,place_singapore,place_new_york
+Bus,Waiting time,match,77,54.0,23.0,55.9,52.0,21.1,25.0,1,1
+Bus,Crowding,match,78,57.2,20.8,61.8,52.5,16.2,25.5,2,2
+Bus,Travel time,match,92,72.0,20.0,74.1,69.9,17.9,22.1,3,5
+Bus,Clean vehicle,match,95,69.5,25.5,71.0,68.0,24.0,27.0,4,3
+Bus,Driver's help,match,96,71.5,24.5,71.8,71.2,24.2,24.8,5,4
+Train,Crowding,match,68,68.7,-0.7,69.9,67.4,-1.9,0.6,1,2
+Train,Waiting time,match,87,70.6,16.4,70.2,71.0,16.8,16.0,2,3
+Train,Travel time,match,91,79.1,11.9,78.7,79.5,12.3,11.5,3,5
+Train,Clean station,match,92,64.8,27.2,65.9,63.6,26.1,28.4,4,1
+Train,Clean vehicle,match,94,71.1,22.9,71.7,70.4,22.3,23.6,5,4
+Train,Safety on the train,apart,96,77.2,18.8,76.7,77.8,19.3,18.2,,
+Train,Safety in the station,apart,97,75.1,21.9,75.3,74.8,21.7,22.2,,

@@ -1,4 +1,5 @@
-"""Fetch the data from NYC Open Data into data/raw. The queries ask for counts, not for single requests.
+"""Fetch the data from the open data sites of New York City and New York State into data/raw.
+The queries ask for counts, not for single requests.
 
     python scripts/fetch.py
 
@@ -13,6 +14,7 @@ from pathlib import Path
 
 RAW = Path(__file__).resolve().parents[1] / "data" / "raw"
 BASE = "https://data.cityofnewyork.us/resource/{}.csv?"
+STATE_BASE = "https://data.ny.gov/resource/{}.csv?"
 MONTHS = [f"{y}-{m:02d}" for y, m in [(2025, m) for m in range(7, 13)] + [(2026, m) for m in range(1, 7)]]
 
 CLOCK = "case(closed_date=created_date,'same second',closed_date<created_date,'before',true,'normal')"
@@ -71,14 +73,17 @@ LIGHTS_QUERY = {
     "$limit": "5000",
 }
 
+# What bus and train riders say each month: shares only, for docs/singapore.md.
+PULSE_QUERY = {"$order": ":id", "$limit": "50000"}
+
 
 def next_month(month: str) -> str:
     y, m = map(int, month.split("-"))
     return f"{y + m // 12}-{m % 12 + 1:02d}"
 
 
-def get(dataset: str, query: dict[str, str]) -> bytes:
-    url = BASE.format(dataset) + urllib.parse.urlencode(query)
+def get(dataset: str, query: dict[str, str], base: str = BASE) -> bytes:
+    url = base.format(dataset) + urllib.parse.urlencode(query)
     with urllib.request.urlopen(url, timeout=180) as reply:
         return reply.read()
 
@@ -95,6 +100,7 @@ def main() -> None:
     (RAW / "survey_notes.csv").write_bytes(get("5ijn-vbdv", SURVEY_NOTES_QUERY))
     (RAW / "march_by_year.csv").write_bytes(get("erm2-nwe9", MARCH_QUERY))
     (RAW / "light_closings.csv").write_bytes(get("erm2-nwe9", LIGHTS_QUERY))
+    (RAW / "mta_pulse.csv").write_bytes(get("5754-yujh", PULSE_QUERY, STATE_BASE))
     (RAW / "fetched.txt").write_text(time.strftime("%Y-%m-%d\n"), encoding="utf-8")
 
 
