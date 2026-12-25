@@ -37,6 +37,7 @@ BUGS = [
     ("the survey ends a month late", CLEAN, "AND DATE '2026-06-01'", "AND DATE '2026-07-01'"),
     ("survey answers on other departments are used", CLEAN, "WHERE s.agency = 'DOT'\n  AND", "WHERE"),
     ("only 'Strongly Disagree' counts as unhappy", CLEAN, "s.overall_satisfaction IN ('Disagree', 'Strongly Disagree') AS unhappy", "s.overall_satisfaction IN ('Strongly Disagree') AS unhappy"),
+    ("answers about kinds that nobody requested are used", CLEAN, "\nWHERE label(problem) IN (SELECT label(problem) FROM cases);", ";"),
     ("the extra detail is not compared", MATCH, "AND m.detail = label(k.detail) AND m.extra = label(k.extra)", "AND m.detail = label(k.detail)"),
     ("look-alike labels are matched in the main figures", MATCH, "    m.limit_days,\n", "    coalesce(m.limit_days, lm.limit_days) AS limit_days,\n"),
     ("limits are read as working days", MATCH, "WHEN d.days <= k.limit_days ", "WHEN d.working_days <= k.limit_days "),

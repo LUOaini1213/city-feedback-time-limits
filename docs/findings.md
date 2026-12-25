@@ -18,8 +18,8 @@ For the head of a public feedback team. New York City's Department of Transporta
 
 ## What unhappy people say
 
-- Unhappy answers: 54% for sidewalks and curbs, 53% for roads.
-- The main reason is the same in every topic with answers: the problem was not fixed (69% of unhappy people). Another 11% complain about updates that are missing or unclear. Only 1.3% say the problem was fixed but too slowly.
+- Unhappy answers: 53.5% for sidewalks and curbs, 53.1% for roads.
+- The main reason is the same in every topic with answers: the problem was not fixed (69.5% of unhappy people). Another 11% complain about updates that are missing or unclear. Only 1.2% say the problem was fixed but too slowly.
 - Closing notes explain part of this. For sidewalks and curbs, 2.5% say the problem was fixed. For 61% the case was passed on, or the work is still to come. This is partly the law: the closing notes say that the owner of the property must repair the sidewalk next to it.
 
 ## Three things to do
@@ -34,5 +34,5 @@ For the head of a public feedback team. New York City's Department of Transporta
 ## How far to trust this
 
 - "Closed" is a date in the city's records, not a repair.
-- The survey is small: 2.4 answers for every 100 requests, only from people who chose to answer.
+- The survey is small: 2.3 answers for every 100 requests, only from people who chose to answer.
 - The city's table of limits was last changed in March 2024. A limit can mean the first action, not the end of the work.

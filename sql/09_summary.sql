@@ -27,6 +27,8 @@ UNION ALL SELECT 'unhappy_not_fixed_share', (SELECT pct(sum(unhappy) FILTER (rea
 UNION ALL SELECT 'unhappy_updates_share', (SELECT pct(sum(unhappy) FILTER (reason IN ('Updates unclear or wrong', 'Too few updates')), sum(unhappy)) FROM s)
 UNION ALL SELECT 'unhappy_fixed_but_slow_share', (SELECT pct(sum(unhappy) FILTER (reason = 'Fixed, but too slow'), sum(unhappy)) FROM s)
 UNION ALL SELECT 'unhappy_fixed_but_slow', (SELECT sum(unhappy) FILTER (reason = 'Fixed, but too slow') FROM s)
+UNION ALL SELECT 'survey_answers_left_out', (SELECT sum(n) FROM survey_read) - (SELECT sum(n) FROM survey)
+UNION ALL SELECT 'share_unhappy_if_none_left_out', (SELECT pct(sum(n) FILTER (unhappy), sum(n)) FROM survey_read)
 UNION ALL SELECT 'time_limits_in_table', (SELECT count(*) FROM limits);
 
 -- One tidy table of totals for a dashboard page.

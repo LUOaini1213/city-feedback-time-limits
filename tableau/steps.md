@@ -12,7 +12,7 @@
 6. 点 `Total` 药丸右边的小箭头，选 Quick Table Calculation，再选 Percent of Total；再点一次小箭头，选 Compute Using，再选 `Result`。每一条就都是百分之百。
 7. 对一下数：鼠标放在 Street lights 的 `1 Closed within 5 working days` 上，应显示 31.3%。对不上就回到上面两步检查筛选。
 8. 在 Sheet 标签上点右键，选 Duplicate，得到第二张图「有没有按时」：`Part` 改成只勾 `2 Time limit`，`Result` 只留 `1 In time` 和 `2 Late`。Road condition 的按时比例应是 88.4%。
-9. 第三张图「为什么不满意」：新建一页，双击 `Total`、`Result`、`Part`，把 `Result` 放在 Rows。`Part` 拖到 Filters，只勾 `4 Why unhappy`，再点排序按钮从大到小排。最长的一条 `Not fixed, please reopen` 应是 1,470。
+9. 第三张图「为什么不满意」：新建一页，双击 `Total`、`Result`、`Part`，把 `Result` 放在 Rows。`Part` 拖到 Filters，只勾 `4 Why unhappy`，再点排序按钮从大到小排。最长的一条 `Not fixed, please reopen` 应是 1,468。
 10. 新建 Dashboard，依次双击三张图放进去。标题写 Where city requests wait, and why people stay unhappy。
 11. 在底部加一个 Text，写上：Source: NYC Open Data, fetched 25 December 2026. Closed does not mean fixed.
 12. 点右上角的 Publish。注意：发布后任何人都能看到，先把三张图的数字再对一遍。

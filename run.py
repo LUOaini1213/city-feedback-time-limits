@@ -58,12 +58,12 @@ CHECKS = {
     "unknown word in the clock column":
         "SELECT DISTINCT clock FROM raw_cases WHERE clock NOT IN ('normal', 'same second', 'before')",
     "a problem name is missing in reference/topics.csv":
-        "SELECT problem FROM cases WHERE topic IS NULL UNION SELECT problem FROM survey WHERE topic IS NULL "
+        "SELECT problem FROM cases WHERE topic IS NULL UNION SELECT problem FROM survey_read WHERE topic IS NULL "
         "UNION SELECT note FROM notes WHERE topic IS NULL",
     "a reason is missing in reference/reasons.csv":
-        "SELECT answer FROM survey WHERE unhappy AND reason IS NULL",
+        "SELECT answer FROM survey_read WHERE unhappy AND reason IS NULL",
     "unknown survey answer":
-        "SELECT answer FROM survey WHERE answer IS NULL OR answer NOT IN "
+        "SELECT answer FROM survey_read WHERE answer IS NULL OR answer NOT IN "
         "('Strongly Disagree', 'Disagree', 'Neutral', 'Agree', 'Strongly Agree')",
     "a time limit is not a number of days":
         "SELECT problem FROM limits WHERE limit_days IS NULL",

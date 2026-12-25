@@ -37,7 +37,8 @@ passed on or that work is still to come.
 ## 3. Which measure of waiting is right
 
 The main measure is: **of all requests opened, the share closed within 5 (or 14) working days.**
-Requests without a closing date stay in the total and count as not closed.
+Requests without a closing date stay in the total and count as not closed. The two groups that are shown apart
+are not in the total.
 
 The average time of closed requests is the wrong measure. It leaves out the requests that are still waiting,
 and those are the longest ones. The share is safe here because every request was followed for at least 176 days,
@@ -89,6 +90,8 @@ list stops the run.
 - Unhappy means "Disagree" or "Strongly Disagree" with "Overall, I am satisfied with the way my Service Request was
   handled."
 - Only unhappy people are asked for a reason, and they choose one from a list.
+- Added after the main figures: 285 answers about ordering printed leaflets are left out, because there is no such
+  request among the requests. These people were mostly happy. With them, 48.7% would be unhappy instead of 50.8%.
 
 ## 8. Closing notes
 

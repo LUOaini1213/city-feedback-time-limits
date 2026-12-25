@@ -36,7 +36,7 @@ FROM raw_limits
 WHERE agency = 'Department of Transportation'
 GROUP BY ALL;
 
-CREATE OR REPLACE TABLE survey AS
+CREATE OR REPLACE TABLE survey_read AS
 SELECT
     make_date(CAST(s.year AS INTEGER), CAST(s.month AS INTEGER), 1) AS answer_month,
     trim(s.complaint_type)     AS problem,
@@ -55,3 +55,8 @@ LEFT JOIN raw_reasons r ON r.reason = trim(s.dissatisfaction_reason)
 WHERE s.agency = 'DOT'
   AND make_date(CAST(s.year AS INTEGER), CAST(s.month AS INTEGER), 1)
       BETWEEN DATE '2025-07-01' AND DATE '2026-06-01';
+
+-- Leave out answers about a kind of request that is not among the requests (orders for printed leaflets).
+CREATE OR REPLACE TABLE survey AS
+SELECT * FROM survey_read
+WHERE label(problem) IN (SELECT label(problem) FROM cases);

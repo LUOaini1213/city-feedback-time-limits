@@ -30,6 +30,16 @@ def test_unhappy_means_disagree_or_strongly_disagree():
     assert s["answers_per_100_requests"] == 20.0
 
 
+def test_answers_about_a_kind_that_nobody_requested_are_left_out():
+    leaflet = ("DOT Literature Request", "N/A", "N/A")
+    con = study(BASE, survey=[answer(leaflet, 2025, 9, "Agree", n=6), answer(CAVE_IN, 2025, 9, "Agree", n=1),
+                              answer(CAVE_IN, 2025, 9, "Disagree", NOT_FIXED, n=3)])
+    s = one(con, "FROM out_survey_by_topic WHERE topic = 'All topics'")
+    assert (s["answers"], s["share_unhappy"]) == (4, 75.0)
+    summary = dict(con.execute("FROM summary").fetchall())
+    assert (summary["survey_answers_left_out"], summary["share_unhappy_if_none_left_out"]) == (6, 30.0)
+
+
 def test_a_topic_without_answers_is_shown_with_zero():
     con = study(BASE, survey=[answer(CAVE_IN, 2025, 9, "Agree")])
     s = one(con, "FROM out_survey_by_topic WHERE topic = 'Street lights'")

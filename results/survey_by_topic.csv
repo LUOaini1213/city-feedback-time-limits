@@ -1,8 +1,8 @@
 topic,answers,unhappy,neutral,happy,share_unhappy,requests_opened,answers_per_100_requests
-All topics,6295,3065,393,2837,48.7,264573,2.4
+All topics,6010,3055,383,2572,50.8,264573,2.3
 Road condition,2688,1427,185,1076,53.1,114999,2.3
 Sidewalks and curbs,1804,966,125,713,53.5,34774,5.2
-Others,1657,622,72,963,37.5,21798,7.6
+Others,1372,612,62,698,44.6,21798,6.3
 Bus shelters,146,50,11,85,34.2,2287,6.4
 Street lights,0,0,0,0,,35903,0.0
 Traffic signals,0,0,0,0,,54812,0.0

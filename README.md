@@ -6,7 +6,7 @@
 
 1. **Street lights wait longest.** Only 31% of street light requests were closed within 5 working days. For all topics together it was 67%. Potholes have a different problem. Leaving out instant repeats, 13% of pothole reports still have no closing date, at least 176 days after they were opened.
 2. **"Closed" often does not say "fixed".** Only 23% of closing notes say the problem was fixed. Another 35% only point to a website. For signals and street lights, almost every note does that.
-3. **Unhappy people say "not fixed", not "too slow".** In the city's survey about this department, 49% of the answers were unhappy. Of these, 69% say the problem was not fixed. Only 1.3% say it was fixed but took too long.
+3. **Unhappy people say "not fixed", not "too slow".** In the city's survey about this department, 51% of the answers were unhappy. Of these, 69.5% say the problem was not fixed. Only 1.2% say it was fixed but took too long.
 
 ![Share of requests closed within 5 working days, by topic, next to the share of closing notes that say the problem was fixed](docs/waiting_and_fixed.png)
 
@@ -14,7 +14,7 @@
 
 - **If the problem was really fixed.** The closing date is the day the department closed the request. It is not the day of the repair.
 - **What people think about signals and street lights.** They are 34% of all requests, and the survey has no answer about them.
-- **If the people who answered are typical.** There were 6,295 answers. The survey is made for closed requests, so people who are still waiting are probably not asked. The list of reasons has no "still waiting" either. So "too slow" may be too low.
+- **If the people who answered are typical.** There were 6,010 answers. The survey is made for closed requests, so people who are still waiting are probably not asked. The list of reasons has no "still waiting" either. So "too slow" may be too low.
 
 The page for a reader in a hurry, with three things to do: **[docs/findings.md](docs/findings.md)**. The rules: [docs/method.md](docs/method.md).
 
@@ -25,11 +25,11 @@ Requests opened from July 2025 to June 2026. Survey answers given in the same mo
 <!-- table: topics -->
 | Topic | Requests | Closed within 5 working days | Closed within 14 working days | No closing date | Closed in time, where a limit is published | Unhappy, of those who answered |
 |---|---:|---:|---:|---:|---:|---:|
-| **All topics** | **264,573** | **67.4%** | **86.6%** | **4.1%** | **88.5%** | **48.7%** |
+| **All topics** | **264,573** | **67.4%** | **86.6%** | **4.1%** | **88.5%** | **50.8%** |
 | Street lights | 35,903 | 31.3% | 76.3% | 6.0% | no published limit | no answers |
 | Sidewalks and curbs | 34,774 | 45.1% | 83.4% | 0.3% | 91.5% | 53.5% |
 | Bus shelters | 2,287 | 64.8% | 95.6% | 0.0% | 88.4% | 34.2% |
-| Others | 21,798 | 65.2% | 85.3% | 0.7% | 83.1% | 37.5% |
+| Others | 21,798 | 65.2% | 85.3% | 0.7% | 83.1% | 44.6% |
 | Road condition | 114,999 | 75.3% | 86.7% | 7.3% | 88.4% | 53.1% |
 | Traffic signals | 54,812 | 94.0% | 96.0% | 0.4% | no published limit | no answers |
 <!-- end -->

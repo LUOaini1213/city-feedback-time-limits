@@ -11,7 +11,7 @@ spec.loader.exec_module(check)
 
 @pytest.fixture()
 def results(tmp_path, monkeypatch):
-    (tmp_path / "r.csv").write_text("topic,share,n\nLights,31.5,12345\nRoads,2.4,7\nRoads,9,8\n", encoding="utf-8")
+    (tmp_path / "r.csv").write_text("topic,share,n\nLights,31.6,12345\nRoads,2.4,7\nRoads,9,8\nSigns,69.5,1\n", encoding="utf-8")
     monkeypatch.setattr(check, "ROOT", tmp_path)
 
 
@@ -32,6 +32,12 @@ def test_a_right_number_passes(results):
 
 def test_a_wrong_number_is_found(results):
     assert "should say 32" in ask("Only 31% were closed.", tie("Only [31]% were"))[0]
+
+
+def test_a_share_is_not_rounded_twice(results):
+    # 69.46 was stored as 69.5; writing 70 would be wrong
+    assert "already rounded" in ask("In all 70% said so.", tie("all [70]% said", row="topic=Signs"))[0]
+    assert ask("In all 69.5% said so.", tie("all [69.5]% said", row="topic=Signs", places="1")) == []
 
 
 def test_a_number_without_a_source_is_found(results):

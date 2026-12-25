@@ -6,11 +6,11 @@ README.md,[13]% of pothole reports,results/summary.json,potholes_no_closing_date
 README.md,at least [176] days after,results/summary.json,shortest_follow_up_days,,0
 README.md,Only [23]% of closing notes,results/closing_notes.csv,state=timed; topic=All topics; kind=Says the problem was fixed,share,0
 README.md,Another [35]% only point to a website,results/closing_notes.csv,state=timed; topic=All topics; kind=Only points to a website,share,0
-README.md,[49]% of the answers were unhappy,results/survey_by_topic.csv,topic=All topics,share_unhappy,0
-README.md,"Of these, [69]% say the problem was not fixed",results/summary.json,unhappy_not_fixed_share,,0
-README.md,Only [1.3]% say it was fixed but took too long,results/summary.json,unhappy_fixed_but_slow_share,,1
+README.md,[51]% of the answers were unhappy,results/survey_by_topic.csv,topic=All topics,share_unhappy,0
+README.md,"Of these, [69.5]% say the problem was not fixed",results/summary.json,unhappy_not_fixed_share,,1
+README.md,Only [1.2]% say it was fixed but took too long,results/summary.json,unhappy_fixed_but_slow_share,,1
 README.md,They are [34]% of all requests,results/summary.json,lights_and_signals_share,,0
-README.md,"There were [6,295] answers",results/survey_by_topic.csv,topic=All topics,answers,0
+README.md,"There were [6,010] answers",results/survey_by_topic.csv,topic=All topics,answers,0
 README.md,"[21,736] requests closed in the same second",results/summary.json,same_second,,0
 README.md,[529] with a closing time before,results/summary.json,closed_before_opened,,0
 README.md,"Most of the first group ([15,361])",results/summary.json,same_second_repeat_notes,,0
@@ -34,17 +34,17 @@ docs/findings.md,"[1,281] late",results/limits_by_kind.csv,detail=Plate Conditio
 docs/findings.md,and only [52]% in time,results/limits_by_kind.csv,detail=Plate Condition - Noisy,share_in_time,0
 docs/findings.md,[445] late,results/limits_by_kind.csv,detail=Sidewalk Collapsed,late,0
 docs/findings.md,and only [38]% in time,results/limits_by_kind.csv,detail=Sidewalk Collapsed,share_in_time,0
-docs/findings.md,[54]% for sidewalks and curbs,results/survey_by_topic.csv,topic=Sidewalks and curbs,share_unhappy,0
-docs/findings.md,[53]% for roads,results/survey_by_topic.csv,topic=Road condition,share_unhappy,0
-docs/findings.md,not fixed ([69]% of unhappy people),results/summary.json,unhappy_not_fixed_share,,0
+docs/findings.md,[53.5]% for sidewalks and curbs,results/survey_by_topic.csv,topic=Sidewalks and curbs,share_unhappy,1
+docs/findings.md,[53.1]% for roads,results/survey_by_topic.csv,topic=Road condition,share_unhappy,1
+docs/findings.md,not fixed ([69.5]% of unhappy people),results/summary.json,unhappy_not_fixed_share,,1
 docs/findings.md,Another [11]% complain about updates,results/summary.json,unhappy_updates_share,,0
-docs/findings.md,Only [1.3]% say the problem was fixed but too slowly,results/summary.json,unhappy_fixed_but_slow_share,,1
+docs/findings.md,Only [1.2]% say the problem was fixed but too slowly,results/summary.json,unhappy_fixed_but_slow_share,,1
 docs/findings.md,"For sidewalks and curbs, [2.5]% say the problem was fixed",results/closing_notes.csv,state=timed; topic=Sidewalks and curbs; kind=Says the problem was fixed,share,1
 docs/findings.md,For [61]% the case was passed on,results/closing_notes.csv,"state=timed; topic=Sidewalks and curbs; kind=Passed on, or work still to come",share,0
 docs/findings.md,"Go through the [6,882] pothole reports",results/summary.json,potholes_no_closing_date,,0
 docs/findings.md,[72]% of the last notes,results/summary.json,road_open_passed_on_share,,0
 docs/findings.md,"[91.5]% closed in time, few fixed",results/limits_by_topic.csv,topic=Sidewalks and curbs,share_in_time,1
-docs/findings.md,[2.4] answers for every 100 requests,results/survey_by_topic.csv,topic=All topics,answers_per_100_requests,1
+docs/findings.md,[2.3] answers for every 100 requests,results/survey_by_topic.csv,topic=All topics,answers_per_100_requests,1
 docs/method.md,"There are [3,301] requests with a closing date",results/summary.json,closing_date_but_status_not_closed,,0
 docs/method.md,"followed for at least [176] days",results/summary.json,shortest_follow_up_days,,0
 docs/method.md,"[60] kinds of request were drawn",results/match_sample.csv,,number of rows,0
@@ -56,4 +56,7 @@ docs/method.md,"[19] were right",reference/match_sample_checked.csv,limit_days=;
 docs/method.md,"and [1] was a look-alike",reference/match_sample_checked.csv,verdict=look-alike,number of rows,0
 tableau/steps.md,应显示 [31.3]%,results/waiting_by_topic.csv,topic=Street lights,share_within_5,1
 tableau/steps.md,Road condition 的按时比例应是 [88.4]%,results/limits_by_topic.csv,topic=Road condition,share_in_time,1
-tableau/steps.md,"`Not fixed, please reopen` 应是 [1,470]",results/survey_reasons.csv,"topic=All topics; reason=Not fixed, please reopen",unhappy,0
+tableau/steps.md,"`Not fixed, please reopen` 应是 [1,468]",results/survey_reasons.csv,"topic=All topics; reason=Not fixed, please reopen",unhappy,0
+docs/method.md,[285] answers about ordering printed leaflets,results/summary.json,survey_answers_left_out,,0
+docs/method.md,"With them, [48.7]% would be unhappy",results/summary.json,share_unhappy_if_none_left_out,,1
+docs/method.md,unhappy instead of [50.8]%,results/survey_by_topic.csv,topic=All topics,share_unhappy,1

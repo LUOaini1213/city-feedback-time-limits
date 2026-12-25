@@ -509,7 +509,7 @@ part,month,topic,result,total
 4 Why unhappy,2025-07-01,Others,"Fixed, but too slow",1
 4 Why unhappy,2025-07-01,Others,Not fixed,10
 4 Why unhappy,2025-07-01,Others,"Not fixed, please reopen",28
-4 Why unhappy,2025-07-01,Others,Other,11
+4 Why unhappy,2025-07-01,Others,Other,10
 4 Why unhappy,2025-07-01,Others,Updates unclear or wrong,2
 4 Why unhappy,2025-07-01,Others,Wrongly told the report was incomplete,2
 4 Why unhappy,2025-07-01,Road condition,"Fixed, but poor work",2
@@ -552,7 +552,7 @@ part,month,topic,result,total
 4 Why unhappy,2025-09-01,Bus shelters,Updates unclear or wrong,1
 4 Why unhappy,2025-09-01,Others,"Fixed, but too slow",2
 4 Why unhappy,2025-09-01,Others,Not fixed,18
-4 Why unhappy,2025-09-01,Others,"Not fixed, please reopen",43
+4 Why unhappy,2025-09-01,Others,"Not fixed, please reopen",42
 4 Why unhappy,2025-09-01,Others,Other,7
 4 Why unhappy,2025-09-01,Others,Updates unclear or wrong,8
 4 Why unhappy,2025-09-01,Others,Wrongly told the report was incomplete,2
@@ -577,8 +577,8 @@ part,month,topic,result,total
 4 Why unhappy,2025-10-01,Others,"Fixed, but poor work",1
 4 Why unhappy,2025-10-01,Others,Not fixed,8
 4 Why unhappy,2025-10-01,Others,"Not fixed, please reopen",29
-4 Why unhappy,2025-10-01,Others,Other,14
-4 Why unhappy,2025-10-01,Others,Updates unclear or wrong,4
+4 Why unhappy,2025-10-01,Others,Other,13
+4 Why unhappy,2025-10-01,Others,Updates unclear or wrong,3
 4 Why unhappy,2025-10-01,Road condition,"Fixed, but too slow",1
 4 Why unhappy,2025-10-01,Road condition,Not fixed,17
 4 Why unhappy,2025-10-01,Road condition,"Not fixed, please reopen",46
@@ -595,7 +595,6 @@ part,month,topic,result,total
 4 Why unhappy,2025-10-01,Sidewalks and curbs,Updates unclear or wrong,12
 4 Why unhappy,2025-10-01,Sidewalks and curbs,Wrongly told the report was incomplete,5
 4 Why unhappy,2025-11-01,Others,"Fixed, but poor work",1
-4 Why unhappy,2025-11-01,Others,No reason given,1
 4 Why unhappy,2025-11-01,Others,Not fixed,6
 4 Why unhappy,2025-11-01,Others,"Not fixed, please reopen",13
 4 Why unhappy,2025-11-01,Others,Other,13
@@ -639,7 +638,6 @@ part,month,topic,result,total
 4 Why unhappy,2026-01-01,Bus shelters,"Not fixed, please reopen",4
 4 Why unhappy,2026-01-01,Bus shelters,Updates unclear or wrong,1
 4 Why unhappy,2026-01-01,Others,"Fixed, but poor work",1
-4 Why unhappy,2026-01-01,Others,"Fixed, but too slow",1
 4 Why unhappy,2026-01-01,Others,Not fixed,13
 4 Why unhappy,2026-01-01,Others,"Not fixed, please reopen",23
 4 Why unhappy,2026-01-01,Others,Other,5
@@ -681,7 +679,7 @@ part,month,topic,result,total
 4 Why unhappy,2026-03-01,Bus shelters,"Not fixed, please reopen",2
 4 Why unhappy,2026-03-01,Bus shelters,Other,1
 4 Why unhappy,2026-03-01,Others,"Fixed, but poor work",1
-4 Why unhappy,2026-03-01,Others,"Fixed, but too slow",2
+4 Why unhappy,2026-03-01,Others,"Fixed, but too slow",1
 4 Why unhappy,2026-03-01,Others,Not fixed,16
 4 Why unhappy,2026-03-01,Others,"Not fixed, please reopen",24
 4 Why unhappy,2026-03-01,Others,Other,7
@@ -708,7 +706,7 @@ part,month,topic,result,total
 4 Why unhappy,2026-04-01,Others,"Fixed, but poor work",1
 4 Why unhappy,2026-04-01,Others,"Fixed, but too slow",1
 4 Why unhappy,2026-04-01,Others,Not fixed,10
-4 Why unhappy,2026-04-01,Others,"Not fixed, please reopen",25
+4 Why unhappy,2026-04-01,Others,"Not fixed, please reopen",24
 4 Why unhappy,2026-04-01,Others,Other,8
 4 Why unhappy,2026-04-01,Others,Too few updates,1
 4 Why unhappy,2026-04-01,Others,Updates unclear or wrong,3
@@ -735,11 +733,11 @@ part,month,topic,result,total
 4 Why unhappy,2026-05-01,Bus shelters,Wrongly told the report was incomplete,1
 4 Why unhappy,2026-05-01,Others,"Fixed, but poor work",3
 4 Why unhappy,2026-05-01,Others,"Fixed, but too slow",1
-4 Why unhappy,2026-05-01,Others,Not fixed,18
+4 Why unhappy,2026-05-01,Others,Not fixed,17
 4 Why unhappy,2026-05-01,Others,"Not fixed, please reopen",20
 4 Why unhappy,2026-05-01,Others,Other,8
 4 Why unhappy,2026-05-01,Others,Too few updates,1
-4 Why unhappy,2026-05-01,Others,Updates unclear or wrong,16
+4 Why unhappy,2026-05-01,Others,Updates unclear or wrong,15
 4 Why unhappy,2026-05-01,Road condition,"Fixed, but poor work",2
 4 Why unhappy,2026-05-01,Road condition,"Fixed, but too slow",1
 4 Why unhappy,2026-05-01,Road condition,No reason given,1

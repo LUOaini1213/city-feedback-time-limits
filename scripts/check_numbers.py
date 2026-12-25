@@ -1,4 +1,4 @@
-"""Check that every number in the README and in docs/ stands in a results file.
+"""Check that every number in the README, in docs/ and in tableau/steps.md stands in a results file.
 
     python scripts/check_numbers.py           check, and end with an error if something is wrong
     python scripts/check_numbers.py --write   also write the tables in the README again
@@ -53,7 +53,9 @@ def find(source: str, row: str, column: str) -> str:
 
 
 def show(value: str, places: int) -> str:
-    """12345 -> 12,345 and 31.3 -> 31. Halves are rounded up."""
+    """12345 -> 12,345 and 31.3 -> 31."""
+    if places == 0 and value.endswith(".5"):
+        raise ArithmeticError(f"{value} is already rounded and cannot be rounded again; write it with one decimal")
     step = Decimal(1).scaleb(-places)
     return f"{Decimal(value).quantize(step, ROUND_HALF_UP):,}"
 
