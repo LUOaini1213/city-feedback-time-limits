@@ -37,6 +37,7 @@ Requests opened from July 2025 to June 2026. Survey answers given in the same mo
 - Requests without a closing date stay in the total and count as not closed.
 - Kept apart, and not in the shares: 21,736 requests closed in the same second they were opened, and 529 with a closing time before the opening time. Most of the first group (15,361) are pothole reports that repeat an earlier one.
 - Bus shelters have only 146 survey answers. Read that share with care.
+- More detail: [by month](results/waiting_by_topic_month.csv), [by kind of request](results/waiting_by_detail.csv), [late against the city's own limits](results/limits_by_kind.csv), [kinds without a limit](results/no_published_limit.csv), [reasons of unhappy people](results/survey_reasons.csv).
 
 ## Run it again
 

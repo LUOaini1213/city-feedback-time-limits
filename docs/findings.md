@@ -25,10 +25,13 @@ For the head of a public feedback team. New York City's Department of Transporta
 ## Three things to do
 
 1. **Say in every closing note what happened:** fixed, passed on (to whom), nothing found, or planned (when). Start with street lights and signals.
+
    *Against it:* the website behind the link may already say this; the study did not read it. Nothing here proves that a better note makes people happier.
 2. **Go through the 6,882 pothole reports without a closing date, and tell each person who has the case now.** For open road requests, 72% of the last notes say the case was passed on or is still to be done.
+
    *Against it:* some holes may be repaired already, and only the date is missing. Then this is cleaning of records, and it takes staff away from new reports.
 3. **Publish a time limit for street lights, and ask these people in the survey.** Today there is no limit and no answer.
+
    *Against it:* a limit rewards closing, not repairing. Sidewalks and curbs show it: 91.5% closed in time, few fixed. And the study does not know why the survey has no answers on street lights.
 
 ## How far to trust this
