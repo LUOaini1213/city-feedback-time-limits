@@ -1,0 +1,13 @@
+problem,detail,extra,limit_problem,limit_detail,limit_extra
+Outdoor Dining,Restaurant Status,Unauthorized,Outdoor Dining,Unauthorized Restaurant,N/A
+Outdoor Dining,Restaurant Status,Abandoned,Outdoor Dining,Site Setup Condition,Abandoned
+Outdoor Dining,Sidewalk Zone Blocked,Pedestrian Path,Outdoor Dining,Sidewalk Zone Blocked,Pedestrian Path Less Than 8 Feet
+Outdoor Dining,Sidewalk Zone Blocked,Building Entrance,Outdoor Dining,Site Setup Condition,Blocking Building Entrance
+Outdoor Dining,Site Setup Condition,Covering Condition,Outdoor Dining,Site Setup Condition,Tent/Other Covering Condition
+Outdoor Dining,Site Setup Condition,Bolted to Street,Outdoor Dining,Site Setup Condition,Bolted to Roadway
+Outdoor Dining,Street Zone Blocked,Driving Lane,Outdoor Dining,Street Zone Blocked,Vehicle Lane
+Outdoor Dining,Street Zone Blocked,Car Share or Bike Share Space,Outdoor Dining,Street Zone Blocked,Car/Bike Share Space
+Outdoor Dining,Street Zone Blocked,Crosswalk or Turning Lane,Outdoor Dining,Street Zone Blocked,Crosswalk/Turning Lane
+Outdoor Dining,Barrier Condition,Improper Size,Outdoor Dining,Barrier Condition,Size Not in Compliance
+Bike Rack,Damaged/Bent/Loose/Leaning,N/A,Bike Rack Condition,Bike Rack Repair,N/A
+Bike Rack,Abandoned Bike,N/A,Bike Rack Condition,Chained Bike,Rack

@@ -1,0 +1,35 @@
+problem,topic
+Street Condition,Road condition
+Highway Condition,Road condition
+DEP Street Condition,Road condition
+DEP Highway Condition,Road condition
+Traffic Signal Condition,Traffic signals
+Street Light Condition,Street lights
+Sidewalk Condition,Sidewalks and curbs
+Curb Condition,Sidewalks and curbs
+DEP Sidewalk Condition,Sidewalks and curbs
+Bus Stop Shelter Complaint,Bus shelters
+Bus Stop Shelter Placement,Bus shelters
+Bench,Others
+Bike Rack,Others
+Bike Rack Condition,Others
+Bridge Condition,Others
+Broken Parking Meter,Others
+Building Condition,Others
+DOT Literature Request,Others
+E-Scooter,Others
+Ferry Complaint,Others
+Ferry Inquiry,Others
+Highway Sign - Damaged,Others
+Highway Sign - Dangling,Others
+Highway Sign - Missing,Others
+Leaning Bar,Others
+Municipal Parking Facility,Others
+Outdoor Dining,Others
+Public Toilet,Others
+SNW,Others
+Street Sign - Damaged,Others
+Street Sign - Dangling,Others
+Street Sign - Missing,Others
+Tunnel Condition,Others
+Wayfinding,Others

@@ -1,0 +1,50 @@
+step,kind,words
+1,Only points to a website,Service Request status for this request is available on the Department of Transportation
+2,Says it repeats an earlier report,duplicate of a previously filed complaint
+3,Says the problem was fixed,repaired the problem
+3,Says the problem was fixed,completed the request or corrected the condition
+3,Says the problem was fixed,requested work has been completed
+3,Says the problem was fixed,found that the problem was fixed
+3,Says the problem was fixed,temporary repairs were made
+3,Says the problem was fixed,repaired the bike rack
+3,Says the problem was fixed,repaired the bench
+3,Says the problem was fixed,repaired the leaning bar
+3,Says the problem was fixed,E-Scooter was removed
+3,Says the problem was fixed,removed the abandoned bike
+3,Says the problem was fixed,found the lost item
+3,Says the problem was fixed,sidewalk was repaired by the City
+3,Says the problem was fixed,resolved the service request
+4,"Looked, found nothing to do",did not find
+4,"Looked, found nothing to do",could not find
+4,"Looked, found nothing to do",was not found
+4,"Looked, found nothing to do",unable to find
+4,"Looked, found nothing to do",meets its standards
+4,"Looked, found nothing to do",meets DOT standards
+4,"Looked, found nothing to do",in compliance with
+4,"Looked, found nothing to do",did not see a violation
+4,"Looked, found nothing to do",not deemed abandoned
+5,"Passed on, or work still to come",requested the Department of Environmental Protection
+5,"Passed on, or work still to come",asked the Department of Environmental Protection
+5,"Passed on, or work still to come",jurisdiction
+5,"Passed on, or work still to come",does not handle this type of complaint
+5,"Passed on, or work still to come",Please file a new service request with
+5,"Passed on, or work still to come",will inspect
+5,"Passed on, or work still to come",will be inspected
+5,"Passed on, or work still to come",has been scheduled
+5,"Passed on, or work still to come",will schedule
+5,"Passed on, or work still to come",Corrective Action Repair
+5,"Passed on, or work still to come",issued a summons
+5,"Passed on, or work still to come",issued a notice
+5,"Passed on, or work still to come",notified the property owner
+5,"Passed on, or work still to come",will notify the property owner
+5,"Passed on, or work still to come",referred this complaint
+5,"Passed on, or work still to come",referred it to
+5,"Passed on, or work still to come",forwarded to
+5,"Passed on, or work still to come",resurfacing season
+5,"Passed on, or work still to come",curb construction contract
+5,"Passed on, or work still to come",expected to be repaired
+5,"Passed on, or work still to come",will be repaired
+5,"Passed on, or work still to come",will correct the condition
+5,"Passed on, or work still to come",approved the sidewalk re-inspection
+5,"Passed on, or work still to come",requires a reconstruction project
+5,"Passed on, or work still to come",will be painted

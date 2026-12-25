@@ -1,0 +1,9 @@
+reason,short_reason
+The Agency did not correct the issue.,Not fixed
+The Agency did not correct the issue and this Service Request should be reopened.,"Not fixed, please reopen"
+"Status updates were unhelpful, inaccurate, incomplete, and/or confusing.",Updates unclear or wrong
+The Agency did not provide enough status updates.,Too few updates
+"The Agency corrected the issue, but they took too long to respond.","Fixed, but too slow"
+"The Agency corrected the issue, but the work they did was unsatisfactory.","Fixed, but poor work"
+"The Agency said I did not provide complete or accurate information, but I did.",Wrongly told the report was incomplete
+Other,Other
