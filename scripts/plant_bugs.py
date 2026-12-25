@@ -15,9 +15,9 @@ from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-CLEAN, DAYS, MATCH, WAIT, LIMIT, UNHAPPY, NOTES, OTHER, SUMMARY = (
+CLEAN, DAYS, MATCH, WAIT, LIMIT, UNHAPPY, NOTES, OTHER, SUMMARY, RIDERS = (
     f"sql/{n}.sql" for n in ("01_clean", "02_days", "03_match", "04_waiting", "05_limits", "06_unhappy",
-                             "07_closing_notes", "08_other_ways", "09_summary"))
+                             "07_closing_notes", "08_other_ways", "09_summary", "10_singapore"))
 
 BUGS = [
     # name, file, right text, wrong text
@@ -88,6 +88,32 @@ BUGS = [
     ("the observed holiday is on the wrong day", "reference/holidays.csv", "2026-07-03,", "2026-07-06,"),
     ("the number check accepts wrong numbers", "scripts/check_numbers.py", "        if number != right:\n", "        if False:\n"),
     ("the number check overlooks numbers without a source", "scripts/check_numbers.py", 'if re.search(r"\\d", line):', "if False:"),
+    ("riders at one time of day count as all riders", RIDERS, "WHERE nullif(time_period, '') IS NULL\n  AND", "WHERE"),
+    ("riders of one type of bus count as all riders", RIDERS, "  AND nullif(bus_type, '') IS NULL\n", ""),
+    ("only September counts for New York", RIDERS, "(a.satisfied + b.satisfied) / 2 ", "b.satisfied "),
+    ("August is read from September", RIDERS, "a.month = DATE '2025-08-01'", "a.month = DATE '2025-09-01'"),
+    ("the wrong months are read", RIDERS, "IN (DATE '2025-08-01', DATE '2025-09-01')", "IN (DATE '2025-07-01', DATE '2025-08-01', DATE '2025-09-01')"),
+    ("only very satisfied riders count as satisfied", RIDERS, "FILTER (score_grain IN ('Satisfied', 'Very Satisfied',", "FILTER (score_grain IN ('Very Satisfied',"),
+    ("bus and train items with one name are mixed", RIDERS, "ON a.ride = i.ride AND a.measure", "ON a.measure"),
+    ("the gap is turned round", RIDERS, "round(singapore - new_york, 1) ", "round(new_york - singapore, 1) "),
+    ("place 1 is the highest share", RIDERS, "ORDER BY new_york)  END", "ORDER BY new_york DESC)  END"),
+    ("both cities get the places of Singapore", RIDERS, "ORDER BY new_york)  END", "ORDER BY singapore)  END"),
+    ("safety gets a place", RIDERS, "CASE WHEN use = 'match' THEN rank() OVER (PARTITION BY ride, use ORDER BY singapore) END", "rank() OVER (PARTITION BY ride ORDER BY singapore)"),
+    ("safety stands in the pairs", RIDERS, "    WHERE a.use = 'match'\n", ""),
+    ("exactly 3 points in New York are too close", RIDERS, "abs(new_york_difference) < 3", "abs(new_york_difference) <= 3"),
+    ("small differences in Singapore are read", RIDERS, "abs(singapore_difference) < 3", "abs(singapore_difference) < 1"),
+    ("months that disagree are read", RIDERS, " OR august_difference * september_difference <= 0", ""),
+    ("the less happy item is the happier one", RIDERS, "WHEN new_york_difference > 0 THEN first_item ELSE second_item", "WHEN new_york_difference > 0 THEN second_item ELSE first_item"),
+    ("the other order is called the same", RIDERS, "WHEN less_happy_in_singapore = less_happy_in_new_york THEN", "WHEN true THEN"),
+    ("other words for a Singapore item are accepted", RIDERS, " AND s.singapore_words = i.singapore_words", ""),
+    ("the 5 day share stands beside the 14 day figure", RIDERS, "WHEN 'share_within_14' THEN w.share_within_14", "WHEN 'share_within_14' THEN w.share_within_5"),
+    ("two readings that differ do not stop the run", "run.py", "satisfied_first_reading IS DISTINCT FROM satisfied_second_reading", "satisfied_first_reading IS DISTINCT FROM satisfied_first_reading"),
+    ("a bar of another length is not noticed", "run.py", "CAST(satisfied_first_reading AS DOUBLE)) > 3", "CAST(satisfied_first_reading AS DOUBLE)) > 30"),
+    ("a missing band is not noticed", "run.py", "OR min(p.bands) <> 4 OR max(p.bands) <> 4 \"\n        \"OR min(p.all_bands) < 99.9 OR max(p.all_bands) > 100.1\"", "\""),
+    ("a Singapore figure is mistyped", "reference/singapore_riders.csv", "Crowd level on the train,68,68,", "Crowd level on the train,86,86,"),
+    ("a feedback figure is mistyped", "reference/singapore_feedback.csv", "more than 93%,93,", "more than 93%,39,"),
+    ("sites that forbid links are linked", "scripts/check_numbers.py", 'if r["site_allows_links"] == "yes" else source', "if source else source"),
+    ("the riders are fetched from the wrong site", "scripts/fetch.py", 'get("5754-yujh", PULSE_QUERY, STATE_BASE)', 'get("5754-yujh", PULSE_QUERY)'),
     ("the fetch asks for nothing", "scripts/fetch.py", "created_date<'{end}T00:00:00'", "created_date<'{start}T00:00:00'"),
 ]
 

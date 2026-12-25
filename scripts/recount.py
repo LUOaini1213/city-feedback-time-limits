@@ -126,5 +126,21 @@ for row in read(RES / "survey_by_note.csv"):
 for row in read(RES / "who_is_asked.csv"):
     compare("who_is_asked.csv", c["asked", "no" if row["kinds"].startswith("Not connected") else "yes"], int(row["requests"]))
 compare("road_requests_in_march.csv", c["March", "2026"], next(int(r["requests"]) for r in read(RES / "road_requests_in_march.csv") if r["year"] == "2026"))
+
+# Riders: here "satisfied" is 100 less the two lower bands, not the sum of the two upper ones.
+lower = {}
+for r in read(RAW / "mta_pulse.csv"):
+    if not r["time_period"] and not r["bus_type"] and r["score_grain"] in ("Very Dissatisfied", "Dissatisfied", "Very Unsafe", "Unsafe"):
+        key = (r["mode"].replace("Subway", "Train"), r["measure"], r["month"][:7])
+        lower[key] = lower.get(key, 0) + float(r["score"])
+measure = {(i["ride"], i["item"]): i["new_york_measure"] for i in read(REF / "rider_items.csv")}
+typed = {(i["ride"], i["item"]): i["satisfied_second_reading"] for i in read(REF / "singapore_riders.csv")}
+for row in read(RES / "riders.csv"):
+    key = row["ride"], row["item"]
+    august, september = (100 - lower[row["ride"], measure[key], month] for month in ("2025-08", "2025-09"))
+    compare(f"riders.csv {key} Singapore", typed[key], row["singapore"])
+    for col, ours in (("new_york_august", august), ("new_york_september", september), ("new_york", (august + september) / 2),
+                      ("gap", int(typed[key]) - (august + september) / 2)):
+        compare(f"riders.csv {key} {col}", abs(ours - float(row[col])) <= 0.051, True)
 print(f"{compared} totals compared, {wrong} differ")
 sys.exit(1 if wrong else 0)

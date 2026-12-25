@@ -13,24 +13,26 @@ import csv
 import json
 import re
 import sys
+from datetime import date
 from decimal import ROUND_HALF_UP, Decimal
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-TEXTS = ["README.md", "docs/findings.md", "docs/method.md", "tableau/steps.md"]
+TEXTS = ["README.md", "docs/findings.md", "docs/method.md", "docs/singapore.md", "tableau/steps.md"]
 
 # Digits that are not results: dates, names, and the rules of the study.
 ALLOWED = [
     r"\b18 August to 5 September 2025\b",
     r"\b\d{1,2} (January|February|March|April|May|June|July|August|September|October|November|December) \d{4}\b",
     r"\b(January|February|March|April|May|June|July|August|September|October|November|December) \d{4}\b",
-    r"\b311\b", r"\berm2-nwe9\b", r"\bcs9t-e3x8\b", r"\b5ijn-vbdv\b", r"Python 3\.11",
+    r"\b311\b", r"\berm2-nwe9\b", r"\bcs9t-e3x8\b", r"\b5ijn-vbdv\b", r"\b5754-yujh\b", r"Python 3\.11",
     r"[Ww]ithin 5 \(or 14\) working days", r"[Ww]ithin (5|14) working days", r"\b14 working days\b", r"\b5 or fewer\b",
     r"\bday [01]\b", r"\b[Tt]ook 1 working day\b", r"\balso 1\b", r"same day: 0\b",
     r"\bat least 100 requests\b", r"\"180 \(120 Biz\) days\"", r"\"requires 365 days to respond\"", r"\b365-day limit\b",
     r"\bfor every 100 requests\b", r"\bper 100 requests\b",
     r"\b(10|30) calendar days\b", r"\bcut-off at 5 working days\b", r"\bfrom 2020 to 2025\b", r"\bfirst half of 2024\b", r"\(page 351\)",
-    r"\bleast 3 points apart\b",
+    r"\b(least|less than) 3 points apart\b", r"\bfrom 1 to 10\b", r"\b6 or more\b", r"\babout 25 items\b", r"\bPlace 1\b", r"\baged 15 and above\b",
+    r"\bwithin 3 points\b",
     r"(?m)^#+ \d+\. ", r"(?m)^\d+\. ", r"[Ss]ections? \d+( (to|and) \d+)?", r"第 ?\d+ ?步",
 ]
 
@@ -135,8 +137,36 @@ def tenth_day_table() -> str:
     return "\n".join(lines)
 
 
+def long_date(day: str) -> str:
+    d = date.fromisoformat(day)
+    return f"{d.day} {d:%B} {d.year}"
+
+
+def singapore_table() -> str:
+    """Sources are linked only where the site allows it."""
+    lines = ["| Agency | What was counted | Singapore | Period | New York, in this study | Source |", "|---|---|---|---|---|---|"]
+    for r in read("results/singapore_feedback.csv"):
+        if r["kind"] in ("Speed", "Volume", "Rating"):
+            new_york = f"**{show(r['new_york_share'], 1)}%**: {r['new_york_note']}" if r["new_york_share"] else f"not comparable: {r['new_york_note']}"
+            source = f"{r['source']}, {long_date(r['source_date'])}"
+            source = f"[{source}]({r['address']})" if r["site_allows_links"] == "yes" else source
+            lines.append(f"| {r['agency']} | {r['what']} | **{r['figure']}** | {r['period']} | {new_york} | {source} |")
+    return "\n".join(lines)
+
+
+def riders_table() -> str:
+    lines = ["| Ride | Satisfied with | Singapore | New York | Gap in points | Place in Singapore | Place in New York |", "|---|---|---:|---:|---:|---:|---:|"]
+    for r in read("results/riders.csv"):
+        if r["use"] == "match":
+            item = r["item"].replace("vehicle", r["ride"].lower())
+            lines.append(f"| {r['ride']} | {item} | {r['singapore']}% | {show(r['new_york'], 1)}% | {show(r['gap'], 1)} "
+                         f"| {r['place_singapore']} | {r['place_new_york']} |")
+    return "\n".join(lines)
+
+
 TABLES = {"topics": topic_table, "other ways": ways_table, "cut-off days": cut_off_table, "city's own times": city_table,
-          "closing notes": note_table, "tenth day": tenth_day_table}
+          "closing notes": note_table, "tenth day": tenth_day_table,
+          "Singapore's figures": singapore_table, "riders": riders_table}
 
 
 def block(name: str) -> re.Pattern[str]:

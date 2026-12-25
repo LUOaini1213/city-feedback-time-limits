@@ -1,6 +1,7 @@
 """Build small made-up tables and run the real SQL files on them."""
 from __future__ import annotations
 
+import csv
 import sys
 from datetime import date
 from pathlib import Path
@@ -53,7 +54,35 @@ def _light_closings(cases):
     return found
 
 
-def study(cases, limits=LIMITS, survey=(), notes=None, survey_notes=None, march=None, lights=None, check=True):
+PULSE_COLUMNS = ["month", "time_period", "mode", "bus_type", "question_text", "category", "measure", "score_grain", "score_type",
+                 "score", "sample_size"]
+
+
+def pulse(ride, measure, month, shares=(10, 20, 40, 30), time_period=None, bus_type=None, answers=2000):
+    """The four bands of one New York survey item in one month, from very dissatisfied to very satisfied."""
+    safety = measure.startswith("Safety")
+    bands = ["Very Unsafe", "Unsafe", "Safe", "Very Safe"] if safety else ["Very Dissatisfied", "Dissatisfied", "Satisfied", "Very Satisfied"]
+    return [(f"{month}-01T00:00:00.000", time_period, "Subway" if ride == "Train" else ride, bus_type, "?", "Safety" if safety else "Satisfaction",
+             measure, band, "Percent of Respondents", str(share), str(answers)) for band, share in zip(bands, shares)]
+
+
+def rider_items():
+    with open(ROOT / "reference" / "rider_items.csv", encoding="utf-8", newline="") as f:
+        return list(csv.DictReader(f))
+
+
+def pulse_with(**satisfied):
+    """All items in both months. Bus_Wait_Time=(56, 52) sets the satisfied shares of August and September; the others get 70."""
+    found = []
+    for i in rider_items():
+        shares = satisfied.pop(f"{i['ride']}_{i['new_york_measure'].replace(' ', '_')}", (70, 70))
+        for month, share in zip(("2025-08", "2025-09"), shares):
+            found += pulse(i["ride"], i["new_york_measure"], month, (0, 100 - share, share - 10, 10))
+    assert not satisfied, f"unknown items: {satisfied}"
+    return found
+
+
+def study(cases, limits=LIMITS, survey=(), notes=None, survey_notes=None, march=None, lights=None, riders=None, singapore=None, check=True):
     con = duckdb.connect()
     con.execute("SET threads = 1")
     run.load(con, run.REFERENCE, run.REFERENCE_FILES)
@@ -75,6 +104,10 @@ def study(cases, limits=LIMITS, survey=(), notes=None, survey_notes=None, march=
     _table(con, "raw_march", ["year", "complaint_type", "n"], list(march))
     _table(con, "raw_light_closings", ["month_opened", "closed_on", "same_hour", "weekend", "n"],
            _light_closings(cases) if lights is None else list(lights))
+    _table(con, "raw_pulse", PULSE_COLUMNS, pulse_with() if riders is None else list(riders))
+    for (ride, item), share in (singapore or {}).items():  # other Singapore figures than the real ones
+        con.execute("UPDATE raw_singapore_riders SET satisfied_first_reading = $1, satisfied_second_reading = $1, satisfied_measured_bar = $1 "
+                    "WHERE ride = $2 AND item = $3", [str(share), ride, item])
     if check:
         run.build(con)
     else:

@@ -28,6 +28,7 @@ RAW_FILES = {
     "raw_survey_notes": "survey_notes.csv",
     "raw_march": "march_by_year.csv",
     "raw_light_closings": "light_closings.csv",
+    "raw_pulse": "mta_pulse.csv",
 }
 REFERENCE_FILES = {
     "raw_holidays": "holidays.csv",
@@ -36,6 +37,9 @@ REFERENCE_FILES = {
     "raw_reasons": "reasons.csv",
     "raw_note_kinds": "note_kinds.csv",
     "raw_city_own_times": "city_own_times.csv",
+    "raw_rider_items": "rider_items.csv",
+    "raw_singapore_riders": "singapore_riders.csv",
+    "raw_singapore_feedback": "singapore_feedback.csv",
 }
 
 
@@ -99,6 +103,21 @@ CHECKS = {
     "the street light closings and the cases do not have the same totals":
         "SELECT date_trunc('month', opened)::DATE, days = 10, sum(n) FROM case_days WHERE topic = 'Street lights' AND state = 'timed' "
         "GROUP BY ALL EXCEPT SELECT month_opened, on_day_10, sum(n) FROM light_closings GROUP BY ALL",
+    "a New York survey item does not have four bands in both months, or they do not add up to 100":
+        "SELECT i.item FROM raw_rider_items i LEFT JOIN pulse p ON p.ride = i.ride AND p.measure = i.new_york_measure "
+        "GROUP BY i.ride, i.item HAVING count(p.month) <> 2 OR count(DISTINCT p.month) <> 2 OR min(p.bands) <> 4 OR max(p.bands) <> 4 "
+        "OR min(p.all_bands) < 99.9 OR max(p.all_bands) > 100.1",
+    "an item in reference/rider_items.csv has no Singapore figure under the same words":
+        "SELECT item FROM riders WHERE singapore IS NULL",
+    "an item stands twice in a list of survey items":
+        "SELECT ride, item FROM raw_rider_items GROUP BY ALL HAVING count(*) > 1 UNION ALL "
+        "SELECT ride, item FROM raw_singapore_riders GROUP BY ALL HAVING count(*) > 1",
+    "the two readings of a Singapore figure differ, or the bar in the picture has another length":
+        "SELECT item FROM raw_singapore_riders WHERE satisfied_first_reading IS DISTINCT FROM satisfied_second_reading "
+        "OR satisfied_measured_bar IS NULL OR abs(CAST(satisfied_measured_bar AS DOUBLE) - CAST(satisfied_first_reading AS DOUBLE)) > 3",
+    "a published Singapore figure has no source, date or address":
+        "SELECT what FROM raw_singapore_feedback WHERE nullif(source, '') IS NULL OR TRY_CAST(source_date AS DATE) IS NULL "
+        "OR address NOT LIKE 'https://%'",
 }
 
 

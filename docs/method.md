@@ -203,3 +203,12 @@ from the wording alone.
   least 3 points apart, and in New York also in the same order in both months. The Singapore figures are rounded to whole
   numbers, and no margin of error is published for either survey.
 - The Singapore figures stand in a picture in a PDF. They are read twice, and the two readings are compared.
+
+What was done after that, without changing the rules or the list of items:
+
+- All rows of the two pictures were read twice, the second time from cut-out numbers in reverse order. No figure
+  differed. As a third check, the length of each bar was measured in the picture. It fits every time, within 3 points.
+- `reference/singapore_riders.csv` holds only the figures that the page uses. `run.py` stops if the two readings differ or if a
+  bar does not fit.
+- The single figures on feedback are in `reference/singapore_feedback.csv`, each with its page, date and address. A New York
+  figure stands beside one only if both count the same thing within the same number of working days.

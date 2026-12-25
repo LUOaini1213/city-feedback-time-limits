@@ -1,0 +1,21 @@
+ride,first_item,second_item,singapore_difference,new_york_difference,august_difference,september_difference,less_happy_in_singapore,less_happy_in_new_york,result
+Bus,Crowding,Clean vehicle,17,12.4,9.2,15.5,Crowding,Crowding,same order
+Bus,Crowding,Driver's help,18,14.4,10.0,18.7,Crowding,Crowding,same order
+Bus,Crowding,Travel time,14,14.9,12.3,17.4,Crowding,Crowding,same order
+Bus,Waiting time,Clean vehicle,18,15.5,15.1,16.0,Waiting time,Waiting time,same order
+Bus,Waiting time,Driver's help,19,17.5,15.9,19.2,Waiting time,Waiting time,same order
+Bus,Waiting time,Travel time,15,18.0,18.2,17.9,Waiting time,Waiting time,same order
+Bus,Clean vehicle,Driver's help,1,2.0,0.8,3.2,too close,too close,too close to say
+Bus,Travel time,Clean vehicle,3,-2.5,-3.1,-1.9,Travel time,too close,too close to say
+Bus,Travel time,Driver's help,4,-0.5,-2.3,1.3,Travel time,too close,too close to say
+Bus,Waiting time,Crowding,1,3.2,5.8,0.5,too close,Waiting time,too close to say
+Train,Crowding,Clean station,24,-3.9,-4.0,-3.7,Crowding,Clean station,other way round
+Train,Travel time,Clean vehicle,3,-8.0,-7.0,-9.1,Travel time,Clean vehicle,other way round
+Train,Waiting time,Clean station,5,-5.8,-4.3,-7.4,Waiting time,Clean station,other way round
+Train,Crowding,Travel time,23,10.4,8.7,12.1,Crowding,Crowding,same order
+Train,Waiting time,Travel time,4,8.5,8.5,8.5,Waiting time,Waiting time,same order
+Train,Clean station,Clean vehicle,2,6.3,5.8,6.8,too close,Clean station,too close to say
+Train,Crowding,Clean vehicle,26,2.4,1.8,3.1,Crowding,too close,too close to say
+Train,Crowding,Waiting time,19,2.0,0.3,3.6,Crowding,too close,too close to say
+Train,Travel time,Clean station,1,-14.3,-12.8,-15.9,too close,Clean station,too close to say
+Train,Waiting time,Clean vehicle,7,0.5,1.5,-0.6,Waiting time,too close,too close to say

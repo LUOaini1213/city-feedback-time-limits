@@ -2,6 +2,8 @@
 
 **Question.** In twelve months, New York City's Department of Transportation got 264,573 requests from the public: potholes, broken signals, dark street lights, bad sidewalks. Where do these requests wait? And why are many people still unhappy at the end?
 
+**[Why New York, and what Singapore publishes](docs/singapore.md).** For Singapore no data were found case by case, so the cases here are New York's. That page lists what Singapore does publish, and shows what bus and train riders in both cities are least happy with.
+
 **Where requests wait**
 
 - **Street lights.** The city says it responds to most within 10 days. 64% were closed by then. One in ten took more than 127 days, or is still open.
@@ -56,10 +58,10 @@ Python 3.11.
 
 ```
 pip install -r requirements.txt
-python scripts/fetch.py          # fetches counts from NYC Open Data into data/raw
+python scripts/fetch.py          # fetches counts from the two open data sites into data/raw
 python run.py                    # runs sql/ in order, checks the totals, writes results/ and tableau/city_feedback.csv
 python scripts/recount.py        # counts the main totals a second time, without SQL
-python scripts/draw.py           # draws the picture
+python scripts/draw.py           # draws the pictures
 python -m pytest                 # tests on small made-up tables, no download needed
 python scripts/plant_bugs.py     # plants bugs one by one; the tests must catch each
 python scripts/check_numbers.py  # checks every number in the text against results/
@@ -70,12 +72,12 @@ The city changes past records every day. A new copy will give slightly different
 | Folder | What is in it |
 |---|---|
 | `sql/` | the study itself, in DuckDB, in the order it runs |
-| `reference/` | public holidays, topics, reasons, kinds of closing notes, the city's own times, and the check of the matching |
+| `reference/` | public holidays, topics, reasons, kinds of closing notes, the city's own times, the check of the matching, and the Singapore figures typed by hand |
 | `results/` | totals, written only by `run.py` and `scripts/match_sample.py` |
 | `tableau/` | one small table of totals for a dashboard page, and the steps to build it (in Chinese) |
 
 ## Data
 
-NYC Open Data: 311 Service Requests (`erm2-nwe9`), 311 Service Level Agreements (`cs9t-e3x8`) and 311 Resolution Satisfaction Survey (`5ijn-vbdv`), fetched on 25 December 2026. The city names no licence for them, so the data are not in this repository. See [DATA_NOTICE.md](DATA_NOTICE.md). The code is under the MIT licence.
+NYC Open Data: 311 Service Requests (`erm2-nwe9`), 311 Service Level Agreements (`cs9t-e3x8`) and 311 Resolution Satisfaction Survey (`5ijn-vbdv`), fetched on 25 December 2026. The city names no licence for them, so the data are not in this repository. The Singapore page also uses the MTA Pulse Survey (`5754-yujh`, New York State open data) and single figures from Singapore government pages. See [DATA_NOTICE.md](DATA_NOTICE.md). The code is under the MIT licence.
 
 The code and the text were written with the help of an AI assistant.
