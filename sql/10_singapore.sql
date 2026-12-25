@@ -2,22 +2,32 @@
 -- The rules are in docs/method.md, section 12. The Singapore figures are typed by hand, from the sources named in reference/.
 
 -- New York: all riders of a month. Rows for one time of day or one type of bus are left out.
-CREATE OR REPLACE TABLE pulse AS
+CREATE OR REPLACE TABLE pulse_rows AS
 SELECT
-    CASE mode WHEN 'Subway' THEN 'Train' ELSE mode END                     AS ride,
-    measure,
-    CAST(CAST(month AS TIMESTAMP) AS DATE)                                 AS month,
-    CAST(sample_size AS INTEGER)                                           AS answers,
-    count(*)                                                               AS bands,
-    sum(CAST(score AS DOUBLE))                                             AS all_bands,
-    sum(CAST(score AS DOUBLE)) FILTER (score_grain IN ('Satisfied', 'Very Satisfied', 'Safe', 'Very Safe')) AS satisfied
+    CASE mode WHEN 'Subway' THEN 'Train' ELSE mode END AS ride,
+    category, measure, score_grain,
+    CAST(CAST(month AS TIMESTAMP) AS DATE)             AS month,
+    CAST(sample_size AS INTEGER)                       AS answers,
+    CAST(score AS DOUBLE)                              AS score
 FROM raw_pulse
 WHERE nullif(time_period, '') IS NULL
-  AND nullif(bus_type, '') IS NULL
-  AND category IN ('Satisfaction', 'Safety')
+  AND nullif(bus_type, '') IS NULL;
+
+CREATE OR REPLACE TABLE pulse_all_months AS
+SELECT
+    ride, measure, month, answers,
+    count(*)   AS bands,
+    sum(score) AS all_bands,
+    sum(score) FILTER (score_grain IN ('Satisfied', 'Very Satisfied', 'Safe', 'Very Safe')) AS satisfied
+FROM pulse_rows
+WHERE category IN ('Satisfaction', 'Safety')
   AND score_grain IN ('Very Dissatisfied', 'Dissatisfied', 'Satisfied', 'Very Satisfied', 'Very Unsafe', 'Unsafe', 'Safe', 'Very Safe')
-  AND CAST(CAST(month AS TIMESTAMP) AS DATE) IN (DATE '2025-08-01', DATE '2025-09-01')
 GROUP BY ALL;
+
+-- The comparison uses the two months of the Singapore survey.
+CREATE OR REPLACE TABLE pulse AS
+SELECT * FROM pulse_all_months
+WHERE month IN (DATE '2025-08-01', DATE '2025-09-01');
 
 CREATE OR REPLACE TABLE riders AS
 SELECT
@@ -78,6 +88,35 @@ SELECT
          ELSE 'other way round' END AS result
 FROM said
 ORDER BY ride, result, first_item, second_item;
+
+-- Is the New York order only an accident of two months? The pairs that are read, in every month published so far.
+CREATE OR REPLACE TABLE out_new_york_all_months AS
+SELECT
+    p.ride, p.less_happy_in_new_york AS less_happy, h.item AS happier, p.result,
+    count(*)                                               AS months,
+    count(*) FILTER (hm.satisfied > lm.satisfied)          AS months_in_this_order,
+    count(*) FILTER (hm.satisfied - lm.satisfied >= 3)     AS months_3_points_apart,
+    round(min(hm.satisfied - lm.satisfied), 1)             AS smallest_difference
+FROM out_rider_pairs p
+JOIN raw_rider_items l ON l.ride = p.ride AND l.item = p.less_happy_in_new_york
+JOIN raw_rider_items h ON h.ride = p.ride AND h.item IN (p.first_item, p.second_item) AND h.item <> l.item
+JOIN pulse_all_months lm ON lm.ride = l.ride AND lm.measure = l.new_york_measure
+JOIN pulse_all_months hm ON hm.ride = h.ride AND hm.measure = h.new_york_measure AND hm.month = lm.month
+GROUP BY ALL
+ORDER BY p.ride, p.result, less_happy, happier;
+
+-- Another question in New York: what needs to improve? Each rider can choose up to three things from a list.
+CREATE OR REPLACE TABLE out_new_york_wishes AS
+SELECT
+    ride, score_grain AS wish,
+    round(avg(score), 1)                                         AS share,
+    round(max(score) FILTER (month = DATE '2025-08-01'), 1)      AS share_august,
+    round(max(score) FILTER (month = DATE '2025-09-01'), 1)      AS share_september,
+    rank() OVER (PARTITION BY ride ORDER BY avg(score) DESC)     AS place
+FROM pulse_rows
+WHERE category = 'Improvements' AND month IN (SELECT month FROM pulse)
+GROUP BY ride, score_grain
+ORDER BY ride, place, wish;
 
 -- How far chance alone could move a New York share, if the people had been drawn at random (they were not).
 CREATE OR REPLACE TABLE out_rider_answers AS

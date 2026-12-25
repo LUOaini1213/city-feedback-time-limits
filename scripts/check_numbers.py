@@ -31,7 +31,7 @@ ALLOWED = [
     r"\bat least 100 requests\b", r"\"180 \(120 Biz\) days\"", r"\"requires 365 days to respond\"", r"\b365-day limit\b",
     r"\bfor every 100 requests\b", r"\bper 100 requests\b",
     r"\b(10|30) calendar days\b", r"\bcut-off at 5 working days\b", r"\bfrom 2020 to 2025\b", r"\bfirst half of 2024\b", r"\(page 351\)",
-    r"\b(least|less than) 3 points apart\b", r"\bfrom 1 to 10\b", r"\b6 or more\b", r"\babout 25 items\b", r"\bPlace 1\b", r"\baged 15 and above\b",
+    r"\b(least|less than) 3 points (apart|below)\b", r"\bfrom 1 to 10\b", r"\b6 or more\b", r"\babout 25 items\b", r"\baged 15 and above\b",
     r"\bwithin 3 points\b",
     r"(?m)^#+ \d+\. ", r"(?m)^\d+\. ", r"[Ss]ections? \d+( (to|and) \d+)?", r"第 ?\d+ ?步",
 ]
@@ -142,31 +142,37 @@ def long_date(day: str) -> str:
     return f"{d.day} {d:%B} {d.year}"
 
 
+def speed_table() -> str:
+    lines = ["| What was counted | LTA, Singapore | New York's transport department, in this study |", "|---|---|---|"]
+    for r in read("results/singapore_feedback.csv"):
+        if r["new_york_share"]:
+            lines.append(f"| {r['what']} | **{r['figure']}** | **{show(r['new_york_share'], 1)}%** {r['new_york_note']} |")
+    return "\n".join(lines)
+
+
 def singapore_table() -> str:
     """Sources are linked only where the site allows it."""
-    lines = ["| Agency | What was counted | Singapore | Period | New York, in this study | Source |", "|---|---|---|---|---|---|"]
+    lines = ["| Agency | What was counted | Singapore | Period | Why New York's figures do not fit | Source |", "|---|---|---|---|---|---|"]
     for r in read("results/singapore_feedback.csv"):
-        if r["kind"] in ("Speed", "Volume", "Rating"):
-            new_york = f"**{show(r['new_york_share'], 1)}%**: {r['new_york_note']}" if r["new_york_share"] else f"not comparable: {r['new_york_note']}"
+        if r["kind"] in ("Speed", "Volume", "Rating") and not r["new_york_share"]:
             source = f"{r['source']}, {long_date(r['source_date'])}"
             source = f"[{source}]({r['address']})" if r["site_allows_links"] == "yes" else source
-            lines.append(f"| {r['agency']} | {r['what']} | **{r['figure']}** | {r['period']} | {new_york} | {source} |")
+            lines.append(f"| {r['agency']} | {r['what']} | **{r['figure']}** | {r['period']} | {r['new_york_note']} | {source} |")
     return "\n".join(lines)
 
 
 def riders_table() -> str:
-    lines = ["| Ride | Satisfied with | Singapore | New York | Gap in points | Place in Singapore | Place in New York |", "|---|---|---:|---:|---:|---:|---:|"]
+    lines = ["| Ride | Satisfied with | Singapore | New York | Gap in points |", "|---|---|---:|---:|---:|"]
     for r in read("results/riders.csv"):
         if r["use"] == "match":
             item = r["item"].replace("vehicle", r["ride"].lower())
-            lines.append(f"| {r['ride']} | {item} | {r['singapore']}% | {show(r['new_york'], 1)}% | {show(r['gap'], 1)} "
-                         f"| {r['place_singapore']} | {r['place_new_york']} |")
+            lines.append(f"| {r['ride']} | {item} | {r['singapore']}% | {show(r['new_york'], 1)}% | {show(r['gap'], 1)} |")
     return "\n".join(lines)
 
 
 TABLES = {"topics": topic_table, "other ways": ways_table, "cut-off days": cut_off_table, "city's own times": city_table,
           "closing notes": note_table, "tenth day": tenth_day_table,
-          "Singapore's figures": singapore_table, "riders": riders_table}
+          "speed in Singapore": speed_table, "other Singapore figures": singapore_table, "riders": riders_table}
 
 
 def block(name: str) -> re.Pattern[str]:

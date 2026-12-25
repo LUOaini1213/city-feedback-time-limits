@@ -4,7 +4,7 @@ import importlib.util
 import re
 
 import pytest
-from helpers import CAVE_IN, ROOT, case, one, pulse, pulse_with, rider_items, rows, run, study
+from helpers import CAVE_IN, ROOT, case, one, pulse, pulse_with, rider_items, rows, run, study, wish
 
 CASES = [case(CAVE_IN, "2025-07-14", "2025-07-15", n=50), case(CAVE_IN, "2025-07-14", "2025-07-30", n=30), case(CAVE_IN, "2025-07-14", None, n=20)]
 
@@ -18,6 +18,11 @@ def script(name):
 
 def reference(name):
     with open(ROOT / "reference" / name, encoding="utf-8", newline="") as f:
+        return list(csv.DictReader(f))
+
+
+def result(name):
+    with open(ROOT / "results" / name, encoding="utf-8", newline="") as f:
         return list(csv.DictReader(f))
 
 
@@ -75,6 +80,48 @@ def test_two_points_apart_in_singapore_is_too_close():
     con = study(CASES, singapore={("Bus", "Waiting time"): 78, ("Bus", "Crowding"): 80},
                 riders=pulse_with(Bus_Wait_Time=(50, 50), Bus_Crowding_on_Buses=(60, 60)))
     assert pair(con, "Bus", "Waiting time", "Crowding")["less_happy_in_singapore"] == "too close"
+
+
+def test_the_new_york_order_in_all_months():
+    other_months = [r for month, station, crowding in (("2025-07", 60, 61), ("2025-11", 70, 66), ("2025-12", 60, 63)) for r in
+                    pulse("Train", "Station Cleanliness", month, (0, 100 - station, station, 0)) +
+                    pulse("Train", "Crowding on Trains", month, (0, 100 - crowding, crowding, 0))]
+    noise = pulse("Train", "Station Cleanliness", "2026-01", time_period="06:30 - 09:29") + pulse("Train", "Crowding on Trains", "2026-01", time_period="06:30 - 09:29")
+    con = study(CASES, riders=pulse_with(Train_Station_Cleanliness=(50, 50), Train_Crowding_on_Trains=(55, 60)) + other_months + noise)
+    r = one(con, "FROM out_new_york_all_months WHERE less_happy = 'Clean station' AND happier = 'Crowding'")
+    # August +5, September +10, July +1, November -4, December +3
+    assert (r["months"], r["months_in_this_order"], r["months_3_points_apart"], r["smallest_difference"]) == (5, 4, 3, -4.0)
+    # the comparison itself still uses two months only
+    assert item(con, "Train", "Clean station")["new_york"] == 50.0
+    assert not rows(con, "FROM out_new_york_all_months WHERE less_happy = 'too close'")
+
+
+def test_wishes_are_the_average_of_the_two_months():
+    wishes = [*wish("Train", "Cleaner Stations", "2025-08", 20), *wish("Train", "Cleaner Stations", "2025-09", 30),
+              *wish("Train", "More Reliable Service", "2025-08", 44), *wish("Train", "More Reliable Service", "2025-09", 38),
+              *wish("Bus", "Cleanliness", "2025-08", 10), *wish("Bus", "Cleanliness", "2025-09", 12),
+              # none of these may count
+              *wish("Train", "Cleaner Stations", "2025-07", 99), *wish("Train", "Cleaner Stations", "2025-08", 99, time_period="06:30 - 09:29"),
+              *wish("Bus", "Cleanliness", "2025-08", 99, bus_type="Local")]
+    con = study(CASES, riders=pulse_with() + wishes)
+    assert [(r["ride"], r["wish"], r["share"], r["share_august"], r["share_september"], r["place"]) for r in rows(con, "FROM out_new_york_wishes")] == [
+        ("Bus", "Cleanliness", 11.0, 10.0, 12.0, 1), ("Train", "More Reliable Service", 41.0, 44.0, 38.0, 1), ("Train", "Cleaner Stations", 25.0, 20.0, 30.0, 2)]
+    for wrong in (wishes[1:], wishes + wishes[:1]):
+        with pytest.raises(ValueError, match="wish"):
+            study(CASES, riders=pulse_with() + wrong)
+
+
+def test_words_on_the_page_fit_the_results():
+    page = (ROOT / "docs" / "singapore.md").read_text(encoding="utf-8")
+    wishes = {(r["ride"], r["wish"]): r["place"] for r in result("new_york_wishes.csv")}
+    assert "Cleaner stations come fifth" in page and wishes["Train", "Cleaner Stations"] == "5"
+    assert "choose waiting times, more than anything else" in page and wishes["Bus", "Wait Times"] == "1"
+    assert "The list has no answer for crowding" in page and not [w for ride, w in wishes if ride == "Train" and "rowd" in w]
+    months = result("new_york_all_months.csv")
+    assert "in all 19 months" in page
+    assert all(r["months_in_this_order"] == r["months"] == "19" for r in months if r["result"] == "other way round")
+    assert {(r["less_happy"], r["happier"]) for r in months if r["result"] == "other way round"} == {
+        ("Clean station", "Crowding"), ("Clean station", "Waiting time"), ("Clean vehicle", "Travel time")}
 
 
 def test_points_by_chance():
@@ -140,10 +187,12 @@ def test_matching_list():
 
 
 def test_the_page_links_only_where_the_site_allows_it():
-    table = script("check_numbers").singapore_table()
+    speed, table = script("check_numbers").speed_table(), script("check_numbers").singapore_table()
     assert "](https://www.mnd.gov.sg/" in table
-    assert not re.search(r"(mot|mse|hdb|nea|pub|lta)\.gov\.sg", table + (ROOT / "docs" / "singapore.md").read_text(encoding="utf-8"))
-    assert "2 March 2026" in table and "**67.4%**" in table
+    assert not re.search(r"(mot|mse|hdb|nea|pub|lta)\.gov\.sg", speed + table + (ROOT / "docs" / "singapore.md").read_text(encoding="utf-8"))
+    assert "3 February 2026" in table and "**67.4%**" in speed and "**86.6%**" in speed
+    # a figure stands in one of the two tables, never in both
+    assert (speed.count("more than"), table.count("more than"), table.count("\n")) == (2, 0, 11)
 
 
 def test_no_singapore_figures_in_the_dashboard_file():

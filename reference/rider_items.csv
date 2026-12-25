@@ -7,7 +7,7 @@ Bus,Driver's help,Bus driver's willingness to provide help,Driver Helpfulness,ma
 Train,Waiting time,Waiting time for the train,Wait Time,match,same thing asked
 Train,Crowding,Crowd level on the train,Crowding on Trains,match,same thing asked
 Train,Travel time,Travel time to complete the ride,Travel Time,match,same thing asked
-Train,Clean vehicle,Overall cleanliness and maintenance of train interiors,Train Cleanliness,match,near enough: Singapore adds maintenance
-Train,Clean station,Overall cleanliness and maintenance of train stations,Station Cleanliness,match,near enough: Singapore adds maintenance
+Train,Clean vehicle,Overall cleanliness and maintenance of train interiors (including seats),Train Cleanliness,match,near enough: Singapore adds maintenance
+Train,Clean station,Overall cleanliness and maintenance of train stations (including toilets),Station Cleanliness,match,near enough: Singapore adds maintenance and names the toilets
 Train,Safety on the train,Personal safety when travelling on the train,Safety on Trains,apart,"New York asks how safe people felt, not how satisfied they were"
 Train,Safety in the station,Personal safety at train stations,Safety in Stations,apart,"New York asks how safe people felt, not how satisfied they were"

@@ -142,5 +142,22 @@ for row in read(RES / "riders.csv"):
     for col, ours in (("new_york_august", august), ("new_york_september", september), ("new_york", (august + september) / 2),
                       ("gap", int(typed[key]) - (august + september) / 2)):
         compare(f"riders.csv {key} {col}", abs(ours - float(row[col])) <= 0.051, True)
+
+# The New York order in every published month, and what riders want improved.
+want = {}
+for r in read(RAW / "mta_pulse.csv"):
+    if not r["time_period"] and not r["bus_type"] and r["category"] == "Improvements" and r["month"][:7] in ("2025-08", "2025-09"):
+        want.setdefault((r["mode"].replace("Subway", "Train"), r["score_grain"]), []).append(float(r["score"]))
+listed = read(RES / "new_york_wishes.csv")
+compare("new_york_wishes.csv rows", len(want), len(listed))
+for row in listed:
+    ours = want[row["ride"], row["wish"]]
+    compare(f"new_york_wishes.csv {row['ride']} {row['wish']}", len(ours) == 2 and abs(sum(ours) / 2 - float(row["share"])) <= 0.051, True)
+for row in read(RES / "new_york_all_months.csv"):
+    low, high = (measure[row["ride"], row[c]] for c in ("less_happy", "happier"))
+    months = [m for ride, name, m in lower if (ride, name) == (row["ride"], low)]
+    apart = [lower[row["ride"], low, m] - lower[row["ride"], high, m] for m in months]
+    compare(f"new_york_all_months.csv {low} / {high}", [len(months), sum(a > 0 for a in apart), sum(a >= 3 for a in apart)],
+            [int(row[c]) for c in ("months", "months_in_this_order", "months_3_points_apart")])
 print(f"{compared} totals compared, {wrong} differ")
 sys.exit(1 if wrong else 0)

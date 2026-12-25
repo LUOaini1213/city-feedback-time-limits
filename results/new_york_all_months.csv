@@ -1,0 +1,15 @@
+ride,less_happy,happier,result,months,months_in_this_order,months_3_points_apart,smallest_difference
+Bus,Crowding,Clean vehicle,same order,19,19,19,9.2
+Bus,Crowding,Driver's help,same order,19,19,19,9.1
+Bus,Crowding,Travel time,same order,19,19,19,12.3
+Bus,Waiting time,Clean vehicle,same order,19,19,19,12.5
+Bus,Waiting time,Driver's help,same order,19,19,19,12.6
+Bus,Waiting time,Travel time,same order,19,19,19,14.7
+Bus,Waiting time,Crowding,too close to say,19,18,11,-1.4
+Train,Clean station,Crowding,other way round,19,19,9,0.3
+Train,Clean station,Waiting time,other way round,19,19,19,3.5
+Train,Clean vehicle,Travel time,other way round,19,19,19,6.0
+Train,Crowding,Travel time,same order,19,19,19,8.7
+Train,Waiting time,Travel time,same order,19,19,19,7.4
+Train,Clean station,Clean vehicle,too close to say,19,19,13,0.7
+Train,Clean station,Travel time,too close to say,19,19,19,12.3

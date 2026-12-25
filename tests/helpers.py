@@ -66,6 +66,12 @@ def pulse(ride, measure, month, shares=(10, 20, 40, 30), time_period=None, bus_t
              measure, band, "Percent of Respondents", str(share), str(answers)) for band, share in zip(bands, shares)]
 
 
+def wish(ride, name, month, share, time_period=None, bus_type=None):
+    """The share of New York riders who choose one thing that needs to improve."""
+    return [(f"{month}-01T00:00:00.000", time_period, "Subway" if ride == "Train" else ride, bus_type, "?", "Improvements",
+             "Improve to Increase Satisfaction", name, "Percent of Respondents", str(share), "2000")]
+
+
 def rider_items():
     with open(ROOT / "reference" / "rider_items.csv", encoding="utf-8", newline="") as f:
         return list(csv.DictReader(f))

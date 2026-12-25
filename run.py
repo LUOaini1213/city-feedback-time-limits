@@ -107,6 +107,9 @@ CHECKS = {
         "SELECT i.item FROM raw_rider_items i LEFT JOIN pulse p ON p.ride = i.ride AND p.measure = i.new_york_measure "
         "GROUP BY i.ride, i.item HAVING count(p.month) <> 2 OR count(DISTINCT p.month) <> 2 OR min(p.bands) <> 4 OR max(p.bands) <> 4 "
         "OR min(p.all_bands) < 99.9 OR max(p.all_bands) > 100.1",
+    "a New York wish is missing in one of the two months, or stands there twice":
+        "SELECT score_grain FROM pulse_rows WHERE category = 'Improvements' AND month IN (SELECT month FROM pulse) "
+        "GROUP BY ride, score_grain HAVING count(*) <> 2 OR count(DISTINCT month) <> 2",
     "an item in reference/rider_items.csv has no Singapore figure under the same words":
         "SELECT item FROM riders WHERE singapore IS NULL",
     "an item stands twice in a list of survey items":
