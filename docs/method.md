@@ -5,8 +5,8 @@ The rules in sections 1 to 5 were written and committed before any share was cal
 ## 1. What is counted
 
 Every request to the New York City Department of Transportation opened from 1 July 2025 to 30 June 2026,
-in the city's 311 records. One request is one report by one person, so ten people who report the same hole
-make ten requests.
+in the city's 311 records. A request is a report, not a defect: several reports of the same hole make several
+requests.
 
 Each request goes into exactly one of four groups:
 
@@ -51,6 +51,11 @@ than 14 working days before the data were fetched.
    counted and shown, and never judged.
 6. Some labels only look alike, for example "Driving Lane" and "Vehicle Lane". They are not matched in the main
    figures. The list is in `reference/look_alikes.csv`, and a test shows what changes if they are matched.
+
+**Check by reading.** Before any share was calculated, 60 kinds of request were drawn at random with a fixed seed
+(`scripts/match_sample.py`): 40 with a limit and 20 without. Each was read against the city's table. All 40 limits
+were right. Of the 20 without a limit, 19 were right and 1 was a look-alike that was already on the list. The
+record is in `reference/match_sample_checked.csv`.
 
 ## 5. Closed in time or not
 
