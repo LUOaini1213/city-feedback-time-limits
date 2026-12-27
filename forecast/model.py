@@ -21,6 +21,7 @@ TOPICS = ["Road condition", "Traffic signals", "Street lights", "Sidewalks and c
 TEST = pd.Timestamp("2026-01-05")  # the first whole week of 2026
 AHEAD = (1, 4)                     # weeks
 SPREAD = 0.05                      # the band leaves out 5 % at each end
+ALARM = 5                          # of the 20 series above their band in one week. By chance alone: 1 week in 400
 PARAMS = {"learning_rate": 0.03, "num_leaves": 15, "min_data_in_leaf": 40, "feature_fraction": 0.7, "bagging_fraction": 0.7,
           "bagging_freq": 1, "verbose": -1, "seed": 7, "num_threads": 4, "deterministic": True}
 ROUNDS = 300
@@ -112,16 +113,25 @@ def scores(r: pd.DataFrame) -> dict[str, float]:
     return s
 
 
+def by_week(r: pd.DataFrame) -> pd.DataFrame:
+    """The whole city by week: requests, forecast, and how many series were above their band."""
+    g = r.assign(above=r.actual > r.high).groupby("week").agg(actual=("actual", "sum"), model=("model", "sum"), above=("above", "sum")).reset_index()
+    return g.assign(alarm=g.above >= ALARM)
+
+
 def main(test: bool = False) -> None:
     topic_of = {r["problem"]: r["topic"] for r in csv.DictReader(open(ROOT / "reference" / "topics.csv", encoding="utf-8"))}
     w = weekly(pd.read_csv(ROOT / "data" / "raw" / "daily_counts.csv"), topic_of)
     out = {"weeks": len(w), "first_week": str(w.index[0].date()), "last_week": str(w.index[-1].date()), "series": w.shape[1]}
     for ahead in AHEAD:
         d = table(w, ahead)
-        part = {"2025": scores(judge(d, pd.Timestamp("2025-01-06"), TEST, 13, ahead))}
+        before = judge(d, pd.Timestamp("2025-01-06"), TEST, 13, ahead)
+        part = {"2025": scores(before), "2025_alarms": [str(w.date()) for w in by_week(before).query("alarm").week]}
         if test:
             r = judge(d, TEST, pd.Timestamp("2027-01-01"), 4, ahead)
             part["2026"] = scores(r)
+            part["2026_alarms"] = [str(w.date()) for w in by_week(r).query("alarm").week]
+            by_week(r).round(1).to_csv(ROOT / "results" / f"forecast_weeks_{ahead}w.csv", index=False, lineterminator="\n")
             part["2026_by_topic"] = {k: scores(g) for k, g in r.groupby("topic")}
             r.drop(columns=["topic_n", "borough_n"]).round(2).to_csv(ROOT / "results" / f"forecast_{ahead}w.csv", index=False, lineterminator="\n")
         out[f"{ahead}_ahead"] = part

@@ -1,0 +1,153 @@
+{
+ "weeks": 363,
+ "first_week": "2020-01-06",
+ "last_week": "2026-12-14",
+ "series": 20,
+ "1_ahead": {
+  "2025": {
+   "last_week": 0.1849,
+   "last_year": 0.2087,
+   "mean_4": 0.1611,
+   "season": 0.1667,
+   "model": 0.1455,
+   "above_band": 0.075,
+   "below_band": 0.051
+  },
+  "2025_alarms": [
+   "2025-05-12",
+   "2025-06-02",
+   "2025-06-16",
+   "2025-06-23",
+   "2025-10-13"
+  ],
+  "2026": {
+   "last_week": 0.205,
+   "last_year": 0.3506,
+   "mean_4": 0.2301,
+   "season": 0.2234,
+   "model": 0.1995,
+   "above_band": 0.117,
+   "below_band": 0.057
+  },
+  "2026_alarms": [
+   "2026-01-05",
+   "2026-02-16",
+   "2026-02-23",
+   "2026-03-02",
+   "2026-03-09",
+   "2026-09-14",
+   "2026-11-23"
+  ],
+  "2026_by_topic": {
+   "Road condition": {
+    "last_week": 0.1723,
+    "last_year": 0.4202,
+    "mean_4": 0.2296,
+    "season": 0.2208,
+    "model": 0.1936,
+    "above_band": 0.136,
+    "below_band": 0.052
+   },
+   "Sidewalks and curbs": {
+    "last_week": 0.1586,
+    "last_year": 0.1646,
+    "mean_4": 0.1427,
+    "season": 0.1458,
+    "model": 0.1341,
+    "above_band": 0.072,
+    "below_band": 0.06
+   },
+   "Street lights": {
+    "last_week": 0.1767,
+    "last_year": 0.2747,
+    "mean_4": 0.1641,
+    "season": 0.1621,
+    "model": 0.1575,
+    "above_band": 0.108,
+    "below_band": 0.044
+   },
+   "Traffic signals": {
+    "last_week": 0.3321,
+    "last_year": 0.3856,
+    "mean_4": 0.3438,
+    "season": 0.3316,
+    "model": 0.291,
+    "above_band": 0.152,
+    "below_band": 0.072
+   }
+  }
+ },
+ "4_ahead": {
+  "2025": {
+   "last_week": 0.2093,
+   "last_year": 0.2087,
+   "mean_4": 0.1906,
+   "season": 0.1887,
+   "model": 0.1529,
+   "above_band": 0.0644,
+   "below_band": 0.0423
+  },
+  "2025_alarms": [
+   "2025-06-23",
+   "2025-10-27"
+  ],
+  "2026": {
+   "last_week": 0.318,
+   "last_year": 0.3506,
+   "mean_4": 0.3123,
+   "season": 0.2934,
+   "model": 0.2568,
+   "above_band": 0.128,
+   "below_band": 0.063
+  },
+  "2026_alarms": [
+   "2026-02-16",
+   "2026-02-23",
+   "2026-03-02",
+   "2026-03-09",
+   "2026-03-16",
+   "2026-03-23",
+   "2026-09-28",
+   "2026-10-05",
+   "2026-11-23"
+  ],
+  "2026_by_topic": {
+   "Road condition": {
+    "last_week": 0.3435,
+    "last_year": 0.4202,
+    "mean_4": 0.3565,
+    "season": 0.3335,
+    "model": 0.276,
+    "above_band": 0.124,
+    "below_band": 0.068
+   },
+   "Sidewalks and curbs": {
+    "last_week": 0.1889,
+    "last_year": 0.1646,
+    "mean_4": 0.1649,
+    "season": 0.1596,
+    "model": 0.1469,
+    "above_band": 0.064,
+    "below_band": 0.048
+   },
+   "Street lights": {
+    "last_week": 0.2093,
+    "last_year": 0.2747,
+    "mean_4": 0.1805,
+    "season": 0.1879,
+    "model": 0.1931,
+    "above_band": 0.16,
+    "below_band": 0.044
+   },
+   "Traffic signals": {
+    "last_week": 0.4371,
+    "last_year": 0.3856,
+    "mean_4": 0.4207,
+    "season": 0.3805,
+    "model": 0.3409,
+    "above_band": 0.164,
+    "below_band": 0.092
+   }
+  }
+ }
+}

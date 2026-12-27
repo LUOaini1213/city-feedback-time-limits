@@ -19,6 +19,7 @@ CLEAN, DAYS, MATCH, WAIT, LIMIT, UNHAPPY, NOTES, OTHER, SUMMARY, RIDERS = (
     f"sql/{n}.sql" for n in ("01_clean", "02_days", "03_match", "04_waiting", "05_limits", "06_unhappy",
                              "07_closing_notes", "08_other_ways", "09_summary", "10_singapore"))
 
+NEXT = "forecast/model.py"
 BUGS = [
     # name, file, right text, wrong text
     ("Saturday counts as a working day", DAYS, "isodow(d.day) <= 5 AND h.day IS NULL THEN 1", "isodow(d.day) <= 6 AND h.day IS NULL THEN 1"),
@@ -122,6 +123,12 @@ BUGS = [
     ("sites that forbid links are linked", "scripts/check_numbers.py", 'if r["site_allows_links"] == "yes" else source', "if source else source"),
     ("the riders are fetched from the wrong site", "scripts/fetch.py", 'get("5754-yujh", PULSE_QUERY, STATE_BASE)', 'get("5754-yujh", PULSE_QUERY)'),
     ("the fetch asks for nothing", "scripts/fetch.py", "created_date<'{end}T00:00:00'", "created_date<'{start}T00:00:00'"),
+    ("forecast: learns from weeks that are not over", NEXT, "pd.Timedelta(weeks=ahead)]", "pd.Timedelta(weeks=0)]"),
+    ("forecast: sees the week it should forecast", NEXT, '"last_week": w.iloc[t].to_numpy()', '"last_week": w.iloc[t + 1].to_numpy()'),
+    ("forecast: weeks start on Sunday", NEXT, 'd.day.dt.dayofweek, unit="D"', '(d.day.dt.dayofweek + 1) % 7, unit="D"'),
+    ("forecast: half weeks are kept", NEXT, "return w[whole]", "return w"),
+    ("forecast: the alarm rings at four", NEXT, "g.above >= ALARM", "g.above >= ALARM - 1"),
+    ("forecast: the season is half a year off", NEXT, "i = t + ahead - back", "i = t + ahead - back + 26"),
 ]
 
 
