@@ -8,7 +8,7 @@ simple guess was off by 29%. One week ahead it is hardly better than "the same a
 
 **The winter of 2026.** Requests about road condition went from about 1,300 a week in early
 February to 5,858 in the week of 9 March. The four-week forecast did not see that coming, and
-in April it expected too many. But the alarm went off in the week of 16 February, three
+in April it expected too many. The alarm would have gone off in the week of 16 February, three
 weeks before the peak.
 
 ![Requests about road condition per week in 2026, the forecast made four weeks before, and the weeks with an alarm](next_week.png)
@@ -26,8 +26,8 @@ street lights, sidewalks and curbs) in five boroughs, by week, so 20 series.
 | 4 | 2026 | 31.8% | 35.1% | 31.2% | 29.3% | 25.7% |
 
 - The method was fixed on the years to 2025 (commit `22a16e5`) and then used once on 2026,
-  5 January to 20 December. The rule for the alarm was written after that, but with
-  nothing taken from the data: see below.
+  5 January to 20 December. The rule for the alarm is younger: it was set when the results
+  of 2026 were known. So 2026 shows what the alarm does, but it is no test of it.
 - For road condition one week ahead, "the same as last week" was better in 2026
   (17.2% against 19.4%).
 - 2026 was harder than 2025: many more requests about roads and signals than in any year since 2020.
