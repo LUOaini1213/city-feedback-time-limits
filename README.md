@@ -27,6 +27,8 @@
 - **How much the waiting itself matters to people.** The form has no answer for "not fixed and too slow".
 - **If the people who answered are typical.** There were 6,010 answers. The survey is sent when a request is closed, so people whose request is still open are not asked.
 
+**[What will come in the next weeks](docs/next_week.md).** A forecast for each borough and topic, tested once on a year it had not seen, and an alarm rule for weeks that are out of the ordinary.
+
 The page for a reader in a hurry, with three things to do: **[docs/findings.md](docs/findings.md)**. The rules: [docs/method.md](docs/method.md).
 
 ## By topic
